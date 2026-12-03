@@ -5,6 +5,17 @@ builder.Services.AddRazorPages();
 
 var app = builder.Build();
 
+app.Lifetime.ApplicationStarted.Register(() =>
+{
+    var url = app.Urls.FirstOrDefault(u => u.StartsWith("https")) ?? app.Urls.First();
+    try
+    {
+        System.Diagnostics.Process.Start(
+            new System.Diagnostics.ProcessStartInfo(url + "/Index") { UseShellExecute = true });
+    }
+    catch { }
+});
+
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
@@ -20,12 +31,6 @@ app.UseRouting();
 app.UseAuthorization();
 
 app.MapStaticAssets();
-
-app.MapGet("/", context =>
-{
-    context.Response.Redirect("/Dashboard/Freelancer");
-    return Task.CompletedTask;
-});
 
 app.MapRazorPages()
    .WithStaticAssets();
