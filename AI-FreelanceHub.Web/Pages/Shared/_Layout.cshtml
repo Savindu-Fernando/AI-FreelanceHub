@@ -1,47 +1,117 @@
-﻿<!DOCTYPE html>
+﻿
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - AI_FreelanceHub.Web</title>
-    <script type="importmap"></script>
+    <title>@ViewData["Title"] - AI-FreelanceHub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/AI_FreelanceHub.Web.styles.css" asp-append-version="true" />
 </head>
-<body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container">
-                <a class="navbar-brand" asp-area="" asp-page="/Index">AI_FreelanceHub.Web</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Privacy">Privacy</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - AI_FreelanceHub.Web - <a asp-area="" asp-page="/Privacy">Privacy</a>
+<body>
+    <div class="app-shell">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="appSidebar">
+            <a class="brand" asp-page="/Index">
+                <span class="brand-mark">AI</span>
+                <span class="brand-name">Freelance<span>Hub</span></span>
+            </a>
+
+            <div class="sidebar-section-label">WORKSPACE</div>
+
+            <nav class="sidebar-nav">
+                <a class="sidebar-link active" asp-page="/Index">
+                    <span class="nav-icon">⌂</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a class="sidebar-link" href="#">
+                    <span class="nav-icon">▦</span>
+                    <span>AI Services</span>
+                </a>
+
+                <a class="sidebar-link" href="#">
+                    <span class="nav-icon">◇</span>
+                    <span>Projects</span>
+                </a>
+
+                <a class="sidebar-link" href="#">
+                    <span class="nav-icon">▤</span>
+                    <span>Proposals</span>
+                </a>
+
+                <a class="sidebar-link" href="#">
+                    <span class="nav-icon">♧</span>
+                    <span>Freelancers</span>
+                </a>
+
+                <div class="sidebar-section-label">ACCOUNT</div>
+
+                <a class="sidebar-link" href="#">
+                    <span class="nav-icon">⚙</span>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="help-card">
+                    <div class="help-icon">?</div>
+                    <div>
+                        <strong>Need help?</strong>
+                        <small>Contact our support team</small>
+                    </div>
+                </div>
+                <div class="sidebar-footer">© 2026 AI-FreelanceHub</div>
+            </div>
+        </aside>
+
+        <!-- Main application area -->
+        <div class="main-area">
+
+            <!-- Top navigation -->
+            <header class="topbar">
+                <button class="mobile-menu-button"
+                        type="button"
+                        onclick="document.getElementById('appSidebar').classList.toggle('sidebar-open')"
+                        aria-label="Toggle navigation">
+                    ☰
+                </button>
+
+                <div class="topbar-heading">
+                    <span class="topbar-title">Workspace</span>
+                    <span class="topbar-subtitle">AI Projects and Services Platform</span>
+                </div>
+
+                <div class="topbar-actions">
+                    <button class="icon-button" type="button" aria-label="Notifications">
+                        ♧
+                    </button>
+
+                    <div class="profile-menu">
+                        <div class="profile-avatar">S</div>
+                        <div class="profile-details">
+                            <strong>Welcome</strong>
+                            <small>Platform User</small>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page content -->
+            <main class="page-content" role="main">
+                @RenderBody()
+            </main>
+
         </div>
-    </footer>
+    </div>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
