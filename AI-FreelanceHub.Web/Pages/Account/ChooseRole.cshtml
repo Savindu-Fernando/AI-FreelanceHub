@@ -1,0 +1,83 @@
+﻿@page
+@model AI_FreelanceHub.Web.Pages.Account.ChooseRoleModel
+
+@{
+    Layout = "_AuthLayout";
+    ViewData["Title"] = "Choose Your Account Type";
+}
+
+<section class="auth-container">
+    <div class="auth-card">
+
+        <div class="auth-brand">
+            <div class="auth-brand-mark">AI</div>
+            <div class="auth-brand-name">
+                Freelance<span>Hub</span>
+            </div>
+            <p class="auth-brand-description">
+                AI Projects and Services Platform
+            </p>
+        </div>
+
+        <div class="auth-heading">
+            <h1>Join AI-FreelanceHub</h1>
+            <p>Choose how you would like to use our platform.</p>
+        </div>
+
+        <form method="post" class="auth-form">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="auth-validation-summary"></div>
+
+            <div class="role-selection">
+
+                <label class="role-card">
+                    <input type="radio"
+                           asp-for="SelectedRole"
+                           value="Client"
+                           checked="checked" />
+
+                    <span class="role-icon">♙</span>
+
+                    <strong>I'm a Client</strong>
+
+                    <small>
+                        I'm looking to hire AI professionals
+                        for my projects.
+                    </small>
+                </label>
+
+                <label class="role-card">
+                    <input type="radio"
+                           asp-for="SelectedRole"
+                           value="Freelancer" />
+
+                    <span class="role-icon">✦</span>
+
+                    <strong>I'm a Freelancer</strong>
+
+                    <small>
+                        I want to showcase my skills and
+                        work on AI projects.
+                    </small>
+                </label>
+
+            </div>
+
+            <span asp-validation-for="SelectedRole"
+                  class="auth-validation"></span>
+
+            <button type="submit" class="auth-button">
+                Continue
+                <span aria-hidden="true">→</span>
+            </button>
+
+        </form>
+
+        <div class="auth-footer">
+            Already have an account?
+            <a asp-page="/Account/Login">Log in</a>
+        </div>
+
+    </div>
+</section>
