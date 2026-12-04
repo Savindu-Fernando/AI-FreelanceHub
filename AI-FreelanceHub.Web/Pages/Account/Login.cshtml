@@ -1,0 +1,171 @@
+﻿@page
+@model AI_FreelanceHub.Web.Pages.Account.LoginModel
+
+@{
+    Layout = "_AuthLayout";
+    ViewData["Title"] = "Log In";
+}
+
+<section class="auth-card">
+
+    <!-- Brand -->
+    <a asp-page="/Index" class="auth-brand">
+        <span class="auth-brand-mark">AI</span>
+
+        <span class="auth-brand-name">
+            Freelance<span>Hub</span>
+        </span>
+
+        <span class="auth-brand-description">
+            AI Projects and Services Platform
+        </span>
+    </a>
+
+    <!-- Heading -->
+    <div class="auth-heading">
+        <h1>Welcome Back</h1>
+        <p>Log in to continue to your AI-FreelanceHub account.</p>
+    </div>
+
+    <!-- Login Form -->
+    <form method="post" class="auth-form">
+
+        <div asp-validation-summary="ModelOnly"
+             class="auth-validation-summary">
+        </div>
+
+        <!-- Email -->
+        <div class="auth-form-group">
+
+            <label asp-for="Email" class="auth-label">
+                Email Address
+            </label>
+
+            <input asp-for="Email"
+                   class="auth-input"
+                   type="email"
+                   placeholder="Enter your email address"
+                   autocomplete="email" />
+
+            <span asp-validation-for="Email"
+                  class="auth-validation">
+            </span>
+
+        </div>
+
+        <!-- Password -->
+        <div class="auth-form-group">
+
+            <label asp-for="Password" class="auth-label">
+                Password
+            </label>
+
+            <div class="auth-input-wrapper">
+
+                <input asp-for="Password"
+                       class="auth-input has-password-toggle"
+                       type="password"
+                       placeholder="Enter your password"
+                       autocomplete="current-password"
+                       id="loginPassword" />
+
+                <button type="button"
+                        class="password-toggle"
+                        id="togglePassword"
+                        aria-label="Show password"
+                        aria-pressed="false">
+                    Show
+                </button>
+
+            </div>
+
+            <span asp-validation-for="Password"
+                  class="auth-validation">
+            </span>
+
+        </div>
+
+        <!-- Form Options -->
+        <div class="auth-form-options">
+
+            <label class="auth-checkbox">
+                <input asp-for="RememberMe" />
+                <span>Remember me</span>
+            </label>
+
+            <a asp-page="/Account/ForgotPassword"
+               class="auth-link">
+                Forgot password?
+            </a>
+
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="auth-button">
+            Log In
+            <span aria-hidden="true">→</span>
+        </button>
+
+    </form>
+
+    <!-- Divider -->
+    <div class="auth-divider">
+        OR
+    </div>
+
+    <!-- Footer -->
+    <div class="auth-footer">
+
+        Don't have an account?
+
+        <a asp-page="/Account/ChooseRole">
+            Create an account
+        </a>
+
+    </div>
+
+</section>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const passwordInput = document.getElementById("loginPassword");
+            const toggleButton = document.getElementById("togglePassword");
+
+            if (passwordInput && toggleButton) {
+
+                toggleButton.addEventListener("click", function () {
+
+                    const isPassword =
+                        passwordInput.getAttribute("type") === "password";
+
+                    passwordInput.setAttribute(
+                        "type",
+                        isPassword ? "text" : "password"
+                    );
+
+                    toggleButton.textContent =
+                        isPassword ? "Hide" : "Show";
+
+                    toggleButton.setAttribute(
+                        "aria-label",
+                        isPassword ? "Hide password" : "Show password"
+                    );
+
+                    toggleButton.setAttribute(
+                        "aria-pressed",
+                        isPassword ? "true" : "false"
+                    );
+
+                });
+
+            }
+
+        });
+    </script>
+
+}

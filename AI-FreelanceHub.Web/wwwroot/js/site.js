@@ -1,4 +1,34 @@
-﻿// Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-// for details on configuring this project to bundle and minify static web assets.
+﻿// =========================================
+// AI-FREELANCEHUB AUTHENTICATION FUNCTIONS
+// =========================================
 
-// Write your JavaScript code.
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Password visibility toggle
+    const passwordToggles = document.querySelectorAll(".password-toggle");
+
+    passwordToggles.forEach(function (toggle) {
+
+        toggle.addEventListener("click", function () {
+
+            const input = toggle
+                .closest(".auth-input-wrapper")
+                .querySelector(".auth-input");
+
+            if (!input) return;
+
+            const isPassword = input.type === "password";
+
+            input.type = isPassword ? "text" : "password";
+
+            toggle.textContent = isPassword ? "Hide" : "Show";
+
+            toggle.setAttribute(
+                "aria-label",
+                isPassword ? "Hide password" : "Show password"
+            );
+        });
+
+    });
+
+});
