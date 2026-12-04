@@ -1,13 +1,37 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Data.SqlClient;
 
 namespace AI_FreelanceHub.Web.Pages
 {
     public class IndexModel : PageModel
     {
-        public void OnGet()
-        {
+        private readonly IConfiguration _configuration;
 
+        public string DatabaseStatus { get; set; } = "Not checked";
+
+        public IndexModel(IConfiguration configuration)
+        {
+            _configuration = configuration;
+        }
+
+        public async Task OnGetAsync()
+        {
+            string connectionString =
+                _configuration.GetConnectionString("DefaultConnection")!;
+
+            try
+            {
+                using SqlConnection connection = new SqlConnection(connectionString);
+
+                await connection.OpenAsync();
+
+                DatabaseStatus = "Connected successfully!";
+            }
+            catch (Exception ex)
+            {
+                DatabaseStatus = "Connection failed: " + ex.Message;
+            }
         }
     }
 }
