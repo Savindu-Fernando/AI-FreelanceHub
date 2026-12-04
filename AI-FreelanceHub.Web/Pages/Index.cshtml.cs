@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.Data.SqlClient;
+using Microsoft.Data.Sqlite;
 
 namespace AI_FreelanceHub.Web.Pages
 {
@@ -22,7 +22,7 @@ namespace AI_FreelanceHub.Web.Pages
 
             try
             {
-                using SqlConnection connection = new SqlConnection(connectionString);
+                using SqliteConnection connection = new SqliteConnection(connectionString);
 
                 await connection.OpenAsync();
 
