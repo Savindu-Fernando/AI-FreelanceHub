@@ -1,5 +1,32 @@
+using AI_FreelanceHub.Web.Data;
+using Microsoft.Data.Sqlite;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Keep the SQLite database in the project's Database folder.
+var databaseDirectory = Path.Combine(builder.Environment.ContentRootPath, "Database");
+Directory.CreateDirectory(databaseDirectory);
+
+var databasePath = Path.Combine(databaseDirectory, "AIFreelanceDB.db");
+
+var sqliteConnectionString = new SqliteConnectionStringBuilder
+{
+    DataSource = databasePath,
+    ForeignKeys = true
+}.ToString();
+
+// Make this connection string available to the rest of the application.
+builder.Configuration["ConnectionStrings:DefaultConnection"] = sqliteConnectionString;
+
+// Create and populate the database only if it has not been initialized yet.
+var schemaPath = Path.Combine(databaseDirectory, "SQL", "CreateTables_SQLite.sql");
+var sampleDataPath = Path.Combine(databaseDirectory, "SQL", "SampleData_SQLite.sql");
+
+await DatabaseInitializer.InitializeAsync(
+    sqliteConnectionString,
+    schemaPath,
+    sampleDataPath
+);
 
 // Add services to the container.
 builder.Services.AddRazorPages();

@@ -1,4 +1,3 @@
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Data.Sqlite;
 
@@ -22,11 +21,35 @@ namespace AI_FreelanceHub.Web.Pages
 
             try
             {
-                using SqliteConnection connection = new SqliteConnection(connectionString);
+                await using var connection =
+                    new SqliteConnection(connectionString);
 
                 await connection.OpenAsync();
 
-                DatabaseStatus = "Connected successfully!";
+                // Count database tables
+                await using var tableCommand = connection.CreateCommand();
+
+                tableCommand.CommandText = @"
+                    SELECT COUNT(*)
+                    FROM sqlite_master
+                    WHERE type = 'table'
+                    AND name NOT LIKE 'sqlite_%';
+                ";
+
+                int tableCount = Convert.ToInt32(
+                    await tableCommand.ExecuteScalarAsync());
+
+                // Count sample user records
+                await using var userCommand = connection.CreateCommand();
+
+                userCommand.CommandText =
+                    "SELECT COUNT(*) FROM UserAccount;";
+
+                int userCount = Convert.ToInt32(
+                    await userCommand.ExecuteScalarAsync());
+
+                DatabaseStatus =
+                    $"Connected! Tables: {tableCount}/17 | Users: {userCount}/44";
             }
             catch (Exception ex)
             {

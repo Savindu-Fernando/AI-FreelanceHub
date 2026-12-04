@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
@@ -7,19 +7,18 @@
     <RootNamespace>AI_FreelanceHub.Web</RootNamespace>
   </PropertyGroup>
 
-  <ItemGroup>
-    <None Remove="Database\AIFreelanceDB_Create_Tables.sql" />
-  </ItemGroup>
+	<ItemGroup>
+		<None Update="Database\SQL\CreateTables_SQLite.sql">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
 
-  <ItemGroup>
-    <Content Include="Database\AIFreelanceDB_Create_Tables.sql">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-  </ItemGroup>
+		<None Update="Database\SQL\SampleData_SQLite.sql">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.0" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.15" />
   </ItemGroup>
 
   <ItemGroup>
