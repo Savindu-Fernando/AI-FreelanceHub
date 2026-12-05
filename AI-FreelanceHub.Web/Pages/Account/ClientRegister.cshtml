@@ -72,6 +72,21 @@
             <span asp-validation-for="OrganizationName" class="auth-validation"></span>
         </div>
 
+        <!-- Country -->
+        <div class="auth-form-group">
+            <label asp-for="Country" class="auth-label">
+                Country
+            </label>
+
+            <input asp-for="Country"
+                   class="auth-input"
+                   placeholder="Enter your country"
+                   autocomplete="country-name" />
+
+            <span asp-validation-for="Country"
+                  class="auth-validation"></span>
+        </div>
+
         <!-- Password -->
         <div class="auth-form-group">
             <label asp-for="Password" class="auth-label">Password</label>
