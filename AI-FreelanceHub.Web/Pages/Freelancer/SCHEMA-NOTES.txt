@@ -1,0 +1,153 @@
+FREELANCER UI: SCHEMA CONTRACT AND INTEGRATION NOTES
+=================================================
+Source: Database/AIFreelanceDB_Create_Tables.sql.
+Catalog IDs/names: Database/AIFreelanceDB_Sample_Data.sql.
+This file documents existing SQL; it does not propose a migration.
+
+All columns below are NOT NULL unless explicitly marked NULL.
+All IDENTITY primary keys use IDENTITY(1,1).
+No FK in these seven tables declares cascading delete/update.
+
+UserAccount
+-----------
+UserID         INT IDENTITY, PK
+Email          NVARCHAR(100), UNIQUE
+PasswordHash   NVARCHAR(255)
+UserRole       NVARCHAR(15), CHECK: Admin, Manager, Client, Freelancer
+IsActive       BIT, DEFAULT 1
+CreatedDate    DATE, DEFAULT GETDATE()
+LastLogin      DATETIME NULL
+
+Email is displayed read-only from this related table.
+PasswordHash, IsActive, CreatedDate and LastLogin are not edited or simulated
+as form fields. No authentication behavior is implemented.
+
+Freelancer
+----------
+FreelancerID      INT IDENTITY, PK
+FirstName         NVARCHAR(50)
+LastName          NVARCHAR(50)
+UserID            INT, UNIQUE, FK -> UserAccount.UserID
+Phone             NVARCHAR(20) NULL
+Country           NVARCHAR(50)
+HourlyRate        DECIMAL(10,2), CHECK >= 0
+Bio               NVARCHAR(500) NULL
+JoinDate          DATE, DEFAULT GETDATE()
+AccountStatus     NVARCHAR(15), DEFAULT Pending
+                  CHECK: Pending, Active, Suspended, Closed
+ApprovedByAdminID INT NULL, FK -> Admin.AdminID
+
+Editable UI names: FirstName, LastName, Phone, Country, HourlyRate, Bio.
+JoinDate and AccountStatus are display-only. IDs and administrator approval
+are not editable. Email is not a Freelancer column.
+Required name/country fields also reject whitespace-only demo input.
+Optional empty strings should be normalized as agreed during backend binding.
+
+AISkillCategory
+---------------
+CategoryID    INT IDENTITY, PK
+CategoryName  NVARCHAR(50), UNIQUE
+Description   NVARCHAR(200) NULL
+
+UI uses CategoryID to resolve CategoryName; no catalog editing.
+Category descriptions are not needed in this UI.
+
+AISkill
+-------
+SkillID       INT IDENTITY, PK
+CategoryID    INT, FK -> AISkillCategory.CategoryID
+SkillName     NVARCHAR(80), UNIQUE
+
+Dropdown option values are SkillID, labels are SkillName.
+No manually entered ID, global name or category editing.
+
+FreelancerSkill
+---------------
+FreelancerID     INT, FK -> Freelancer.FreelancerID
+SkillID          INT, FK -> AISkill.SkillID
+ProficiencyLevel NVARCHAR(15)
+                 CHECK: Beginner, Intermediate, Advanced, Expert
+YearsExperience  INT, DEFAULT 0, CHECK >= 0
+Composite PK: (FreelancerID, SkillID)
+
+Add: select SkillID, ProficiencyLevel, YearsExperience.
+Edit: only ProficiencyLevel and YearsExperience.
+Remove: only the freelancer association, never AISkill.
+Duplicate catalog selections are disabled and checked again on submit.
+YearsExperience allows whole numbers from 0 to SQL INT maximum 2147483647.
+
+AIService
+---------
+ServiceID    INT IDENTITY, PK
+CategoryID   INT, FK -> AISkillCategory.CategoryID
+ServiceName  NVARCHAR(100), UNIQUE
+Description  NVARCHAR(300) NULL
+BasePrice    DECIMAL(10,2), CHECK > 0
+
+ServiceName, CategoryName, Description and BasePrice are catalog readouts.
+Dropdown option values are ServiceID.
+The demo uses existing SQL catalog IDs/names/descriptions, with illustrative
+LKR BasePrice values. These are mock values, not changes to the seed script.
+
+FreelancerService
+-----------------
+FreelancerID INT, FK -> Freelancer.FreelancerID
+ServiceID    INT, FK -> AIService.ServiceID
+CustomRate   DECIMAL(10,2), CHECK > 0
+Composite PK: (FreelancerID, ServiceID)
+
+Add: select ServiceID and enter CustomRate.
+Edit: only CustomRate.
+Remove: only the freelancer association, never AIService.
+No ServiceActive flag or freelancer-specific name/description exists.
+Duplicate service selections are disabled and checked on submit.
+
+MONEY INPUT RULES
+-----------------
+DECIMAL(10,2) has eight digits before the decimal point.
+HourlyRate: 0 through 99999999.99; step 0.01.
+CustomRate: 0.01 through 99999999.99; step 0.01.
+Browser constraint validation rejects missing, out-of-range and fractional
+step mismatches. These are UI checks only; future server validation is required.
+LKR is a demo display convention. There is no Currency column in this schema.
+
+PRESENTATION-ONLY VALUES
+-----------------------
+Avatar initials: derived from FirstName and LastName, no image persistence.
+Full name: combination of FirstName and LastName.
+Skill/service counts: derived from the current browser mock associations.
+85% completion: fixed, clearly labeled demo estimate, not a database column.
+12 completed projects and 4.8 rating: clearly labeled demo statistics.
+Recent activity and success messages: mock presentation data.
+Freelancer badge: related UserAccount role concept.
+Tab/breadcrumb state: route presentation only.
+
+No job title, portfolio URL, LinkedIn URL, availability, service-active flag,
+custom service description, or other invented persistence field is included.
+
+MOCK BEHAVIOR
+-------------
+wwwroot/js/freelancer-demo.js supplies all mock data. Its account, profile,
+catalog and association objects are plain browser fixtures, not EF entities.
+State is isolated in sessionStorage under a module-specific versioned key.
+Reset demo restores four skills, three services and the initial profile.
+Forms never send persistence requests. Save navigates only after local state
+is stored. Browser-storage failures show a warning rather than claiming a save.
+Unknown edit IDs produce a disabled editor and a link back to the list.
+Without an ID, edit pages use the first current mock association.
+Removal and reset require Bootstrap confirmation dialogs.
+
+FUTURE BACKEND INTEGRATION
+--------------------------
+1. Populate existing readout and list areas from agreed PageModel view data.
+2. Bind editable controls using their SQL-aligned name attributes; add asp-for,
+   validation spans and authoritative server-side validation as appropriate.
+3. Replace sessionStorage submit/remove handlers with authorized POST handlers.
+4. Resolve UserID from authenticated claims, then resolve FreelancerID by UserID.
+   Do not trust a submitted freelancer/account ID as authorization.
+5. Use composite association keys and enforce uniqueness server-side.
+6. Retain read-only catalog ownership and account/approval boundaries.
+7. Keep antiforgery, ownership, model validation and not-found behavior in the
+   eventual server implementation. No current frontend check is a security boundary.
+8. Confirm currency convention with the team before showing real prices.
+9. Coordinate DbContext, mappings and migrations with the backend owner.
