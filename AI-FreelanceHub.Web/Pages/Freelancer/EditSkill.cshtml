@@ -1,0 +1,13 @@
+@page
+@model AI_FreelanceHub.Web.Pages.Freelancer.EditSkillModel
+@{
+    ViewData["Title"] = "Edit skill";
+}
+<header class="freelancer-heading"><div><p class="freelancer-eyebrow">YOUR FREELANCE WORKSPACE</p><h1>Refine your expertise</h1><p>Choose your level and share your practical experience.</p></div></header>
+<div class="row g-4"><div class="col-xl-8"><form id="skill-form" class="freelancer-card" novalidate data-edit="true">
+<div id="missing-record" class="alert alert-warning" role="alert" hidden>This item is no longer in your demo profile. <a href="@Url.Content("~/Freelancer/Skills")">Return to skills</a>.</div>
+<fieldset id="editor-fields"><legend class="visually-hidden">Edit skill</legend><div class="freelancer-catalog-preview"><p class="freelancer-eyebrow">SELECTED SKILL</p><h2 id="catalog-name"></h2><p id="catalog-category"></p></div>
+<div class="row g-4 mt-1"><div class="col-md-6"><label class="form-label" for="ProficiencyLevel">Proficiency level *</label><select class="form-select" id="ProficiencyLevel" name="ProficiencyLevel" required><option value="">Choose a level</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>Expert</option></select><div class="invalid-feedback">Choose a proficiency level.</div></div><div class="col-md-6"><label class="form-label" for="YearsExperience">Years of experience *</label><input class="form-control" id="YearsExperience" name="YearsExperience" type="number" required min="0" max="2147483647" step="1" aria-describedby="YearsExperience-help" /><div class="invalid-feedback">Please enter a valid years of experience *.</div><div class="form-text" id="YearsExperience-help">Whole years · enter 0 if you are getting started.</div></div></div>
+<div class="freelancer-form-actions"><button type="submit" class="btn btn-primary">Save changes</button><a class="btn btn-outline-secondary" asp-page="/Freelancer/Skills">Cancel</a></div></fieldset></form></div>
+<aside class="col-xl-4"><div class="freelancer-card freelancer-muted-card"><h2>Make your experience clear</h2><p>Choose a level that reflects your current confidence. You can update it as your experience grows.</p><hr/><p>Skill names and categories are part of the shared catalog. You manage your proficiency and years of experience.</p><small>* Required fields</small></div></aside></div>
+
