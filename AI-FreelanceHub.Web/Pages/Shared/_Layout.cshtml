@@ -1,14 +1,29 @@
-﻿
+﻿@{
+    var isAuthenticated = User.Identity?.IsAuthenticated ?? false;
+    var userRole = User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value;
+
+    var dashboardPage = userRole switch
+    {
+        "Client" => "/Dashboard/ClientDashboard",
+        "Freelancer" => "/Dashboard/FreelancerDashboard",
+        "Admin" => "/Dashboard/AdminDashboard",
+        "Manager" => "/Dashboard/ManagerDashboard",
+        _ => "/Index"
+    };
+}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>@ViewData["Title"] - AI-FreelanceHub</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
 
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
@@ -20,6 +35,7 @@
 
         <!-- Sidebar -->
         <aside class="sidebar" id="appSidebar">
+
             <a class="brand" asp-page="/Index">
                 <span class="brand-mark">AI</span>
                 <span class="brand-name">Freelance<span>Hub</span></span>
@@ -28,49 +44,78 @@
             <div class="sidebar-section-label">WORKSPACE</div>
 
             <nav class="sidebar-nav">
-                <a class="sidebar-link active" asp-page="/Index">
+
+                <!-- Public navigation -->
+                <a class="sidebar-link" asp-page="/Index">
                     <span class="nav-icon">⌂</span>
-                    <span>Dashboard</span>
+                    <span>Home</span>
                 </a>
 
-                <a class="sidebar-link" href="#">
+                <a class="sidebar-link" href="/Services">
                     <span class="nav-icon">▦</span>
                     <span>AI Services</span>
                 </a>
 
-                <a class="sidebar-link" href="#">
+                <a class="sidebar-link" href="/Projects">
                     <span class="nav-icon">◇</span>
                     <span>Projects</span>
                 </a>
 
-                <a class="sidebar-link" href="#">
-                    <span class="nav-icon">▤</span>
-                    <span>Proposals</span>
-                </a>
-
-                <a class="sidebar-link" href="#">
+                <a class="sidebar-link" href="/Freelancers">
                     <span class="nav-icon">♧</span>
                     <span>Freelancers</span>
                 </a>
 
-                <div class="sidebar-section-label">ACCOUNT</div>
+                @if (isAuthenticated)
+                {
+                    <!-- Authenticated user navigation -->
+                    <div class="sidebar-section-label">MY ACCOUNT</div>
 
-                <a class="sidebar-link" href="#">
-                    <span class="nav-icon">⚙</span>
-                    <span>Settings</span>
-                </a>
+                    <a class="sidebar-link" href="@dashboardPage">
+                        <span class="nav-icon">▤</span>
+                        <span>My Dashboard</span>
+                    </a>
+
+                    <a class="sidebar-link" href="/Account/Profile">
+                        <span class="nav-icon">⚙</span>
+                        <span>My Profile</span>
+                    </a>
+                }
+                else
+                {
+                    <!-- Visitor account navigation -->
+                    <div class="sidebar-section-label">ACCOUNT</div>
+
+                    <a class="sidebar-link" asp-page="/Account/Login">
+                        <span class="nav-icon">→</span>
+                        <span>Login</span>
+                    </a>
+
+                    <a class="sidebar-link" asp-page="/Account/ChooseRole">
+                        <span class="nav-icon">+</span>
+                        <span>Register</span>
+                    </a>
+                }
+
             </nav>
 
             <div class="sidebar-bottom">
+
                 <div class="help-card">
                     <div class="help-icon">?</div>
+
                     <div>
                         <strong>Need help?</strong>
                         <small>Contact our support team</small>
                     </div>
                 </div>
-                <div class="sidebar-footer">© 2026 AI-FreelanceHub</div>
+
+                <div class="sidebar-footer">
+                    © 2026 AI-FreelanceHub
+                </div>
+
             </div>
+
         </aside>
 
         <!-- Main application area -->
@@ -78,31 +123,60 @@
 
             <!-- Top navigation -->
             <header class="topbar">
+
                 <button class="mobile-menu-button"
                         type="button"
-                        onclick="document.getElementById('appSidebar').classList.toggle('sidebar-open')"
+                        onclick="document.getElementById('appSidebar')?.classList.toggle('sidebar-open')"
                         aria-label="Toggle navigation">
                     ☰
                 </button>
 
                 <div class="topbar-heading">
                     <span class="topbar-title">Workspace</span>
-                    <span class="topbar-subtitle">AI Projects and Services Platform</span>
+                    <span class="topbar-subtitle">
+                        AI Projects and Services Platform
+                    </span>
                 </div>
 
                 <div class="topbar-actions">
-                    <button class="icon-button" type="button" aria-label="Notifications">
-                        ♧
-                    </button>
 
-                    <div class="profile-menu">
-                        <div class="profile-avatar">S</div>
-                        <div class="profile-details">
-                            <strong>Welcome</strong>
-                            <small>Platform User</small>
+                    @if (isAuthenticated)
+                    {
+                        <button class="icon-button"
+                                type="button"
+                                aria-label="Notifications">
+                            ♧
+                        </button>
+
+                        <div class="profile-menu">
+
+                            <div class="profile-avatar">
+                                @(User.Identity?.Name?.Substring(0, 1).ToUpper() ?? "U")
+                            </div>
+
+                            <div class="profile-details">
+                                <strong>Welcome</strong>
+                                <small>@User.Identity?.Name</small>
+                            </div>
+
                         </div>
-                    </div>
+                    }
+                    else
+                    {
+                        <div class="profile-menu">
+
+                            <div class="profile-avatar">G</div>
+
+                            <div class="profile-details">
+                                <strong>Welcome</strong>
+                                <small>Guest User</small>
+                            </div>
+
+                        </div>
+                    }
+
                 </div>
+
             </header>
 
             <!-- Page content -->
@@ -111,6 +185,7 @@
             </main>
 
         </div>
+
     </div>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
@@ -118,5 +193,6 @@
     <script src="~/js/site.js" asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
+
 </body>
 </html>
