@@ -46,12 +46,12 @@
             <nav class="sidebar-nav">
 
                 <!-- Public navigation -->
-                <a class="sidebar-link" asp-page="/Index">
+                <a asp-page="/Index" class="sidebar-link @(ViewContext.RouteData.Values["page"]?.ToString() == "/Index" ? "active" : "")">
                     <span class="nav-icon">⌂</span>
                     <span>Home</span>
                 </a>
 
-                <a class="sidebar-link" href="/Services">
+                <a asp-page="/Services" class="sidebar-link @(ViewContext.RouteData.Values["page"]?.ToString() == "/Services" ? "active" : "")">
                     <span class="nav-icon">▦</span>
                     <span>AI Services</span>
                 </a>
@@ -132,7 +132,9 @@
                 </button>
 
                 <div class="topbar-heading">
-                    <span class="topbar-title">Workspace</span>
+                    <span class="topbar-title">
+                    @(ViewData["Title"] ?? "Workspace")
+                    </span>
                     <span class="topbar-subtitle">
                         AI Projects and Services Platform
                     </span>
