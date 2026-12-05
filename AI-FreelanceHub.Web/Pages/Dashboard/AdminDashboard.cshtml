@@ -31,45 +31,59 @@
             </div>
         </div>
 
-        <div class="admin-stats-grid">
-
-            <div class="admin-stat-card">
-                <div class="admin-stat-top">
-                    <span>Total Users</span>
-                    <span class="admin-stat-icon users-icon">U</span>
-                </div>
-                <h3>—</h3>
-                <p>Registered platform users</p>
+        @if (Model.DatabaseError != null)
+        {
+            <div class="admin-database-error" role="alert">
+                <strong>Dashboard data unavailable</strong>
+                <p>@Model.DatabaseError</p>
             </div>
+        }
+        else
+        {
+            <div class="admin-stats-grid">
 
-            <div class="admin-stat-card">
-                <div class="admin-stat-top">
-                    <span>Pending Approvals</span>
-                    <span class="admin-stat-icon approval-icon">A</span>
+                <!-- Total Users -->
+                <div class="admin-stat-card">
+                    <div class="admin-stat-top">
+                        <span>Total Users</span>
+                        <span class="admin-stat-icon users-icon">U</span>
+                    </div>
+                    <h3>@Model.TotalUsers</h3>
+                    <p>Registered platform users</p>
                 </div>
-                <h3>—</h3>
-                <p>Accounts awaiting review</p>
-            </div>
 
-            <div class="admin-stat-card">
-                <div class="admin-stat-top">
-                    <span>Pending Payments</span>
-                    <span class="admin-stat-icon payment-icon">P</span>
+                <!-- Pending Approvals -->
+                <div class="admin-stat-card">
+                    <div class="admin-stat-top">
+                        <span>Pending Approvals</span>
+                        <span class="admin-stat-icon approval-icon">A</span>
+                    </div>
+                    <h3>@Model.PendingApprovals</h3>
+                    <p>Accounts awaiting review</p>
                 </div>
-                <h3>—</h3>
-                <p>Payments awaiting verification</p>
-            </div>
 
-            <div class="admin-stat-card">
-                <div class="admin-stat-top">
-                    <span>Open Complaints</span>
-                    <span class="admin-stat-icon complaint-icon">C</span>
+                <!-- Pending Payments -->
+                <div class="admin-stat-card">
+                    <div class="admin-stat-top">
+                        <span>Pending Payments</span>
+                        <span class="admin-stat-icon payment-icon">P</span>
+                    </div>
+                    <h3>@Model.PendingPayments</h3>
+                    <p>Payments awaiting verification</p>
                 </div>
-                <h3>—</h3>
-                <p>Complaints requiring attention</p>
-            </div>
 
-        </div>
+                <!-- Open Complaints -->
+                <div class="admin-stat-card">
+                    <div class="admin-stat-top">
+                        <span>Open Complaints</span>
+                        <span class="admin-stat-icon complaint-icon">C</span>
+                    </div>
+                    <h3>@Model.OpenComplaints</h3>
+                    <p>Complaints requiring attention</p>
+                </div>
+
+            </div>
+        }
     </section>
 
     <!-- Management Modules -->
@@ -152,7 +166,7 @@
         <div class="admin-empty-state">
             <div class="admin-empty-icon">↻</div>
             <h3>Activity data will appear here</h3>
-            <p>Recent administrative activities will be displayed once the backend integration is completed.</p>
+            <p>Recent administrative activities will be displayed once activity tracking is implemented.</p>
         </div>
     </section>
 
