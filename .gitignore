@@ -19,6 +19,12 @@ Database/*.db
 Database/*.db-shm
 Database/*.db-wal
 
+# SQLite database
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+
 # Mono auto generated files
 mono_crash.*
 
