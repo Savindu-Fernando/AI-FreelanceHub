@@ -57,7 +57,7 @@
                 </a>
 
                 <a asp-page="/Projects"
-                    class="sidebar-link @(ViewContext.RouteData.Values["page"]?.ToString() == "/Projects" ? "active" : "")">
+                   class="sidebar-link @(ViewContext.RouteData.Values["page"]?.ToString() == "/Projects" || ViewContext.RouteData.Values["page"]?.ToString() == "/ProjectDetails" ? "active" : "")">
 
                     <span class="nav-icon">◇</span>
 

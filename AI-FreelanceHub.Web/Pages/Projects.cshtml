@@ -181,6 +181,14 @@
                                 Project #@project.ProjectID
                             </span>
 
+                            <a asp-page="/ProjectDetails"
+                               asp-route-id="@project.ProjectID"
+                               class="secondary-button">
+
+                                View Details &rarr;
+
+                            </a>
+
                             @if (User.Identity?.IsAuthenticated != true)
                             {
                                 <a asp-page="/Account/Login"
