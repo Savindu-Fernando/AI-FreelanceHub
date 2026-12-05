@@ -13,6 +13,21 @@
     <!-- Testing DatabaseStatus connection -->
     <h2>Database Connection Test</h2>
     <p>@Model.DatabaseStatus</p>
+
+    @if (User.Identity?.IsAuthenticated == true)
+{
+    <p>You are logged in as: @User.Identity.Name</p>
+
+    <p>
+        Role:
+        @User.FindFirst(
+            System.Security.Claims.ClaimTypes.Role)?.Value
+    </p>
+}
+else
+{
+    <p>You are not logged in.</p>
+}
     
         <div>
             <span class="welcome-label">PLATFORM OVERVIEW</span>
