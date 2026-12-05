@@ -1,0 +1,23 @@
+@page
+@model AI_FreelanceHub.Web.Pages.Freelancer.IndexModel
+@{
+    ViewData["Title"] = "Overview";
+}
+
+<section class="freelancer-hero">
+<div class="freelancer-avatar" data-avatar aria-hidden="true">CP</div>
+<div><p class="freelancer-eyebrow">YOUR EXPERTISE. YOUR OPPORTUNITIES.</p><h1>Welcome back, <span data-profile="FirstName">Chesni</span></h1><p>Manage your profile, AI expertise and professional services.</p><span class="freelancer-badge" data-profile="AccountStatus">Active</span></div>
+<a class="btn btn-light" asp-page="/Freelancer/Profile">View profile</a>
+</section>
+<div class="freelancer-stats">
+<div class="freelancer-stat-card"><span>Profile completion</span><strong>85%</strong><small>Demo estimate</small></div>
+<div class="freelancer-stat-card"><span>Skills</span><strong data-count="skills">4</strong><small>Your areas of expertise</small></div>
+<div class="freelancer-stat-card"><span>Services</span><strong data-count="services">3</strong><small>Your service offerings</small></div>
+<div class="freelancer-stat-card"><span>Completed projects</span><strong>12</strong><small>Demo statistic</small></div>
+<div class="freelancer-stat-card"><span>Average rating</span><strong>4.8 <span class="freelancer-star">★</span></strong><small>Demo statistic · out of 5</small></div>
+</div>
+<div class="row g-4">
+<div class="col-xl-7"><section class="freelancer-card h-100"><p class="freelancer-eyebrow">MAKE A STRONG FIRST IMPRESSION</p><h2>Your next opportunity starts here</h2><p>A clear profile helps clients understand what you can bring to their next AI project.</p><div class="d-flex justify-content-between mb-2"><strong>Profile readiness</strong><span>85% · demo estimate</span></div><div class="progress mb-4" role="progressbar" aria-label="Demo profile completion" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:85%"></div></div><div class="freelancer-actions"><a class="btn btn-primary" asp-page="/Freelancer/EditProfile">Edit profile</a><a class="btn btn-outline-primary" asp-page="/Freelancer/Skills">Manage skills</a><a class="btn btn-outline-primary" asp-page="/Freelancer/Services">Manage services</a></div></section></div>
+<div class="col-xl-5"><section class="freelancer-card h-100"><h2>Recent activity</h2><p class="text-muted">A preview of your workspace updates</p><ul class="freelancer-activity" id="activity-list"></ul></section></div>
+</div>
+
