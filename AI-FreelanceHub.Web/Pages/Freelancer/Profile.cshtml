@@ -1,0 +1,17 @@
+@page
+@model AI_FreelanceHub.Web.Pages.Freelancer.ProfileModel
+@{
+    ViewData["Title"] = "Profile";
+}
+
+<section class="freelancer-profile-card freelancer-card">
+<div class="freelancer-profile-heading"><div class="freelancer-avatar" data-avatar aria-hidden="true">CP</div><div class="flex-grow-1"><p class="freelancer-eyebrow">FREELANCER PROFILE</p><h1><span data-profile="FirstName"></span> <span data-profile="LastName"></span></h1><div class="freelancer-actions"><span class="freelancer-chip">Freelancer</span><span class="freelancer-badge" data-profile="AccountStatus"></span></div></div><a class="btn btn-primary" asp-page="/Freelancer/EditProfile">Edit profile</a></div>
+<dl class="freelancer-details">
+@* Email is related UserAccount data; all other profile details below belong to Freelancer. *@
+<div><dt>Email</dt><dd data-account="Email"></dd></div><div><dt>Phone</dt><dd data-profile="Phone"></dd></div><div><dt>Country</dt><dd data-profile="Country"></dd></div><div><dt>Hourly rate</dt><dd data-profile="HourlyRate"></dd></div><div><dt>Member since</dt><dd data-profile="JoinDate"></dd></div>
+</dl>
+<div class="freelancer-bio"><h2>About me</h2><p data-profile="Bio"></p></div>
+</section>
+<section class="freelancer-card mt-4"><div class="freelancer-heading"><div><h2>AI expertise</h2><p>Skills, proficiency and hands-on experience</p></div><a class="btn btn-outline-primary" asp-page="/Freelancer/Skills">Manage skills</a></div><div id="profile-skills" class="freelancer-grid"></div></section>
+<section class="freelancer-card mt-4"><div class="freelancer-heading"><div><h2>Professional services</h2><p>Specialist services tailored to your next project</p></div><a class="btn btn-outline-primary" asp-page="/Freelancer/Services">Manage services</a></div><div id="profile-services" class="freelancer-grid"></div></section>
+
