@@ -1,9 +1,11 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.Data.Sqlite;
 
 namespace AI_FreelanceHub.Web.Pages.Dashboard
 {
+    [Authorize(Roles = "Admin")]
     public class AdminDashboardModel : PageModel
     {
         private readonly string _connectionString;
@@ -21,6 +23,7 @@ namespace AI_FreelanceHub.Web.Pages.Dashboard
             _logger = logger;
         }
 
+        // Dashboard statistics
         public long TotalUsers { get; private set; }
 
         public long PendingApprovals { get; private set; }
@@ -29,6 +32,7 @@ namespace AI_FreelanceHub.Web.Pages.Dashboard
 
         public long OpenComplaints { get; private set; }
 
+        // Database error message
         public string? DatabaseError { get; private set; }
 
         public async Task OnGetAsync()
@@ -40,7 +44,7 @@ namespace AI_FreelanceHub.Web.Pages.Dashboard
 
                 await connection.OpenAsync();
 
-                // Enable foreign-key enforcement on this connection.
+                // Enable foreign-key enforcement.
                 await using (var foreignKeyCommand =
                     connection.CreateCommand())
                 {
@@ -50,7 +54,7 @@ namespace AI_FreelanceHub.Web.Pages.Dashboard
                     await foreignKeyCommand.ExecuteNonQueryAsync();
                 }
 
-                // Retrieve all four dashboard statistics.
+                // Retrieve dashboard statistics.
                 await using var command =
                     connection.CreateCommand();
 
