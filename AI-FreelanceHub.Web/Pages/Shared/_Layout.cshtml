@@ -56,9 +56,13 @@
                     <span>AI Services</span>
                 </a>
 
-                <a class="sidebar-link" href="/Projects">
+                <a asp-page="/Projects"
+                    class="sidebar-link @(ViewContext.RouteData.Values["page"]?.ToString() == "/Projects" ? "active" : "")">
+
                     <span class="nav-icon">◇</span>
+
                     <span>Projects</span>
+
                 </a>
 
                 <a class="sidebar-link" href="/Freelancers">
