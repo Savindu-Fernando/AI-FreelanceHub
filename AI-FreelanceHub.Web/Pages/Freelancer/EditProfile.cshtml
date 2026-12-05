@@ -1,0 +1,17 @@
+@page
+@model AI_FreelanceHub.Web.Pages.Freelancer.EditProfileModel
+@{
+    ViewData["Title"] = "Edit profile";
+}
+<header class="freelancer-heading"><div><p class="freelancer-eyebrow">YOUR FREELANCE WORKSPACE</p><h1>Make your profile your own</h1><p>Keep your professional details clear and up to date.</p></div></header>
+<div class="row g-4"><div class="col-xl-8"><form id="profile-form" class="freelancer-card" novalidate>
+<h2>Personal details</h2><p class="text-muted">Fields marked * are required.</p><div class="row g-4">
+<div class="col-md-6"><label class="form-label" for="FirstName">First name *</label><input class="form-control" id="FirstName" name="FirstName" type="text" required maxlength="50" autocomplete="given-name"  /><div class="invalid-feedback">Please enter a valid first name *.</div></div>
+<div class="col-md-6"><label class="form-label" for="LastName">Last name *</label><input class="form-control" id="LastName" name="LastName" type="text" required maxlength="50" autocomplete="family-name"  /><div class="invalid-feedback">Please enter a valid last name *.</div></div>
+<div class="col-md-6"><label class="form-label" for="Phone">Phone</label><input class="form-control" id="Phone" name="Phone" type="tel" maxlength="20" autocomplete="tel" aria-describedby="Phone-help" /><div class="invalid-feedback">Please enter a valid phone.</div><div class="form-text" id="Phone-help">Optional · up to 20 characters.</div></div>
+<div class="col-md-6"><label class="form-label" for="Country">Country *</label><input class="form-control" id="Country" name="Country" type="text" required maxlength="50" autocomplete="country-name"  /><div class="invalid-feedback">Please enter a valid country *.</div></div>
+<div class="col-md-6"><label class="form-label" for="HourlyRate">Hourly rate *</label><div class="input-group has-validation"><span class="input-group-text">LKR</span><input class="form-control" id="HourlyRate" name="HourlyRate" type="number" required min="0" max="99999999.99" step="0.01" aria-describedby="rate-help" /><div class="invalid-feedback">Enter 0 to 99,999,999.99, with up to 2 decimal places.</div></div><div class="form-text" id="rate-help">Per hour · LKR is the demo display currency.</div></div>
+<div class="col-12"><label class="form-label" for="Bio">About you</label><textarea class="form-control" id="Bio" name="Bio" rows="5" maxlength="500" aria-describedby="bio-help bio-count"></textarea><div class="d-flex justify-content-between form-text"><span id="bio-help">Optional · describe your AI expertise.</span><span id="bio-count">0 / 500</span></div></div>
+</div><div class="freelancer-form-actions"><button type="submit" class="btn btn-primary">Save changes</button><a class="btn btn-outline-secondary" asp-page="/Freelancer/Profile">Cancel</a></div></form></div>
+<aside class="col-xl-4"><div class="freelancer-card freelancer-muted-card"><h2>Account details</h2><p>These details are managed separately from your profile.</p><dl class="freelancer-details single"><div><dt>Email</dt><dd data-account="Email"></dd></div><div><dt>Account status</dt><dd data-profile="AccountStatus"></dd></div><div><dt>Member since</dt><dd data-profile="JoinDate"></dd></div></dl></div></aside></div>
+
