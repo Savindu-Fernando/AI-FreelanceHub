@@ -152,7 +152,7 @@
                                 <small>Project Budget</small>
 
                                 <strong class="project-budget">
-                                    $@project.Budget.ToString("N2",
+                                   LKR @project.Budget.ToString("N2",
                                         System.Globalization.CultureInfo.InvariantCulture)
                                 </strong>
                             </div>
@@ -181,21 +181,27 @@
                                 Project #@project.ProjectID
                             </span>
 
-                            <a asp-page="/ProjectDetails"
-                               asp-route-id="@project.ProjectID"
-                               class="secondary-button">
+                            <div class="project-action-buttons">
 
-                                View Details &rarr;
+                                <a asp-page="/ProjectDetails"
+                                   asp-route-id="@project.ProjectID"
+                                   class="secondary-button">
 
-                            </a>
+                                    View Details &rarr;
 
-                            @if (User.Identity?.IsAuthenticated != true)
-                            {
-                                <a asp-page="/Account/Login"
-                                   class="primary-button">
-                                    Log In to Apply
                                 </a>
-                            }
+
+                                @if (User.Identity?.IsAuthenticated != true)
+                                {
+                                    <a asp-page="/Account/Login"
+                                       class="primary-button">
+
+                                        Log In to Apply
+
+                                    </a>
+                                }
+
+                            </div>
 
                         </div>
 
