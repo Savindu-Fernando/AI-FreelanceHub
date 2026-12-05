@@ -2,213 +2,278 @@
 @model IndexModel
 
 @{
-    ViewData["Title"] = "Platform Dashboard";
+    ViewData["Title"] = "Home";
 }
 
-<div class="dashboard-page">
+<div class="home-page">
 
-    <!-- Page heading -->
-    <section class="welcome-section">
+    <!-- Hero Section -->
+    <section class="home-hero">
 
-    <!-- Testing DatabaseStatus connection -->
-    <h2>Database Connection Test</h2>
-    <p>@Model.DatabaseStatus</p>
+        <div class="hero-content">
+            <span class="welcome-label">AI PROJECTS & SERVICES PLATFORM</span>
 
-    @if (User.Identity?.IsAuthenticated == true)
-{
-    <p>You are logged in as: @User.Identity.Name</p>
+            <h1>
+                Find the Right AI Talent
+                for Your Next Project.
+            </h1>
 
-    <p>
-        Role:
-        @User.FindFirst(
-            System.Security.Claims.ClaimTypes.Role)?.Value
-    </p>
-}
-else
-{
-    <p>You are not logged in.</p>
-}
-    
-        <div>
-            <span class="welcome-label">PLATFORM OVERVIEW</span>
-            <h1>Welcome to AI-FreelanceHub 👋</h1>
-            <p>Monitor platform performance, manage projects and connect clients with AI talent.</p>
+            <p>
+                Connect with skilled AI professionals, explore innovative
+                services and bring your ideas to life with AI-FreelanceHub.
+            </p>
+
+            <div class="hero-actions">
+                <a href="/Projects" class="primary-button">
+                    Explore Projects →
+                </a>
+
+                <a href="/Freelancers" class="secondary-button">
+                    Discover Freelancers
+                </a>
+            </div>
         </div>
 
-        <a href="#" class="primary-button">+ Create New Project</a>
-    </section>
-
-    <!-- Platform statistics -->
-    <section class="stats-grid">
-
-        <div class="stat-card">
-            <div class="stat-top">
-                <span class="stat-label">Total Users</span>
-                <span class="stat-icon purple">♙</span>
+        <div class="hero-visual">
+            <div class="hero-visual-card">
+                <span class="hero-visual-icon">AI</span>
+                <h3>Ideas meet Intelligence.</h3>
+                <p>
+                    Discover opportunities and collaborate
+                    with AI professionals.
+                </p>
             </div>
-            <h2>248</h2>
-            <span class="stat-description">Registered platform users</span>
-        </div>
-
-        <div class="stat-card">
-            <div class="stat-top">
-                <span class="stat-label">Total Projects</span>
-                <span class="stat-icon teal">▣</span>
-            </div>
-            <h2>128</h2>
-            <span class="stat-description">Projects published on the platform</span>
-        </div>
-
-        <div class="stat-card">
-            <div class="stat-top">
-                <span class="stat-label">Active Projects</span>
-                <span class="stat-icon orange">◷</span>
-            </div>
-            <h2>36</h2>
-            <span class="stat-description">Projects currently in progress</span>
-        </div>
-
-        <div class="stat-card">
-            <div class="stat-top">
-                <span class="stat-label">Pending Proposals</span>
-                <span class="stat-icon green">▤</span>
-            </div>
-            <h2>24</h2>
-            <span class="stat-description">Proposals awaiting review</span>
         </div>
 
     </section>
 
-    <!-- Main dashboard sections -->
-    <section class="dashboard-grid">
 
-        <!-- Recent projects -->
-        <div class="dashboard-card projects-card">
+    <!-- AI Services Section -->
+    <section class="home-section">
 
-            <div class="card-heading">
-                <div>
-                    <h3>Recent Projects</h3>
-                    <p>Latest projects published across the platform</p>
-                </div>
-                <a href="#">View all →</a>
+        <div class="section-heading">
+            <div>
+                <span class="welcome-label">WHAT WE OFFER</span>
+                <h2>Explore AI Services</h2>
+                <p>
+                    Discover professional services across different
+                    areas of artificial intelligence.
+                </p>
             </div>
 
-            <div class="project-item">
-                <div class="project-avatar purple">AI</div>
-                <div class="project-info">
-                    <h4>AI Chatbot Development</h4>
-                    <p>Python · Machine Learning</p>
-                </div>
-                <div class="project-meta">
-                    <strong>$800</strong>
-                    <span class="status-badge status-open">Open</span>
-                </div>
-            </div>
-
-            <div class="project-item">
-                <div class="project-avatar teal">ML</div>
-                <div class="project-info">
-                    <h4>Predictive Analytics System</h4>
-                    <p>Data Science · Python</p>
-                </div>
-                <div class="project-meta">
-                    <strong>$1,200</strong>
-                    <span class="status-badge status-progress">In Progress</span>
-                </div>
-            </div>
-
-            <div class="project-item">
-                <div class="project-avatar orange">CV</div>
-                <div class="project-info">
-                    <h4>Computer Vision Application</h4>
-                    <p>OpenCV · Deep Learning</p>
-                </div>
-                <div class="project-meta">
-                    <strong>$950</strong>
-                    <span class="status-badge status-open">Open</span>
-                </div>
-            </div>
-
+            <a href="/Services" class="section-link">
+                Explore Services →
+            </a>
         </div>
 
-        <!-- Platform overview -->
-        <div class="dashboard-card quick-actions-card">
+        <div class="service-grid">
 
-            <div class="card-heading">
-                <div>
-                    <h3>Platform Overview</h3>
-                    <p>Explore the main platform sections</p>
-                </div>
-            </div>
-
-            <a href="#" class="quick-action">
-                <span class="action-icon purple">♙</span>
-                <span>
-                    <strong>Manage Users</strong>
-                    <small>View clients and freelancers</small>
-                </span>
-                <span class="action-arrow">→</span>
+            <a href="/Services" class="service-card">
+                <div class="service-icon purple">AI</div>
+                <h3>AI Development</h3>
+                <p>
+                    Intelligent applications and AI-powered solutions
+                    for real-world problems.
+                </p>
+                <span class="service-link">Explore services →</span>
             </a>
 
-            <a href="#" class="quick-action">
-                <span class="action-icon teal">▣</span>
-                <span>
-                    <strong>Explore Projects</strong>
-                    <small>Monitor published projects</small>
-                </span>
-                <span class="action-arrow">→</span>
+            <a href="/Services" class="service-card">
+                <div class="service-icon teal">ML</div>
+                <h3>Machine Learning</h3>
+                <p>
+                    Predictive models, data-driven systems and
+                    intelligent automation.
+                </p>
+                <span class="service-link">Explore services →</span>
             </a>
 
-            <a href="#" class="quick-action">
-                <span class="action-icon orange">▤</span>
-                <span>
-                    <strong>Review Proposals</strong>
-                    <small>Check submitted proposals</small>
-                </span>
-                <span class="action-arrow">→</span>
+            <a href="/Services" class="service-card">
+                <div class="service-icon orange">NLP</div>
+                <h3>Natural Language Processing</h3>
+                <p>
+                    Language-based applications, chatbots and
+                    text analysis solutions.
+                </p>
+                <span class="service-link">Explore services →</span>
+            </a>
+
+            <a href="/Services" class="service-card">
+                <div class="service-icon green">CV</div>
+                <h3>Computer Vision</h3>
+                <p>
+                    Image recognition, visual analysis and
+                    computer vision applications.
+                </p>
+                <span class="service-link">Explore services →</span>
             </a>
 
         </div>
 
     </section>
 
-    <!-- Recent platform activity -->
-    <section class="dashboard-card activity-card">
 
-        <div class="card-heading">
+    <!-- Featured Freelancers Section -->
+    <section class="home-section">
+
+        <div class="section-heading">
             <div>
-                <h3>Recent Platform Activity</h3>
-                <p>Latest updates from across AI-FreelanceHub</p>
+                <span class="welcome-label">AI PROFESSIONALS</span>
+                <h2>Discover AI Talent</h2>
+                <p>
+                    Connect with professionals who can help turn
+                    your AI ideas into reality.
+                </p>
             </div>
-            <a href="#">View all →</a>
+
+            <a href="/Freelancers" class="section-link">
+                Browse Freelancers →
+            </a>
         </div>
 
-        <div class="activity-item">
-            <span class="activity-dot teal-dot"></span>
+        <div class="home-info-card">
+            <div class="info-card-icon">♙</div>
+
             <div>
-                <strong>New freelancer registered</strong>
-                <p>A new AI professional joined the platform.</p>
+                <h3>Find the right professional for your project</h3>
+                <p>
+                    Explore freelancer profiles, review their AI skills
+                    and discover professionals suited to your requirements.
+                </p>
             </div>
-            <small>Recently</small>
+
+            <a href="/Freelancers" class="primary-button">
+                Find Talent →
+            </a>
         </div>
 
-        <div class="activity-item">
-            <span class="activity-dot purple-dot"></span>
+    </section>
+
+
+    <!-- Recent Projects Section -->
+    <section class="home-section">
+
+        <div class="section-heading">
             <div>
-                <strong>New project published</strong>
-                <p>A client published a new AI development project.</p>
+                <span class="welcome-label">LATEST OPPORTUNITIES</span>
+                <h2>Recent Projects</h2>
+                <p>
+                    Explore AI-related opportunities and find projects
+                    that match your professional skills.
+                </p>
             </div>
-            <small>Recently</small>
+
+            <a href="/Projects" class="section-link">
+                View All Projects →
+            </a>
         </div>
 
-        <div class="activity-item">
-            <span class="activity-dot orange-dot"></span>
+        <div class="home-info-card">
+            <div class="info-card-icon">◇</div>
+
             <div>
-                <strong>New proposal submitted</strong>
-                <p>A freelancer submitted a proposal for a project.</p>
+                <h3>Discover new project opportunities</h3>
+                <p>
+                    Browse published projects, review their requirements
+                    and find opportunities to submit proposals.
+                </p>
             </div>
-            <small>Recently</small>
+
+            <a href="/Projects" class="primary-button">
+                Explore Projects →
+            </a>
         </div>
+
+    </section>
+
+
+    <!-- How It Works Section -->
+    <section class="home-section how-it-works">
+
+        <div class="section-heading">
+            <div>
+                <span class="welcome-label">SIMPLE PROCESS</span>
+                <h2>How AI-FreelanceHub Works</h2>
+                <p>
+                    A simple process that connects clients
+                    with skilled AI freelancers.
+                </p>
+            </div>
+        </div>
+
+        <div class="steps-grid">
+
+            <div class="step-card">
+                <span class="step-number">01</span>
+                <h3>Post a Project</h3>
+                <p>
+                    Clients publish AI projects with descriptions,
+                    requirements and budgets.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <span class="step-number">02</span>
+                <h3>Receive Proposals</h3>
+                <p>
+                    Freelancers review opportunities and submit
+                    proposals for suitable projects.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <span class="step-number">03</span>
+                <h3>Select a Freelancer</h3>
+                <p>
+                    Clients review proposals and select the
+                    professional they want to work with.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <span class="step-number">04</span>
+                <h3>Complete the Project</h3>
+                <p>
+                    Work together to complete the project
+                    and share feedback.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Final Call to Action -->
+    <section class="home-cta">
+
+        <span class="welcome-label">GET STARTED TODAY</span>
+
+        <h2>Ready to Bring Your AI Ideas to Life?</h2>
+
+        <p>
+            Join AI-FreelanceHub and connect with opportunities,
+            clients and AI professionals.
+        </p>
+
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a href="/Projects" class="primary-button">
+                Explore Opportunities →
+            </a>
+        }
+        else
+        {
+            <div class="hero-actions">
+                <a asp-page="/Account/ChooseRole" class="primary-button">
+                    Join AI-FreelanceHub →
+                </a>
+
+                <a asp-page="/Account/Login" class="secondary-button">
+                    Sign In
+                </a>
+            </div>
+        }
 
     </section>
 
