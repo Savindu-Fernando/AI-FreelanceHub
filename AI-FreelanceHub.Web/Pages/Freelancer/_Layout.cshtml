@@ -1,0 +1,44 @@
+@{
+    Layout = "/Pages/Shared/_Layout.cshtml";
+    var current = ViewContext.RouteData.Values["page"]?.ToString()?.Split('/').Last() ?? "Index";
+    var moduleSection = current.Contains("Skill") ? "Skills" : current.Contains("Service") ? "Services" : current.Contains("Profile") ? "Profile" : "Index";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/freelancer.css" asp-append-version="true" />
+}
+<div class="freelancer-page" data-page="@current" data-root="@Url.Content("~/Freelancer")">
+    <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-page="/Index">Dashboard</a></li>
+            @if (current == "Index") {
+                <li class="breadcrumb-item active" aria-current="page">Freelancers</li>
+            } else {
+                <li class="breadcrumb-item"><a asp-page="/Freelancer/Index">Freelancer</a></li>
+                @if (current != moduleSection) {
+                    <li class="breadcrumb-item"><a href="@Url.Content("~/Freelancer/" + moduleSection)">@moduleSection</a></li>
+                }
+                <li class="breadcrumb-item active" aria-current="page">@ViewData["Title"]</li>
+            }
+        </ol>
+    </nav>
+    <div class="freelancer-demo"><span><strong>Demo workspace</strong> · Changes stay in this browser tab. No database saves.</span><button type="button" class="btn btn-sm btn-outline-secondary" id="reset-demo">Reset demo</button></div>
+    <nav class="freelancer-tabs" aria-label="Freelancer navigation">
+        @foreach (var item in new[] { ("Index", "Overview"), ("Profile", "My profile"), ("Skills", "My skills"), ("Services", "My services") }) {
+            <a href="@(item.Item1 == "Index" ? Url.Content("~/Freelancer") : Url.Content("~/Freelancer/" + item.Item1))" class="@(moduleSection == item.Item1 ? "active" : "")" aria-current="@(moduleSection == item.Item1 ? "page" : null)">@item.Item2</a>
+        }
+    </nav>
+    <div id="demo-feedback" class="alert alert-success" role="status" hidden></div>
+    <noscript><div class="alert alert-warning">Enable JavaScript to view and interact with this demo workspace.</div></noscript>
+    @RenderBody()
+    <div class="modal fade" id="confirm-modal" tabindex="-1" aria-labelledby="confirm-title" aria-describedby="confirm-description" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+            <div class="modal-header"><h2 class="modal-title fs-5" id="confirm-title">Remove item?</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+            <div class="modal-body"><p id="confirm-description"></p></div>
+            <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="button" class="btn btn-danger" id="confirm-action">Remove</button></div>
+        </div></div>
+    </div>
+</div>
+@section Scripts {
+    <script src="~/js/freelancer-demo.js" asp-append-version="true"></script>
+}
+
