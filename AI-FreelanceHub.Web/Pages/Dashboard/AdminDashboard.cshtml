@@ -1,0 +1,159 @@
+﻿@page
+@model AI_FreelanceHub.Web.Pages.Dashboard.AdminDashboardModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = "_Layout";
+}
+
+<div class="admin-dashboard">
+
+    <!-- Page Header -->
+    <section class="admin-welcome">
+        <div>
+            <span class="admin-eyebrow">ADMINISTRATION</span>
+            <h1>Admin Dashboard</h1>
+            <p>Manage users, payments, complaints and AI platform services.</p>
+        </div>
+
+        <div class="admin-welcome-badge">
+            <span class="admin-status-dot"></span>
+            Administration Panel
+        </div>
+    </section>
+
+    <!-- Overview -->
+    <section class="admin-overview">
+        <div class="admin-section-heading">
+            <div>
+                <h2>Platform Overview</h2>
+                <p>A quick overview of platform administration.</p>
+            </div>
+        </div>
+
+        <div class="admin-stats-grid">
+
+            <div class="admin-stat-card">
+                <div class="admin-stat-top">
+                    <span>Total Users</span>
+                    <span class="admin-stat-icon users-icon">U</span>
+                </div>
+                <h3>—</h3>
+                <p>Registered platform users</p>
+            </div>
+
+            <div class="admin-stat-card">
+                <div class="admin-stat-top">
+                    <span>Pending Approvals</span>
+                    <span class="admin-stat-icon approval-icon">A</span>
+                </div>
+                <h3>—</h3>
+                <p>Accounts awaiting review</p>
+            </div>
+
+            <div class="admin-stat-card">
+                <div class="admin-stat-top">
+                    <span>Pending Payments</span>
+                    <span class="admin-stat-icon payment-icon">P</span>
+                </div>
+                <h3>—</h3>
+                <p>Payments awaiting verification</p>
+            </div>
+
+            <div class="admin-stat-card">
+                <div class="admin-stat-top">
+                    <span>Open Complaints</span>
+                    <span class="admin-stat-icon complaint-icon">C</span>
+                </div>
+                <h3>—</h3>
+                <p>Complaints requiring attention</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Management Modules -->
+    <section class="admin-management">
+        <div class="admin-section-heading">
+            <div>
+                <h2>Platform Management</h2>
+                <p>Access the main administration modules.</p>
+            </div>
+        </div>
+
+        <div class="admin-management-grid">
+
+            <a href="#user-management" class="admin-module-card">
+                <div class="admin-module-icon users-icon">U</div>
+                <div>
+                    <h3>User Management</h3>
+                    <p>Review accounts, approve registrations and manage user status.</p>
+                </div>
+                <span class="admin-module-arrow">→</span>
+            </a>
+
+            <a href="#payment-management" class="admin-module-card">
+                <div class="admin-module-icon payment-icon">P</div>
+                <div>
+                    <h3>Payment Management</h3>
+                    <p>Review payment records and verify payment statuses.</p>
+                </div>
+                <span class="admin-module-arrow">→</span>
+            </a>
+
+            <a href="#complaint-management" class="admin-module-card">
+                <div class="admin-module-icon complaint-icon">!</div>
+                <div>
+                    <h3>Complaints & Disputes</h3>
+                    <p>Review complaints and manage reported disputes.</p>
+                </div>
+                <span class="admin-module-arrow">→</span>
+            </a>
+
+            <a href="#category-management" class="admin-module-card">
+                <div class="admin-module-icon category-icon">C</div>
+                <div>
+                    <h3>AI Categories</h3>
+                    <p>Manage the platform's AI service categories.</p>
+                </div>
+                <span class="admin-module-arrow">→</span>
+            </a>
+
+            <a href="#skill-management" class="admin-module-card">
+                <div class="admin-module-icon skill-icon">S</div>
+                <div>
+                    <h3>AI Skills</h3>
+                    <p>Organise and manage available AI skills.</p>
+                </div>
+                <span class="admin-module-arrow">→</span>
+            </a>
+
+            <a href="#service-management" class="admin-module-card">
+                <div class="admin-module-icon service-icon">A</div>
+                <div>
+                    <h3>AI Services</h3>
+                    <p>Manage the services offered through the platform.</p>
+                </div>
+                <span class="admin-module-arrow">→</span>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- Recent Activity -->
+    <section class="admin-activity">
+        <div class="admin-section-heading">
+            <div>
+                <h2>Recent Administrative Activity</h2>
+                <p>Monitor recent platform administration activities.</p>
+            </div>
+        </div>
+
+        <div class="admin-empty-state">
+            <div class="admin-empty-icon">↻</div>
+            <h3>Activity data will appear here</h3>
+            <p>Recent administrative activities will be displayed once the backend integration is completed.</p>
+        </div>
+    </section>
+
+</div>
