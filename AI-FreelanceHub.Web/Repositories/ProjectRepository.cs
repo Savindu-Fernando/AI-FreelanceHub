@@ -1,0 +1,273 @@
+﻿using Microsoft.Data.Sqlite;
+using System.Globalization;
+
+namespace AI_FreelanceHub.Web.Repositories
+{
+    public class ProjectRepository
+    {
+        private readonly string _connectionString;
+
+        public ProjectRepository(IConfiguration configuration)
+        {
+            _connectionString = configuration.GetConnectionString("DefaultConnection")
+                ?? throw new InvalidOperationException(
+                    "Database connection string not found.");
+        }
+
+        // Retrieve all available AI skills.
+        public async Task<List<SkillOption>> GetSkillsAsync()
+        {
+            var skills = new List<SkillOption>();
+
+            using var connection = new SqliteConnection(_connectionString);
+            await connection.OpenAsync();
+
+            using var command = connection.CreateCommand();
+
+            command.CommandText = @"
+                SELECT SkillID, SkillName
+                FROM AISkill
+                ORDER BY SkillName;
+            ";
+
+            using var reader = await command.ExecuteReaderAsync();
+
+            while (await reader.ReadAsync())
+            {
+                skills.Add(new SkillOption
+                {
+                    SkillID = reader.GetInt32(0),
+                    SkillName = reader.GetString(1)
+                });
+            }
+
+            return skills;
+        }
+
+        // Retrieve the ClientID of an active client account.
+        public async Task<int?> GetActiveClientIdAsync(int userId)
+        {
+            using var connection = new SqliteConnection(_connectionString);
+            await connection.OpenAsync();
+
+            using var command = connection.CreateCommand();
+
+            command.CommandText = @"
+                SELECT c.ClientID
+                FROM Client c
+                INNER JOIN UserAccount u
+                    ON c.UserID = u.UserID
+                WHERE u.UserID = @UserID
+                  AND u.UserRole = 'Client'
+                  AND u.IsActive = 1
+                  AND c.AccountStatus = 'Active';
+            ";
+
+            command.Parameters.AddWithValue("@UserID", userId);
+
+            var result = await command.ExecuteScalarAsync();
+
+            return result == null || result == DBNull.Value
+                ? null
+                : Convert.ToInt32(result);
+        }
+
+        // Stored Procedure Equivalent 01:
+        // Create a project and its skill requirements.
+        public async Task<int> CreateProjectAsync(
+            int userId,
+            string title,
+            string description,
+            decimal budget,
+            DateTime deadline,
+            List<ProjectSkillInput> requirements)
+        {
+            if (string.IsNullOrWhiteSpace(title))
+                throw new ArgumentException("Project title is required.");
+
+            if (string.IsNullOrWhiteSpace(description))
+                throw new ArgumentException("Project description is required.");
+
+            if (budget <= 0)
+                throw new ArgumentException("Budget must be greater than zero.");
+
+            if (deadline.Date <= DateTime.Today)
+                throw new ArgumentException("Deadline must be a future date.");
+
+            if (requirements == null || requirements.Count == 0)
+                throw new ArgumentException("Select at least one required skill.");
+
+            if (requirements.Any(r => r.SkillID <= 0))
+                throw new ArgumentException("Select a valid AI skill.");
+
+            if (requirements.Select(r => r.SkillID).Distinct().Count()
+                != requirements.Count)
+            {
+                throw new ArgumentException(
+                    "Duplicate skills are not allowed.");
+            }
+
+            string[] validLevels =
+            {
+                "Beginner",
+                "Intermediate",
+                "Advanced",
+                "Expert"
+            };
+
+            if (requirements.Any(r => !validLevels.Contains(r.RequiredLevel)))
+                throw new ArgumentException("Invalid proficiency level.");
+
+            using var connection = new SqliteConnection(_connectionString);
+            await connection.OpenAsync();
+
+            using var transaction = connection.BeginTransaction();
+
+            try
+            {
+                int clientId;
+                int projectId;
+
+                // Step 1: Verify client permissions.
+                using (var command = connection.CreateCommand())
+                {
+                    command.Transaction = transaction;
+
+                    command.CommandText = @"
+                        SELECT c.ClientID
+                        FROM Client c
+                        INNER JOIN UserAccount u
+                            ON c.UserID = u.UserID
+                        WHERE u.UserID = @UserID
+                          AND u.UserRole = 'Client'
+                          AND u.IsActive = 1
+                          AND c.AccountStatus = 'Active';
+                    ";
+
+                    command.Parameters.AddWithValue("@UserID", userId);
+
+                    var result = await command.ExecuteScalarAsync();
+
+                    if (result == null || result == DBNull.Value)
+                    {
+                        throw new UnauthorizedAccessException(
+                            "Only active clients can publish projects.");
+                    }
+
+                    clientId = Convert.ToInt32(result);
+                }
+
+                // Step 2: Insert the project.
+                using (var command = connection.CreateCommand())
+                {
+                    command.Transaction = transaction;
+
+                    command.CommandText = @"
+                        INSERT INTO Project
+                        (
+                            ClientID,
+                            Title,
+                            Description,
+                            Budget,
+                            Deadline,
+                            ProjectStatus
+                        )
+                        VALUES
+                        (
+                            @ClientID,
+                            @Title,
+                            @Description,
+                            @Budget,
+                            @Deadline,
+                            'Open'
+                        )
+                        RETURNING ProjectID;
+                    ";
+
+                    command.Parameters.AddWithValue("@ClientID", clientId);
+                    command.Parameters.AddWithValue("@Title", title.Trim());
+                    command.Parameters.AddWithValue(
+                        "@Description", description.Trim());
+                    command.Parameters.AddWithValue("@Budget", budget);
+                    command.Parameters.AddWithValue(
+                        "@Deadline",
+                        deadline.ToString("yyyy-MM-dd",
+                            CultureInfo.InvariantCulture));
+
+                    projectId = Convert.ToInt32(
+                        await command.ExecuteScalarAsync());
+                }
+
+                // Step 3: Insert each required skill.
+                foreach (var requirement in requirements)
+                {
+                    using var command = connection.CreateCommand();
+
+                    command.Transaction = transaction;
+
+                    command.CommandText = @"
+                        INSERT INTO ProjectRequirement
+                        (
+                            ProjectID,
+                            SkillID,
+                            RequiredLevel,
+                            Notes
+                        )
+                        VALUES
+                        (
+                            @ProjectID,
+                            @SkillID,
+                            @RequiredLevel,
+                            @Notes
+                        );
+                    ";
+
+                    command.Parameters.AddWithValue(
+                        "@ProjectID", projectId);
+
+                    command.Parameters.AddWithValue(
+                        "@SkillID", requirement.SkillID);
+
+                    command.Parameters.AddWithValue(
+                        "@RequiredLevel", requirement.RequiredLevel);
+
+                    command.Parameters.AddWithValue(
+                        "@Notes",
+                        string.IsNullOrWhiteSpace(requirement.Notes)
+                            ? (object)DBNull.Value
+                            : requirement.Notes.Trim());
+
+                    await command.ExecuteNonQueryAsync();
+                }
+
+                // Step 4: Save all changes.
+                transaction.Commit();
+
+                return projectId;
+            }
+            catch
+            {
+                transaction.Rollback();
+                throw;
+            }
+        }
+    }
+
+    // Represents an available skill from the database.
+    public class SkillOption
+    {
+        public int SkillID { get; set; }
+
+        public string SkillName { get; set; } = string.Empty;
+    }
+
+    // Represents a skill selected by the client.
+    public class ProjectSkillInput
+    {
+        public int SkillID { get; set; }
+
+        public string RequiredLevel { get; set; } = "Intermediate";
+
+        public string? Notes { get; set; }
+    }
+}

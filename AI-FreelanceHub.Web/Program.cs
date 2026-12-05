@@ -1,3 +1,4 @@
+using AI_FreelanceHub.Web.Repositories;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using AI_FreelanceHub.Web.Data;
 using Microsoft.Data.Sqlite;
@@ -31,6 +32,8 @@ await DatabaseInitializer.InitializeAsync(
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+
+builder.Services.AddScoped<ProjectRepository>();
 
 builder.Services.AddAuthentication(
     CookieAuthenticationDefaults.AuthenticationScheme)

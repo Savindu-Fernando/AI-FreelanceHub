@@ -2183,3 +2183,216 @@ button.detail-action-button {
         grid-column: span 1;
     }
 }
+
+/* =========================================
+   POST A PROJECT PAGE
+========================================= */
+
+.post-project-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    margin-top: 28px;
+}
+
+.post-project-alert {
+    margin-top: 24px;
+}
+
+.post-project-alert .secondary-button {
+    margin-top: 16px;
+}
+
+/* Form layout */
+
+.project-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.project-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+    min-width: 0;
+}
+
+.project-form-group label {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.project-form-group input,
+.project-form-group textarea,
+.project-form-group select {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.project-form-group input:focus,
+.project-form-group textarea:focus,
+.project-form-group select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.08);
+}
+
+.project-form-group input::placeholder,
+.project-form-group textarea::placeholder {
+    color: #94A3B8;
+}
+
+.project-form-group textarea {
+    resize: vertical;
+    min-height: 140px;
+    line-height: 1.8;
+}
+
+.project-form-group small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.project-form-group .field-validation-error {
+    color: var(--danger);
+    font-size: 12px;
+}
+
+.project-form-group .input-validation-error {
+    border-color: var(--danger);
+}
+
+/* Skill requirements */
+
+.skill-requirement-row {
+    padding: 22px;
+    margin-bottom: 16px;
+    border: 1px solid #E2E8F0;
+    border-radius: 11px;
+    background: var(--background);
+}
+
+.skill-row-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.skill-row-title {
+    margin: 0;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.skill-requirement-row .project-form-group:last-child {
+    margin-bottom: 0;
+}
+
+.remove-skill-button {
+    padding: 7px 11px;
+    border: 1px solid #FECACA;
+    border-radius: 6px;
+    background: #FEF2F2;
+    color: var(--danger);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.remove-skill-button:hover {
+    background: #FEE2E2;
+}
+
+.remove-skill-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.add-skill-button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* Validation */
+
+.form-validation.validation-summary-errors {
+    padding: 15px 18px;
+    border: 1px solid #FECACA;
+    border-radius: 9px;
+    background: #FEF2F2;
+    color: var(--danger);
+    font-size: 13px;
+}
+
+.form-validation.validation-summary-valid {
+    display: none;
+}
+
+.form-validation ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.form-validation li {
+    line-height: 1.8;
+}
+
+/* Form actions */
+
+.post-project-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.publish-project-button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    padding: 14px 24px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+
+    .project-form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .skill-requirement-row {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .post-project-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .post-project-actions a,
+    .post-project-actions button {
+        width: 100%;
+    }
+}

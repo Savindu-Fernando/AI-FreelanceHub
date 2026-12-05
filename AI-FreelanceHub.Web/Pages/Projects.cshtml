@@ -39,8 +39,20 @@
                 </p>
             }
 
-            <div class="services-count">
-                @Model.Projects.Count open projects
+            <div class="hero-actions">
+
+                <div class="services-count">
+                    @Model.Projects.Count open projects
+                </div>
+
+                @if (User.IsInRole("Client"))
+                {
+                    <a asp-page="/Client/PostProject"
+                        class="primary-button">
+                        + Post a Project
+                    </a>
+                }
+
             </div>
 
         </div>
