@@ -3,50 +3,166 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - AI_FreelanceHub.Web</title>
+
+    <title>@ViewData["Title"] - AI-FreelanceHub</title>
+
     <script type="importmap"></script>
+
+    <!-- Bootstrap -->
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <!-- Application styles -->
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/AI_FreelanceHub.Web.styles.css" asp-append-version="true" />
+
+    <!-- Razor CSS isolation bundle -->
+    <link rel="stylesheet" href="~/AI-FreelanceHub.Web.styles.css" asp-append-version="true" />
+
 </head>
+
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container">
-                <a class="navbar-brand" asp-area="" asp-page="/Index">AI_FreelanceHub.Web</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Privacy">Privacy</a>
-                        </li>
-                    </ul>
+
+    <div class="app-shell">
+
+        <!-- SIDEBAR -->
+        <aside class="app-sidebar">
+
+            <a class="sidebar-brand" asp-page="/Index">
+                <span class="brand-mark">AI</span>
+                <span>FreelanceHub</span>
+            </a>
+
+            <div class="sidebar-label">WORKSPACE</div>
+
+            <nav class="sidebar-nav">
+
+                <a class="sidebar-link active" asp-page="/Index">
+                    <span>▦</span>
+                    Dashboard
+                </a>
+
+                <a class="sidebar-link" href="#">
+                    <span>♙</span>
+                    Clients
+                </a>
+
+                <a class="sidebar-link" href="#">
+                    <span>♟</span>
+                    Freelancers
+                </a>
+
+                <a class="sidebar-link" href="#">
+                    <span>✦</span>
+                    AI Services
+                </a>
+
+                <a class="sidebar-link" href="#">
+                    <span>▣</span>
+                    Projects
+                </a>
+
+                <a class="sidebar-link" href="#">
+                    <span>▤</span>
+                    Proposals
+                </a>
+
+                <a class="sidebar-link" href="#">
+                    <span>◇</span>
+                    Assignments
+                </a>
+
+                <a class="sidebar-link" href="#">
+                    <span>＄</span>
+                    Payments
+                </a>
+
+                <a class="sidebar-link" href="#">
+                    <span>▥</span>
+                    Reports
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-label">PREFERENCES</div>
+
+                <a class="sidebar-link" href="#">
+                    <span>⚙</span>
+                    Settings
+                </a>
+
+                <a class="sidebar-link" href="#">
+                    <span>?</span>
+                    Help &amp; Support
+                </a>
+
+                <div class="sidebar-user">
+                    <div class="user-avatar">SF</div>
+
+                    <div>
+                        <strong>Platform Admin</strong>
+                        <small>Administrator</small>
+                    </div>
                 </div>
+
             </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
+
+        </aside>
+
+        <!-- MAIN APPLICATION -->
+        <div class="app-main">
+
+            <!-- TOP BAR -->
+            <header class="app-topbar">
+
+                <div class="topbar-heading">
+                    <span class="topbar-eyebrow">AI-FREELANCEHUB</span>
+                    <strong>@ViewData["Title"]</strong>
+                </div>
+
+                <div class="topbar-actions">
+
+                    <button class="topbar-icon"
+                            type="button"
+                            aria-label="Notifications">
+                        ♧
+                    </button>
+
+                    <div class="topbar-profile">
+
+                        <div class="user-avatar">SF</div>
+
+                        <div>
+                            <strong>Administrator</strong>
+                            <small>Platform Admin</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- PAGE CONTENT -->
+            <main class="app-content">
+                @RenderBody()
+            </main>
+
+            <!-- FOOTER -->
+            <footer class="app-footer">
+                © 2026 AI-FreelanceHub. All rights reserved.
+            </footer>
+
+        </div>
+
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - AI_FreelanceHub.Web - <a asp-area="" asp-page="/Privacy">Privacy</a>
-        </div>
-    </footer>
-
+    <!-- JavaScript -->
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
+
 </body>
 </html>

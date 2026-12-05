@@ -1,10 +1,182 @@
 ﻿@page
 @model IndexModel
+
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Platform Dashboard";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="dashboard-page">
+
+    <section class="welcome-section">
+        <div>
+            <span class="welcome-label">PLATFORM OVERVIEW</span>
+            <h1>Welcome to AI-FreelanceHub 👋</h1>
+            <p>Monitor projects, manage clients and connect with AI talent.</p>
+        </div>
+        <a href="#" class="primary-button">+ Create New Project</a>
+    </section>
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span class="stat-label">Total Users</span>
+                <span class="stat-icon purple">♙</span>
+            </div>
+            <h2>@Model.TotalUsers</h2>
+            <span class="stat-description">Registered platform users</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span class="stat-label">Total Projects</span>
+                <span class="stat-icon teal">▣</span>
+            </div>
+            <h2>@Model.TotalProjects</h2>
+            <span class="stat-description">Projects published on the platform</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span class="stat-label">Active Projects</span>
+                <span class="stat-icon orange">◷</span>
+            </div>
+            <h2>@Model.ActiveProjects</h2>
+            <span class="stat-description">Projects currently in progress</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span class="stat-label">Pending Proposals</span>
+                <span class="stat-icon green">▤</span>
+            </div>
+            <h2>@Model.PendingProposals</h2>
+            <span class="stat-description">Proposals awaiting review</span>
+        </div>
+
+    </section>
+
+    <section class="dashboard-grid">
+
+        <div class="dashboard-card projects-card">
+            <div class="card-heading">
+                <div>
+                    <h3>Recent Projects</h3>
+                    <p>Latest projects published across the platform</p>
+                </div>
+                <a href="#">View all →</a>
+            </div>
+
+            <div class="project-item">
+                <div class="project-avatar purple">AI</div>
+                <div class="project-info">
+                    <h4>AI Chatbot Development</h4>
+                    <p>Python · Machine Learning</p>
+                </div>
+                <div class="project-meta">
+                    <strong>LKR 240,000</strong>
+                    <span class="status-badge status-open">Open</span>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <div class="project-avatar teal">ML</div>
+                <div class="project-info">
+                    <h4>Predictive Analytics System</h4>
+                    <p>Data Science · Python</p>
+                </div>
+                <div class="project-meta">
+                    <strong>LKR 360,000</strong>
+                    <span class="status-badge status-progress">In Progress</span>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <div class="project-avatar orange">CV</div>
+                <div class="project-info">
+                    <h4>Computer Vision Application</h4>
+                    <p>OpenCV · Deep Learning</p>
+                </div>
+                <div class="project-meta">
+                    <strong>LKR 285,000</strong>
+                    <span class="status-badge status-open">Open</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-card quick-actions-card">
+            <div class="card-heading">
+                <div>
+                    <h3>Platform Overview</h3>
+                    <p>Explore the main platform sections</p>
+                </div>
+            </div>
+
+            <a href="#" class="quick-action">
+                <span class="action-icon purple">♙</span>
+                <span>
+                    <strong>Manage Users</strong>
+                    <small>View clients and freelancers</small>
+                </span>
+                <span class="action-arrow">→</span>
+            </a>
+
+            <a href="#" class="quick-action">
+                <span class="action-icon teal">▣</span>
+                <span>
+                    <strong>Explore Projects</strong>
+                    <small>Monitor published projects</small>
+                </span>
+                <span class="action-arrow">→</span>
+            </a>
+
+            <a href="#" class="quick-action">
+                <span class="action-icon orange">▤</span>
+                <span>
+                    <strong>Review Proposals</strong>
+                    <small>Check submitted proposals</small>
+                </span>
+                <span class="action-arrow">→</span>
+            </a>
+        </div>
+
+    </section>
+
+    <section class="dashboard-card activity-card">
+        <div class="card-heading">
+            <div>
+                <h3>Recent Platform Activity</h3>
+                <p>Latest updates from across AI-FreelanceHub</p>
+            </div>
+            <a href="#">View all →</a>
+        </div>
+
+        <div class="activity-item">
+            <span class="activity-dot teal-dot"></span>
+            <div>
+                <strong>New freelancer registered</strong>
+                <p>A new AI professional joined the platform.</p>
+            </div>
+            <small>Recently</small>
+        </div>
+
+        <div class="activity-item">
+            <span class="activity-dot purple-dot"></span>
+            <div>
+                <strong>New project published</strong>
+                <p>A client published a new AI development project.</p>
+            </div>
+            <small>Recently</small>
+        </div>
+
+        <div class="activity-item">
+            <span class="activity-dot orange-dot"></span>
+            <div>
+                <strong>New proposal submitted</strong>
+                <p>A freelancer submitted a proposal for a project.</p>
+            </div>
+            <small>Recently</small>
+        </div>
+    </section>
+
 </div>

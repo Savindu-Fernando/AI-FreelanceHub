@@ -1,0 +1,379 @@
+/* =========================================
+   AI-FREELANCEHUB MAIN DASHBOARD
+   Theme: Navy, Indigo, Teal
+========================================= */
+
+:root {
+    --dashboard-navy: #172554;
+    --dashboard-indigo: #4F46E5;
+    --dashboard-teal: #0D9488;
+    --dashboard-bg: #F8FAFC;
+    --dashboard-white: #FFFFFF;
+    --dashboard-text: #0F172A;
+    --dashboard-muted: #64748B;
+    --dashboard-border: #CBD5E1;
+    --dashboard-danger: #DC2626;
+    --dashboard-warning: #D97706;
+}
+
+/* Dashboard page */
+
+.dashboard-page {
+    padding: 32px;
+    background: var(--dashboard-bg);
+    min-height: 100vh;
+    color: var(--dashboard-text);
+}
+
+/* Welcome section */
+
+.welcome-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+    .welcome-section h1 {
+        font-size: 30px;
+        font-weight: 700;
+        margin: 8px 0;
+    }
+
+    .welcome-section p {
+        color: var(--dashboard-muted);
+        margin: 0;
+    }
+
+.welcome-label {
+    color: var(--dashboard-indigo);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+/* Primary button */
+
+.primary-button {
+    display: inline-block;
+    background: var(--dashboard-indigo);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+    .primary-button:hover {
+        background: #3730A3;
+        color: white;
+    }
+
+/* Statistics cards */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card,
+.dashboard-card {
+    background: var(--dashboard-white);
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-label {
+    color: var(--dashboard-muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.stat-card h2 {
+    font-size: 27px;
+    font-weight: 700;
+    margin: 14px 0 8px;
+}
+
+.stat-description {
+    color: var(--dashboard-muted);
+    font-size: 12px;
+}
+
+.stat-icon,
+.project-avatar,
+.action-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+.stat-icon {
+    width: 40px;
+    height: 40px;
+}
+
+.purple {
+    background: #EEF2FF;
+    color: var(--dashboard-indigo);
+}
+
+.teal {
+    background: #CCFBF1;
+    color: #0F766E;
+}
+
+.orange {
+    background: #FFEDD5;
+    color: #C2410C;
+}
+
+.green {
+    background: #DCFCE7;
+    color: #15803D;
+}
+
+/* Main dashboard grid */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+    .card-heading h3 {
+        font-size: 16px;
+        font-weight: 700;
+        margin: 0 0 5px;
+    }
+
+    .card-heading p {
+        color: var(--dashboard-muted);
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .card-heading a {
+        color: var(--dashboard-indigo);
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+/* Recent projects */
+
+.project-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+    .project-item:last-child {
+        border-bottom: none;
+    }
+
+.project-avatar {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+}
+
+.project-info {
+    flex: 1;
+}
+
+    .project-info h4 {
+        font-size: 13px;
+        font-weight: 700;
+        margin: 0 0 5px;
+    }
+
+    .project-info p {
+        color: var(--dashboard-muted);
+        font-size: 11px;
+        margin: 0;
+    }
+
+.project-meta {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+    .project-meta strong {
+        font-size: 13px;
+    }
+
+.status-badge {
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.status-open {
+    background: #DCFCE7;
+    color: #15803D;
+}
+
+.status-progress {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+/* Platform quick actions */
+
+.quick-action {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #E2E8F0;
+    color: var(--dashboard-text);
+    text-decoration: none;
+}
+
+    .quick-action:last-child {
+        border-bottom: none;
+    }
+
+.action-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+}
+
+.quick-action strong,
+.quick-action small {
+    display: block;
+}
+
+.quick-action strong {
+    font-size: 12px;
+}
+
+.quick-action small {
+    color: var(--dashboard-muted);
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.action-arrow {
+    margin-left: auto;
+    color: var(--dashboard-muted);
+    font-size: 18px;
+}
+
+/* Recent activity */
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+    .activity-item:last-child {
+        border-bottom: none;
+    }
+
+    .activity-item div {
+        flex: 1;
+    }
+
+    .activity-item strong {
+        font-size: 12px;
+    }
+
+    .activity-item p {
+        color: var(--dashboard-muted);
+        font-size: 11px;
+        margin: 5px 0 0;
+    }
+
+    .activity-item small {
+        color: var(--dashboard-muted);
+        font-size: 10px;
+    }
+
+.activity-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.teal-dot {
+    background: var(--dashboard-teal);
+}
+
+.purple-dot {
+    background: var(--dashboard-indigo);
+}
+
+.orange-dot {
+    background: var(--dashboard-warning);
+}
+
+/* Responsive layout */
+
+@media (max-width: 1100px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-page {
+        padding: 18px;
+    }
+
+    .welcome-section {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+        .welcome-section h1 {
+            font-size: 24px;
+        }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-item {
+        flex-wrap: wrap;
+    }
+}

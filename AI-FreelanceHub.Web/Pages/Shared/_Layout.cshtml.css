@@ -1,48 +1,301 @@
-﻿/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-for details on configuring this project to bundle and minify static web assets. */
+﻿/* =========================================
+   AI-FREELANCEHUB SHARED APPLICATION LAYOUT
+   Theme: Navy, Indigo, Teal
+========================================= */
 
-a.navbar-brand {
-  white-space: normal;
-  text-align: center;
-  word-break: break-all;
+:root {
+    --dashboard-navy: #172554;
+    --dashboard-indigo: #4F46E5;
+    --dashboard-teal: #0D9488;
+    --dashboard-bg: #F8FAFC;
+    --dashboard-white: #FFFFFF;
+    --dashboard-text: #0F172A;
+    --dashboard-muted: #64748B;
+    --dashboard-border: #E2E8F0;
 }
 
-a {
-  color: #0077cc;
+/* Main application shell */
+
+.app-shell {
+    display: flex;
+    min-height: 100vh;
+    background: var(--dashboard-bg);
+    color: var(--dashboard-text);
+    font-family: Inter, "Segoe UI", sans-serif;
 }
 
-.btn-primary {
-  color: #fff;
-  background-color: #1b6ec2;
-  border-color: #1861ac;
+/* Sidebar */
+
+.app-sidebar {
+    width: 250px;
+    min-width: 250px;
+    min-height: 100vh;
+    background: var(--dashboard-navy);
+    color: #FFFFFF;
+    padding: 25px 16px;
+    display: flex;
+    flex-direction: column;
 }
 
-.nav-pills .nav-link.active, .nav-pills .show > .nav-link {
-  color: #fff;
-  background-color: #1b6ec2;
-  border-color: #1861ac;
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 5px 9px 30px;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 700;
 }
 
-.border-top {
-  border-top: 1px solid #e5e5e5;
-}
-.border-bottom {
-  border-bottom: 1px solid #e5e5e5;
-}
-
-.box-shadow {
-  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
-}
-
-button.accept-policy {
-  font-size: 1rem;
-  line-height: inherit;
+.brand-mark {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--dashboard-indigo);
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 800;
 }
 
-.footer {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  white-space: nowrap;
-  line-height: 60px;
+.sidebar-label {
+    padding: 12px 10px;
+    color: #94A3B8;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 13px;
+    border-radius: 8px;
+    color: #CBD5E1;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+    .sidebar-link span {
+        width: 20px;
+        text-align: center;
+        font-size: 16px;
+    }
+
+    .sidebar-link:hover {
+        background: rgba(255, 255, 255, 0.09);
+        color: #FFFFFF;
+    }
+
+    .sidebar-link.active {
+        background: var(--dashboard-indigo);
+        color: #FFFFFF;
+        font-weight: 600;
+    }
+
+/* Sidebar bottom section */
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 25px;
+}
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-top: 25px;
+    padding: 15px 8px 5px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.user-avatar {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #C7D2FE;
+    color: var(--dashboard-navy);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.sidebar-user strong,
+.sidebar-user small {
+    display: block;
+}
+
+.sidebar-user strong {
+    font-size: 12px;
+}
+
+.sidebar-user small {
+    margin-top: 4px;
+    color: #94A3B8;
+    font-size: 11px;
+}
+
+/* Main content area */
+
+.app-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Top navigation */
+
+.app-topbar {
+    height: 76px;
+    min-height: 76px;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--dashboard-border);
+}
+
+.topbar-heading strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.topbar-eyebrow {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--dashboard-muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.topbar-icon {
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--dashboard-border);
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: var(--dashboard-muted);
+    cursor: pointer;
+}
+
+.topbar-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+    .topbar-profile strong,
+    .topbar-profile small {
+        display: block;
+    }
+
+    .topbar-profile strong {
+        font-size: 12px;
+    }
+
+    .topbar-profile small {
+        margin-top: 3px;
+        color: var(--dashboard-muted);
+        font-size: 10px;
+    }
+
+/* Page content */
+
+.app-content {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Footer */
+
+.app-footer {
+    padding: 17px 32px;
+    border-top: 1px solid var(--dashboard-border);
+    background: #FFFFFF;
+    color: var(--dashboard-muted);
+    font-size: 11px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+    .app-sidebar {
+        width: 210px;
+        min-width: 210px;
+    }
+
+    .app-topbar {
+        padding: 0 20px;
+    }
+}
+
+@media (max-width: 650px) {
+    .app-shell {
+        flex-direction: column;
+    }
+
+    .app-sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+        padding: 12px;
+    }
+
+    .sidebar-brand {
+        padding-bottom: 12px;
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar-label,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .sidebar-link {
+        padding: 9px;
+        font-size: 11px;
+    }
+
+    .app-topbar {
+        height: auto;
+        min-height: 68px;
+        padding: 12px 16px;
+    }
+
+    .topbar-profile > div:last-child {
+        display: none;
+    }
+
+    .app-footer {
+        padding: 14px 16px;
+    }
 }
