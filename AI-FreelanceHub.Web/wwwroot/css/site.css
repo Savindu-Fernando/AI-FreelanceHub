@@ -2396,3 +2396,148 @@ button.detail-action-button {
         width: 100%;
     }
 }
+
+/* =========================================
+   CLIENT DASHBOARD
+========================================= */
+
+/* Account approval notice */
+
+.client-account-notice {
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    border: 1px solid #FDE68A;
+    border-radius: 12px;
+    background: #FFFBEB;
+    color: #92400E;
+}
+
+.client-account-notice h3 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.client-account-notice p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* Recent project links */
+
+.client-project-link {
+    color: var(--text);
+    text-decoration: none;
+}
+
+.client-project-link:hover {
+    color: var(--primary);
+}
+
+/* Additional project statuses */
+
+.status-completed {
+    background: #DCFCE7;
+    color: #15803D;
+}
+
+.status-cancelled {
+    background: #FEE2E2;
+    color: #DC2626;
+}
+
+.status-neutral {
+    background: #F1F5F9;
+    color: #64748B;
+}
+
+/* Empty state */
+
+.client-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 20px;
+    text-align: center;
+    min-height: 220px;
+}
+
+.client-empty-state h3 {
+    margin: 16px 0 8px;
+    font-size: 15px;
+}
+
+.client-empty-state p {
+    max-width: 320px;
+    margin: 0 0 20px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* Budget overview */
+
+.client-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.client-overview-grid > div {
+    min-width: 0;
+}
+
+.client-overview-grid > div:not(:first-child) {
+    padding-left: 24px;
+    border-left: 1px solid #E2E8F0;
+}
+
+.client-overview-grid span {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 550;
+}
+
+.client-overview-grid h2 {
+    margin: 12px 0 8px;
+    font-size: clamp(18px, 2vw, 25px);
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+
+.client-overview-grid small {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.client-budget-value {
+    color: var(--teal);
+}
+
+.account-active {
+    color: #15803D;
+}
+
+.account-pending {
+    color: var(--warning);
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+
+    .client-overview-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .client-overview-grid > div:not(:first-child) {
+        padding-left: 0;
+        padding-top: 20px;
+        border-left: none;
+        border-top: 1px solid #E2E8F0;
+    }
+}
