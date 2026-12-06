@@ -1,0 +1,247 @@
+﻿@page
+@model AI_FreelanceHub.Web.Pages.Client.MyProfileModel
+
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="account-profile-page">
+
+    <section class="welcome-section">
+
+        <div>
+            <span class="welcome-label">
+                MY ACCOUNT
+            </span>
+
+            <h1>My Profile</h1>
+
+            <p>
+                Manage your personal and business information.
+            </p>
+        </div>
+
+    </section>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="project-success-message" role="status">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+    {
+        <div class="project-error-message" role="alert">
+            @Model.ErrorMessage
+        </div>
+    }
+
+    @if (Model.Profile != null)
+    {
+        var statusClass = Model.Profile.AccountStatus switch
+        {
+            "Active" => "status-open",
+            "Pending" => "status-progress",
+            "Suspended" => "status-cancelled",
+            "Closed" => "status-cancelled",
+            _ => "status-neutral"
+        };
+
+        <!-- Profile Overview -->
+
+        <section class="dashboard-card profile-overview">
+
+            <div class="profile-overview-avatar">
+                @Model.Initials
+            </div>
+
+            <div class="profile-overview-info">
+
+                <h2>@Model.Profile.ContactPerson</h2>
+
+                <p>@Model.Profile.OrganizationName</p>
+
+                <div class="profile-overview-badges">
+
+                    <span class="profile-role-badge">
+                        Client
+                    </span>
+
+                    <span class="status-badge @statusClass">
+                        @Model.Profile.AccountStatus
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="profile-member-info">
+
+                <small>Member Since</small>
+
+                <strong>
+                    @Model.Profile.JoinDate.Split(' ')[0]
+                </strong>
+
+            </div>
+
+        </section>
+
+        @if (!Model.CanEdit)
+        {
+            <div class="project-error-message">
+                Your account status does not currently
+                permit profile updates.
+            </div>
+        }
+
+        <form method="post" class="profile-edit-form">
+
+            <div asp-validation-summary="All"
+                 class="form-validation"></div>
+
+            <fieldset disabled="@(!Model.CanEdit)"
+                      class="profile-fieldset">
+
+                <!-- Personal Information -->
+
+                <section class="dashboard-card profile-form-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <h3>Personal Information</h3>
+                            <p>Update your contact details.</p>
+                        </div>
+                    </div>
+
+                    <div class="profile-form-grid">
+
+                        <div class="project-form-group">
+
+                            <label asp-for="ContactPerson">
+                                Full Name
+                            </label>
+
+                            <input asp-for="ContactPerson" />
+
+                            <span asp-validation-for="ContactPerson"
+                                  class="form-validation"></span>
+
+                        </div>
+
+                        <div class="project-form-group">
+
+                            <label asp-for="Phone">
+                                Phone Number
+                            </label>
+
+                            <input asp-for="Phone" type="tel" />
+
+                            <span asp-validation-for="Phone"
+                                  class="form-validation"></span>
+
+                        </div>
+
+                        <div class="project-form-group">
+
+                            <label>Email Address</label>
+
+                            <input type="email"
+                                   value="@Model.Profile.Email"
+                                   readonly />
+
+                            <small class="profile-field-help">
+                                Email can be managed in account settings.
+                            </small>
+
+                        </div>
+
+                        <div class="project-form-group">
+
+                            <label asp-for="Country">
+                                Country
+                            </label>
+
+                            <input asp-for="Country" />
+
+                            <span asp-validation-for="Country"
+                                  class="form-validation"></span>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Business Information -->
+
+                <section class="dashboard-card profile-form-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <h3>Business Information</h3>
+                            <p>Manage your organization details.</p>
+                        </div>
+                    </div>
+
+                    <div class="profile-form-grid">
+
+                        <div class="project-form-group">
+
+                            <label asp-for="OrganizationName">
+                                Organization Name
+                            </label>
+
+                            <input asp-for="OrganizationName" />
+
+                            <span asp-validation-for="OrganizationName"
+                                  class="form-validation"></span>
+
+                        </div>
+
+                        <div class="project-form-group">
+
+                            <label asp-for="Industry">
+                                Industry
+                            </label>
+
+                            <input asp-for="Industry"
+                                   placeholder="e.g. Information Technology" />
+
+                            <span asp-validation-for="Industry"
+                                  class="form-validation"></span>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                @if (Model.CanEdit)
+                {
+                    <div class="profile-form-actions">
+
+                        <a asp-page="/Client/MyProfile"
+                           class="secondary-button">
+
+                            Discard Changes
+
+                        </a>
+
+                        <button type="submit"
+                                class="primary-button">
+
+                            Save Changes
+
+                        </button>
+
+                    </div>
+                }
+
+            </fieldset>
+
+        </form>
+    }
+
+</div>
