@@ -2684,3 +2684,270 @@ button.detail-action-button {
     }
 
 }
+
+/* Project success notification */
+
+.project-success-message {
+    padding: 15px 18px;
+    margin-bottom: 24px;
+    border: 1px solid #BBF7D0;
+    border-radius: 9px;
+    background: #F0FDF4;
+    color: #15803D;
+    font-size: 13px;
+    font-weight: 550;
+}
+
+/* Project error notification */
+
+.project-error-message {
+    padding: 15px 18px;
+    margin-bottom: 24px;
+    border: 1px solid #FECACA;
+    border-radius: 9px;
+    background: #FEF2F2;
+    color: #DC2626;
+    font-size: 13px;
+    font-weight: 550;
+}
+
+
+/* =========================================
+   REUSABLE CONFIRMATION MODAL
+========================================= */
+
+.confirmation-modal {
+    width: calc(100% - 32px);
+    max-width: 440px;
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    margin: auto;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 24px 80px rgba(15, 23, 42, 0.22);
+}
+
+.confirmation-modal[open] {
+    animation: confirmationModalIn 0.2s ease-out;
+}
+
+/* Background overlay */
+
+.confirmation-modal::backdrop {
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
+    animation: confirmationBackdropIn 0.2s ease-out;
+}
+
+html {
+    overflow-y: scroll;
+}
+
+html:has(.confirmation-modal[open]) {
+    overflow-y: scroll;
+}
+
+/* Modal content */
+
+.confirmation-modal-content {
+    padding: 28px;
+}
+
+.confirmation-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+/* Warning icon */
+
+.confirmation-warning-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #FEE2E2;
+    color: var(--danger);
+}
+
+/* Close button */
+
+.confirmation-close-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.confirmation-close-button:hover {
+    background: #F1F5F9;
+    color: var(--text);
+}
+
+/* Heading and description */
+
+.confirmation-modal h2 {
+    margin: 0 0 10px;
+    color: var(--text);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.confirmation-description {
+    margin: 0 0 20px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Selected project information */
+
+.confirmation-project-info {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 16px;
+    margin-bottom: 16px;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    background: #F8FAFC;
+}
+
+.confirmation-project-info span {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}
+
+.confirmation-project-info strong {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.confirmation-project-info small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.confirmation-warning-text {
+    color: var(--danger);
+    font-size: 12px;
+    font-weight: 550;
+}
+
+/* Modal actions */
+
+.confirmation-modal-actions {
+    display: flex;
+    gap: 12px;
+    padding-top: 22px;
+    margin-top: 22px;
+    border-top: 1px solid #E2E8F0;
+}
+
+.confirmation-modal-actions > button {
+    flex: 1;
+    min-height: 44px;
+    justify-content: center;
+}
+
+/* Destructive action button */
+
+.confirmation-danger-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 18px;
+    border: 1px solid var(--danger);
+    border-radius: 9px;
+    background: var(--danger);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.confirmation-danger-button:hover:not(:disabled) {
+    background: #B91C1C;
+    border-color: #B91C1C;
+}
+
+.confirmation-danger-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.confirmation-modal button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* Animations */
+
+@keyframes confirmationModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes confirmationBackdropIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 480px) {
+
+    .confirmation-modal-content {
+        padding: 22px;
+    }
+
+    .confirmation-modal-actions {
+        flex-direction: column;
+    }
+
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .confirmation-modal[open],
+    .confirmation-modal::backdrop {
+        animation: none;
+    }
+
+}

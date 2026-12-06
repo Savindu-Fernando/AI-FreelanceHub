@@ -67,5 +67,47 @@ namespace AI_FreelanceHub.Web.Pages.Client
                 return Page();
             }
         }
+
+        public async Task<IActionResult> OnPostCancelAsync(
+            int projectId)
+        {
+            if (!int.TryParse(
+                User.FindFirstValue(ClaimTypes.NameIdentifier),
+                out int userId))
+            {
+                return Challenge();
+            }
+
+            if (projectId <= 0)
+                return NotFound();
+
+            try
+            {
+                bool cancelled = await _repository
+                    .CancelProjectAsync(userId, projectId);
+
+                if (cancelled)
+                {
+                    TempData["SuccessMessage"] =
+                        "Your project has been cancelled successfully.";
+                }
+                else
+                {
+                    TempData["ErrorMessage"] =
+                        "This project is unavailable or cannot be cancelled.";
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(
+                    ex, "Failed to cancel project.");
+
+                TempData["ErrorMessage"] =
+                    "Unable to cancel the project. Please try again.";
+            }
+
+            return RedirectToPage("/Client/MyProjects");
+        }
+
     }
 }

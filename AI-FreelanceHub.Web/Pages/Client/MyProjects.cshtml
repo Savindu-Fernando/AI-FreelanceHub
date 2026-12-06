@@ -30,6 +30,20 @@
 
     </section>
 
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="project-success-message">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="project-error-message">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
     @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
     {
         <div class="services-error">
@@ -270,6 +284,7 @@
                                 Project #@project.ProjectID
                             </span>
 
+                            
                             <div class="project-action-buttons">
 
                                 @if (isPubliclyAvailable)
@@ -285,21 +300,44 @@
 
                                 @if (project.ProjectStatus == "Open")
                                 {
-                                    <button type="button"
-                                            class="secondary-button"
-                                            disabled>
+                                    @if (project.ProposalCount == 0)
+                                    {
+                                        <a asp-page="/Client/EditProject"
+                                           asp-route-id="@project.ProjectID"
+                                           class="secondary-button">
 
-                                        Edit Project
+                                            Edit Project
 
-                                    </button>
+                                        </a>
 
-                                    <button type="button"
-                                            class="danger-button"
-                                            disabled>
+                                        <button type="button"
+                                                class="danger-button open-cancel-modal"
+                                                data-project-id="@project.ProjectID"
+                                                data-project-title="@project.Title"
+                                                data-project-budget="LKR @project.Budget.ToString("N2")">
 
-                                        Cancel Project
+                                            Cancel Project
 
-                                    </button>
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        <button type="button"
+                                                class="secondary-button"
+                                                disabled>
+
+                                            Edit Project
+
+                                        </button>
+
+                                        <button type="button"
+                                                class="danger-button"
+                                                disabled>
+
+                                            Cancel Project
+
+                                        </button>
+                                    }
                                 }
 
                                 <button type="button"
@@ -311,6 +349,7 @@
                                 </button>
 
                             </div>
+
 
                         </div>
 
@@ -336,6 +375,110 @@
     }
 
 </div>
+
+
+<!-- Cancel Project Confirmation Modal -->
+
+<dialog id="cancelProjectModal"
+        class="confirmation-modal"
+        aria-labelledby="cancelModalTitle"
+        aria-describedby="cancelModalDescription">
+
+    <div class="confirmation-modal-content">
+
+        <div class="confirmation-modal-header">
+
+            <div class="confirmation-warning-icon">
+
+                <svg width="25" height="25"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="M10.3 3.9 2.1 18a2 2 0 0 0 1.7 3h16.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/>
+                    <path d="M12 9v4"/>
+                    <path d="M12 17h.01"/>
+
+                </svg>
+
+            </div>
+
+            <button type="button"
+                    id="closeCancelModal"
+                    class="confirmation-close-button"
+                    aria-label="Close dialog">
+
+                &times;
+
+            </button>
+
+        </div>
+
+        <h2 id="cancelModalTitle">
+            Cancel this project?
+        </h2>
+
+        <p id="cancelModalDescription"
+           class="confirmation-description">
+
+            Are you sure you want to cancel this project?
+            It will no longer be available in the public
+            marketplace.
+
+        </p>
+
+        <div class="confirmation-project-info">
+
+            <span>PROJECT</span>
+
+            <strong id="cancelProjectTitle"></strong>
+
+            <small id="cancelProjectBudget"></small>
+
+        </div>
+
+        <div class="confirmation-warning-text">
+            This action cannot be undone.
+        </div>
+
+        <form method="post"
+              asp-page-handler="Cancel"
+              id="confirmCancelForm">
+
+            <input type="hidden"
+                   name="projectId"
+                   id="cancelProjectId" />
+
+            <div class="confirmation-modal-actions">
+
+                <button type="button"
+                        id="keepProjectButton"
+                        class="secondary-button"
+                        autofocus>
+
+                    Keep Project
+
+                </button>
+
+                <button type="submit"
+                        id="confirmCancelButton"
+                        class="confirmation-danger-button">
+
+                    Cancel Project
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</dialog>
+
 
 @section Scripts {
 
@@ -409,6 +552,116 @@
             );
 
         }
+
+    
+        // =========================================
+        // CANCEL PROJECT CONFIRMATION MODAL
+        // =========================================
+
+        const cancelModal =
+            document.getElementById("cancelProjectModal");
+
+        const cancelProjectId =
+            document.getElementById("cancelProjectId");
+
+        const cancelProjectTitle =
+            document.getElementById("cancelProjectTitle");
+
+        const cancelProjectBudget =
+            document.getElementById("cancelProjectBudget");
+
+        const closeCancelModal =
+            document.getElementById("closeCancelModal");
+
+        const keepProjectButton =
+            document.getElementById("keepProjectButton");
+
+        const confirmCancelForm =
+            document.getElementById("confirmCancelForm");
+
+        const confirmCancelButton =
+            document.getElementById("confirmCancelButton");
+
+        // Open modal and populate project information.
+
+        document.querySelectorAll(".open-cancel-modal")
+            .forEach(button => {
+
+                button.addEventListener("click", () => {
+
+                    cancelProjectId.value =
+                        button.dataset.projectId;
+
+                    cancelProjectTitle.textContent =
+                        button.dataset.projectTitle;
+
+                    cancelProjectBudget.textContent =
+                        button.dataset.projectBudget;
+
+                    cancelModal.showModal();
+
+                    keepProjectButton.focus();
+
+                });
+
+            });
+
+        // Close using the X button.
+
+        closeCancelModal.addEventListener("click", () => {
+
+            cancelModal.close();
+
+        });
+
+        // Close using Keep Project.
+
+        keepProjectButton.addEventListener("click", () => {
+
+            cancelModal.close();
+
+        });
+
+        // Close when clicking outside the modal.
+
+        cancelModal.addEventListener("click", event => {
+
+            const bounds =
+                cancelModal.getBoundingClientRect();
+
+            const clickedOutside =
+                event.clientX < bounds.left ||
+                event.clientX > bounds.right ||
+                event.clientY < bounds.top ||
+                event.clientY > bounds.bottom;
+
+            if (event.target === cancelModal && clickedOutside) {
+
+                cancelModal.close();
+
+            }
+
+        });
+
+        // Prevent accidental duplicate submissions.
+
+        confirmCancelForm.addEventListener("submit", event => {
+
+            if (confirmCancelButton.disabled) {
+
+                event.preventDefault();
+
+                return;
+
+            }
+
+            confirmCancelButton.disabled = true;
+
+            confirmCancelButton.textContent = "Cancelling...";
+
+        });
+
+    
 
     </script>
 
