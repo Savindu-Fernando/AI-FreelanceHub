@@ -1,7 +1,9 @@
+
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Data.Sqlite;
+using System.Security.Claims;
 
 namespace AI_FreelanceHub.Web.Pages.Dashboard
 {
@@ -41,6 +43,7 @@ namespace AI_FreelanceHub.Web.Pages.Dashboard
         public long TotalFreelancers { get; private set; }
         public long PendingApprovals { get; private set; }
 
+        // Load user records and statistics.
         public async Task OnGetAsync()
         {
             try
@@ -50,7 +53,7 @@ namespace AI_FreelanceHub.Web.Pages.Dashboard
 
                 await connection.OpenAsync();
 
-                // Load independent statistics.
+                // Load independent dashboard statistics.
                 await using (var statsCommand = connection.CreateCommand())
                 {
                     statsCommand.CommandText = """
@@ -82,7 +85,7 @@ namespace AI_FreelanceHub.Web.Pages.Dashboard
                     }
                 }
 
-                // Load filtered user records.
+                // Retrieve Client and Freelancer records.
                 await using var command = connection.CreateCommand();
 
                 command.CommandText = """
@@ -144,7 +147,7 @@ namespace AI_FreelanceHub.Web.Pages.Dashboard
                         JoinDate = reader2.GetString(10)
                     };
 
-                    // Apply search.
+                    // Search filter.
                     bool matchesSearch =
                         string.IsNullOrWhiteSpace(Search) ||
                         user.DisplayName.Contains(
@@ -154,13 +157,13 @@ namespace AI_FreelanceHub.Web.Pages.Dashboard
                         (user.ContactPerson?.Contains(
                             Search, StringComparison.OrdinalIgnoreCase) ?? false);
 
-                    // Apply user type filter.
+                    // User type filter.
                     bool matchesType =
                         string.IsNullOrWhiteSpace(UserType) ||
                         user.UserType.Equals(
                             UserType, StringComparison.OrdinalIgnoreCase);
 
-                    // Apply account status filter.
+                    // Account status filter.
                     bool matchesStatus =
                         string.IsNullOrWhiteSpace(Status) ||
                         user.AccountStatus.Equals(
@@ -183,6 +186,137 @@ namespace AI_FreelanceHub.Web.Pages.Dashboard
             }
         }
 
+        // Approve a pending Client or Freelancer account.
+        public async Task<IActionResult> OnPostApproveAsync(
+            int userId,
+            string userType)
+        {
+            if (userType != "Client" && userType != "Freelancer")
+            {
+                return BadRequest();
+            }
+
+            try
+            {
+                await using var connection =
+                    new SqliteConnection(_connectionString);
+
+                await connection.OpenAsync();
+
+                // Identify the currently authenticated Admin.
+                var currentUserId = User.FindFirst(
+                    ClaimTypes.NameIdentifier)?.Value;
+
+                if (!int.TryParse(currentUserId, out int adminUserId))
+                {
+                    return Forbid();
+                }
+
+                await using var transaction =
+                    await connection.BeginTransactionAsync();
+
+                // Find the corresponding AdminID.
+                await using var adminCommand =
+                    connection.CreateCommand();
+
+                adminCommand.Transaction =
+                    (SqliteTransaction)transaction;
+
+                adminCommand.CommandText = """
+                    SELECT AdminID
+                    FROM Admin
+                    WHERE UserID = $userId
+                      AND Status = 'Active';
+                    """;
+
+                adminCommand.Parameters.AddWithValue(
+                    "$userId", adminUserId);
+
+                var adminResult =
+                    await adminCommand.ExecuteScalarAsync();
+
+                if (adminResult == null)
+                {
+                    await transaction.RollbackAsync();
+                    return Forbid();
+                }
+
+                int adminId = Convert.ToInt32(adminResult);
+
+                // Update only the requested pending profile.
+                string profileTable = userType == "Client"
+                    ? "Client"
+                    : "Freelancer";
+
+                await using var profileCommand =
+                    connection.CreateCommand();
+
+                profileCommand.Transaction =
+                    (SqliteTransaction)transaction;
+
+                profileCommand.CommandText = $"""
+                    UPDATE {profileTable}
+                    SET AccountStatus = 'Active',
+                        ApprovedByAdminID = $adminId
+                    WHERE UserID = $targetUserId
+                      AND AccountStatus = 'Pending';
+                    """;
+
+                profileCommand.Parameters.AddWithValue(
+                    "$adminId", adminId);
+
+                profileCommand.Parameters.AddWithValue(
+                    "$targetUserId", userId);
+
+                int rowsUpdated =
+                    await profileCommand.ExecuteNonQueryAsync();
+
+                if (rowsUpdated != 1)
+                {
+                    await transaction.RollbackAsync();
+
+                    TempData["ErrorMessage"] =
+                        "The account could not be approved. It may no longer be pending.";
+
+                    return RedirectToPage(new
+                    {
+                        Search,
+                        UserType,
+                        Status
+                    });
+                }
+
+                await transaction.CommitAsync();
+
+                TempData["SuccessMessage"] =
+                    "The user account has been approved successfully.";
+
+                return RedirectToPage(new
+                {
+                    Search,
+                    UserType,
+                    Status
+                });
+            }
+            catch (SqliteException ex)
+            {
+                _logger.LogError(
+                    ex,
+                    "Failed to approve user account.");
+
+                TempData["ErrorMessage"] =
+                    "Unable to approve the account. Please try again.";
+
+                return RedirectToPage(new
+                {
+                    Search,
+                    UserType,
+                    Status
+                });
+            }
+        }
+
+        // User information displayed in the management table.
         public class ManagedUser
         {
             public int UserID { get; set; }
