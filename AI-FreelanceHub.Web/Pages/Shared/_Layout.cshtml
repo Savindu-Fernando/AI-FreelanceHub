@@ -102,16 +102,16 @@
 
                     </a>
 
-                    <!-- Upcoming Admin Modules -->
-
-                    <div class="sidebar-link"
-                         aria-disabled="true"
-                         title="Coming soon">
+                    <!-- AI Categories -->
+                    <a asp-page="/Dashboard/AICategories"
+                       class="sidebar-link @(currentPage == "/Dashboard/AICategories" ? "active" : "")">
 
                         <span class="nav-icon">▦</span>
                         <span>AI Categories</span>
 
-                    </div>
+                    </a>
+
+                    <!-- Upcoming Admin Modules -->
 
                     <div class="sidebar-link"
                          aria-disabled="true"
@@ -317,8 +317,10 @@
 
                     <a asp-page="/Freelancer/MyProfile"
                        class="sidebar-link @(currentPage == "/Freelancer/MyProfile" ? "active" : "")">
+
                         <span class="nav-icon">&#9787;</span>
                         <span>My Profile</span>
+
                     </a>
 
                     <a asp-page="/Account/Settings"
