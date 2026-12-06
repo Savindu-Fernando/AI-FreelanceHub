@@ -121,14 +121,13 @@
                     </a>
 
                     <!-- AI Services -->
-                    <div class="sidebar-link"
-                         aria-disabled="true"
-                         title="Coming soon">
+                    <a asp-page="/Dashboard/AIServices"
+                       class="sidebar-link @(currentPage == "/Dashboard/AIServices" ? "active" : "")">
 
                         <span class="nav-icon">✧</span>
                         <span>AI Services</span>
 
-                    </div>
+                    </a>
 
                     <!-- Complaints -->
                     <div class="sidebar-link"
