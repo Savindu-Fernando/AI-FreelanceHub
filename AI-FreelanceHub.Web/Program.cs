@@ -45,6 +45,19 @@ using (var connection = new SqliteConnection(sqliteConnectionString))
     await command.ExecuteNonQueryAsync();
 }
 
+// Install triggers for both existing and newly initialized databases.
+var triggersPath = Path.Combine(databaseDirectory, "SQL", "CreateTriggers.sql");
+using (var connection = new SqliteConnection(sqliteConnectionString))
+{
+    await connection.OpenAsync();
+    using var transaction = connection.BeginTransaction();
+    using var command = connection.CreateCommand();
+    command.Transaction = transaction;
+    command.CommandText = await File.ReadAllTextAsync(triggersPath);
+    await command.ExecuteNonQueryAsync();
+    transaction.Commit();
+}
+
 // Add services to the container.
 builder.Services.AddRazorPages();
 

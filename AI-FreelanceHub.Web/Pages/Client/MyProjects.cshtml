@@ -1,4 +1,4 @@
-﻿@page
+@page
 @model AI_FreelanceHub.Web.Pages.Client.MyProjectsModel
 
 @{
@@ -340,13 +340,7 @@
                                     }
                                 }
 
-                                <button type="button"
-                                        class="primary-button"
-                                        disabled>
-
-                                    View Proposals
-
-                                </button>
+                                <a asp-page="/Client/ViewProposals" asp-route-id="@project.ProjectID" class="primary-button">View Proposals</a>
 
                             </div>
 

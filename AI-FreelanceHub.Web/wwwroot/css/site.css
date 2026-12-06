@@ -5114,3 +5114,20 @@ font-size:12px;
     flex-wrap: wrap;
     gap: 10px;
 }
+
+/* Client proposal review */
+.client-proposal-review .review-heading { margin-top: 20px; }
+.client-proposal-review .review-summary { margin-bottom: 24px; }
+.client-proposal-review .review-summary .project-card-meta { border-bottom: 0; padding-bottom: 0; }
+.client-proposal-review .review-avatar { border-radius: 50%; }
+.client-proposal-review .review-details { padding: 15px 0; border-bottom: 1px solid #E2E8F0; }
+.client-proposal-review .review-details summary { cursor: pointer; color: var(--primary); font-weight: 650; font-size: 13px; }
+.client-proposal-review .review-details p { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--muted); line-height: 1.8; font-size: 13px; margin: 12px 0 0; }
+.client-proposal-review .review-details h4 { margin: 14px 0 0; font-size: 13px; }
+.client-proposal-review .review-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.client-proposal-review .review-filter { border: 1px solid var(--border); padding: 12px; border-radius: 9px; background: white; font: inherit; color: var(--text); }
+.client-proposal-review .review-info { padding: 14px; margin-bottom: 20px; background: #EEF2FF; border: 1px solid #C7D2FE; border-radius: 9px; color: #3730A3; font-size: 13px; }
+.client-proposal-review .review-ineligible { font-size: 12px; color: var(--muted); }
+.client-proposal-review .review-empty { margin-top: 18px; text-align: center; }
+.client-proposal-review .review-empty[hidden] { display: none; }
+.client-proposal-review .review-accept-icon { background: #E0E7FF; color: var(--primary); }

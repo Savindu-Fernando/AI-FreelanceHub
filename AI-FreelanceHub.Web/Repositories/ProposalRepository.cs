@@ -2,7 +2,7 @@ using Microsoft.Data.Sqlite;
 
 namespace AI_FreelanceHub.Web.Repositories;
 
-public class ProposalRepository
+public partial class ProposalRepository
 {
     private readonly string _connectionString;
     public ProposalRepository(IConfiguration configuration)
