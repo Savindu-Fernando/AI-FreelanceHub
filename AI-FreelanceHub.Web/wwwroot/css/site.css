@@ -2564,3 +2564,23 @@ button.detail-action-button {
     background: rgba(220, 38, 38, 0.15);
     color: #FCA5A5;
 }
+/* Hide unnecessary guest topbar on desktop */
+
+@media (min-width: 769px) {
+    .guest-topbar {
+        display: none;
+    }
+}
+
+/* Simplify guest topbar on mobile */
+
+@media (max-width: 768px) {
+    .guest-topbar .topbar-heading,
+    .guest-topbar .topbar-actions {
+        display: none;
+    }
+
+    .guest-topbar {
+        height: 56px;
+    }
+}
