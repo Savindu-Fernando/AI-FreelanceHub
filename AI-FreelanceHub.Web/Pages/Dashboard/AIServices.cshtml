@@ -1,4 +1,525 @@
 ﻿@page
 @model AI_FreelanceHub.Web.Pages.Dashboard.AIServicesModel
+
 @{
+    ViewData["Title"] = "AI Services Management";
+    Layout = "_Layout";
+}
+
+<div class="admin-skills-page admin-services-page">
+
+    <!-- Page Header -->
+    <div class="admin-skills-header">
+        <div>
+            <h1>AI Services Management</h1>
+            <p>Manage AI services, categories and platform pricing.</p>
+        </div>
+
+        <button type="button"
+                class="admin-skills-add-btn"
+                onclick="openServiceModal()">
+            <span>+</span> Add New Service
+        </button>
+    </div>
+
+    <!-- Notifications -->
+    @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+    {
+        <div class="admin-skills-alert success" role="status">
+            @Model.SuccessMessage
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="admin-skills-alert error" role="alert">
+            @Model.ErrorMessage
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(Model.DatabaseError))
+    {
+        <div class="admin-skills-alert error" role="alert">
+            @Model.DatabaseError
+        </div>
+    }
+    else
+    {
+        <!-- Statistics -->
+        <div class="admin-skills-stats">
+
+            <div class="admin-skills-stat-card">
+                <span class="stat-label">Total Services</span>
+                <strong>@Model.TotalServices.ToString("N0")</strong>
+                <span class="stat-description">Registered AI services</span>
+            </div>
+
+            <div class="admin-skills-stat-card">
+                <span class="stat-label">AI Categories</span>
+                <strong>@Model.TotalCategories.ToString("N0")</strong>
+                <span class="stat-description">Available service categories</span>
+            </div>
+
+            <div class="admin-skills-stat-card">
+                <span class="stat-label">Freelancer Associations</span>
+                <strong>@Model.TotalFreelancerAssociations.ToString("N0")</strong>
+                <span class="stat-description">Freelancers providing services</span>
+            </div>
+
+            <div class="admin-skills-stat-card">
+                <span class="stat-label">Average Base Price</span>
+                <strong>@Model.AverageBasePrice.ToString("N2")</strong>
+                <span class="stat-description">Average price across services</span>
+            </div>
+
+        </div>
+
+        <!-- Services Content -->
+        <div class="admin-skills-content">
+
+            <div class="admin-skills-content-header">
+                <div>
+                    <h2>All AI Services</h2>
+                    <p>View and manage the AI services available on the platform.</p>
+                </div>
+            </div>
+
+            <!-- Search and Category Filter -->
+            <form method="get" class="admin-skills-filter-form">
+
+                <div class="admin-skills-search">
+                    <label for="SearchTerm">Search services</label>
+
+                    <input type="text"
+                           id="SearchTerm"
+                           name="SearchTerm"
+                           value="@Model.SearchTerm"
+                           placeholder="Search by service or category..." />
+                </div>
+
+                <div class="admin-skills-category-filter">
+                    <label for="CategoryFilter">Category</label>
+
+                    <select id="CategoryFilter" name="CategoryFilter">
+                        <option value="0">All Categories</option>
+
+                        @foreach (var category in Model.Categories)
+                        {
+                            <option value="@category.CategoryID"
+                                    selected="@(Model.CategoryFilter == category.CategoryID)">
+                                @category.CategoryName
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <button type="submit" class="admin-skills-filter-btn">
+                    Apply Filters
+                </button>
+
+                <a asp-page="/Dashboard/AIServices"
+                   class="admin-skills-reset-btn">
+                    Reset
+                </a>
+
+            </form>
+
+            <!-- Services Table -->
+            <div class="admin-skills-table-wrapper">
+
+                <table class="admin-skills-table">
+
+                    <thead>
+                        <tr>
+                            <th>Service</th>
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Base Price</th>
+                            <th>Freelancers</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @if (Model.Services.Any())
+                        {
+                            @foreach (var service in Model.Services)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="admin-skill-name">
+                                            @service.ServiceName
+                                        </div>
+
+                                        <span class="admin-skill-id">
+                                            ID: #@service.ServiceID
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="admin-skill-category">
+                                            @service.CategoryName
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="service-description">
+                                            @(string.IsNullOrWhiteSpace(service.Description)
+                                                ? "No description provided"
+                                                : service.Description)
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <strong class="service-base-price">
+                                            @service.BasePrice.ToString("N2")
+                                        </strong>
+                                    </td>
+
+                                    <td>
+                                        @service.FreelancerCount
+                                    </td>
+
+                                    <td>
+                                        <div class="admin-skill-actions">
+
+                                            <!-- Edit -->
+                                            <button type="button"
+                                                    class="admin-skill-edit-btn service-edit-btn"
+                                                    data-service-id="@service.ServiceID"
+                                                    data-service-name="@service.ServiceName"
+                                                    data-category-id="@service.CategoryID"
+                                                    data-description="@service.Description"
+                                                    data-base-price="@service.BasePrice.ToString(System.Globalization.CultureInfo.InvariantCulture)">
+                                                Edit
+                                            </button>
+
+                                            <!-- Delete -->
+                                            <form method="post"
+                                                  asp-page-handler="Delete"
+                                                  onsubmit="return confirm('Are you sure you want to delete this AI service? This action cannot be undone.');">
+
+                                                <input type="hidden"
+                                                       name="serviceId"
+                                                       value="@service.ServiceID" />
+
+                                                <button type="submit"
+                                                        class="admin-skill-delete-btn"
+                                                        disabled="@(service.FreelancerCount > 0)"
+                                                        title="@(service.FreelancerCount > 0
+                                                            ? "This service is currently linked to freelancers."
+                                                            : "Delete service")">
+                                                    Delete
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="admin-skills-empty">
+                                    <strong>No AI services found.</strong>
+                                    <p>Try changing your search or category filter.</p>
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="admin-skills-table-footer">
+                Showing @Model.Services.Count services
+            </div>
+
+        </div>
+    }
+
+</div>
+
+
+<!-- Add / Edit Service Modal -->
+
+<div id="serviceModal"
+     class="admin-skill-modal"
+     aria-hidden="true">
+
+    <div class="admin-skill-modal-content">
+
+        <div class="admin-skill-modal-header">
+
+            <div>
+                <h2 id="serviceModalTitle">Add New AI Service</h2>
+
+                <p id="serviceModalDescription">
+                    Add a new AI service to the platform.
+                </p>
+            </div>
+
+            <button type="button"
+                    class="admin-skill-modal-close"
+                    onclick="closeServiceModal()"
+                    aria-label="Close">
+                &times;
+            </button>
+
+        </div>
+
+        <form method="post" id="serviceForm">
+
+            <input type="hidden"
+                   name="EditServiceID"
+                   id="EditServiceID"
+                   value="" />
+
+            <!-- Service Name -->
+            <div class="admin-skill-form-group">
+
+                <label for="Input_ServiceName">
+                    Service Name
+                </label>
+
+                <input type="text"
+                       id="Input_ServiceName"
+                       name="Input.ServiceName"
+                       maxlength="100"
+                       placeholder="e.g. Custom ML Model Development"
+                       required />
+
+            </div>
+
+            <!-- Category -->
+            <div class="admin-skill-form-group">
+
+                <label for="Input_CategoryID">
+                    AI Category
+                </label>
+
+                <select id="Input_CategoryID"
+                        name="Input.CategoryID"
+                        required>
+
+                    <option value="">Select a category</option>
+
+                    @foreach (var category in Model.Categories)
+                    {
+                        <option value="@category.CategoryID">
+                            @category.CategoryName
+                        </option>
+                    }
+
+                </select>
+
+            </div>
+
+            <!-- Description -->
+            <div class="admin-skill-form-group">
+
+                <label for="Input_Description">
+                    Description
+                </label>
+
+                <textarea id="Input_Description"
+                          name="Input.Description"
+                          maxlength="500"
+                          rows="4"
+                          placeholder="Describe the AI service..."></textarea>
+
+                <small>Maximum 500 characters.</small>
+
+            </div>
+
+            <!-- Base Price -->
+            <div class="admin-skill-form-group">
+
+                <label for="Input_BasePrice">
+                    Base Price
+                </label>
+
+                <input type="number"
+                       id="Input_BasePrice"
+                       name="Input.BasePrice"
+                       min="0.01"
+                       max="999999999"
+                       step="0.01"
+                       placeholder="Enter base price"
+                       required />
+
+                <small>
+                    Enter a positive price with up to two decimal places.
+                </small>
+
+            </div>
+
+            <!-- Modal Actions -->
+            <div class="admin-skill-modal-actions">
+
+                <button type="button"
+                        class="admin-skill-cancel-btn"
+                        onclick="closeServiceModal()">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                        id="serviceSubmitButton"
+                        class="admin-skill-save-btn"
+                        formaction="?handler=Create">
+                    Add Service
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <script>
+
+        const serviceModal =
+            document.getElementById("serviceModal");
+
+        const serviceForm =
+            document.getElementById("serviceForm");
+
+        const serviceSubmitButton =
+            document.getElementById("serviceSubmitButton");
+
+
+        // Open Add Service Modal
+        function openServiceModal() {
+
+            serviceForm.reset();
+
+            document.getElementById("EditServiceID").value = "";
+
+            document.getElementById("serviceModalTitle").textContent =
+                "Add New AI Service";
+
+            document.getElementById("serviceModalDescription").textContent =
+                "Add a new AI service to the platform.";
+
+            serviceSubmitButton.textContent = "Add Service";
+
+            serviceSubmitButton.setAttribute(
+                "formaction",
+                "?handler=Create"
+            );
+
+            serviceModal.classList.add("active");
+            serviceModal.setAttribute("aria-hidden", "false");
+
+            document.getElementById("Input_ServiceName").focus();
+        }
+
+
+        // Open Edit Service Modal
+        function openEditServiceModal(
+            serviceId,
+            serviceName,
+            categoryId,
+            description,
+            basePrice
+        ) {
+
+            serviceForm.reset();
+
+            document.getElementById("EditServiceID").value =
+                serviceId;
+
+            document.getElementById("Input_ServiceName").value =
+                serviceName;
+
+            document.getElementById("Input_CategoryID").value =
+                categoryId;
+
+            document.getElementById("Input_Description").value =
+                description;
+
+            document.getElementById("Input_BasePrice").value =
+                basePrice;
+
+            document.getElementById("serviceModalTitle").textContent =
+                "Edit AI Service";
+
+            document.getElementById("serviceModalDescription").textContent =
+                "Update the selected AI service details.";
+
+            serviceSubmitButton.textContent = "Save Changes";
+
+            serviceSubmitButton.setAttribute(
+                "formaction",
+                "?handler=Update"
+            );
+
+            serviceModal.classList.add("active");
+            serviceModal.setAttribute("aria-hidden", "false");
+
+            document.getElementById("Input_ServiceName").focus();
+        }
+
+
+        // Close Modal
+        function closeServiceModal() {
+
+            serviceModal.classList.remove("active");
+
+            serviceModal.setAttribute("aria-hidden", "true");
+        }
+
+
+        // Edit button event listeners
+        document.querySelectorAll(".service-edit-btn").forEach(button => {
+
+            button.addEventListener("click", function () {
+
+                openEditServiceModal(
+                    this.dataset.serviceId,
+                    this.dataset.serviceName,
+                    this.dataset.categoryId,
+                    this.dataset.description || "",
+                    this.dataset.basePrice
+                );
+
+            });
+
+        });
+
+
+        // Close modal when clicking outside
+        serviceModal.addEventListener("click", function (event) {
+
+            if (event.target === serviceModal) {
+                closeServiceModal();
+            }
+
+        });
+
+
+        // Close modal with Escape key
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape" &&
+                serviceModal.classList.contains("active")) {
+
+                closeServiceModal();
+
+            }
+
+        });
+
+    </script>
+
 }
