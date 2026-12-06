@@ -1,9 +1,9 @@
-﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.Data.Sqlite;
 
 namespace AI_FreelanceHub.Web.Repositories
 {
-    public class AccountRepository
+    public partial class AccountRepository
     {
         private readonly string _connectionString;
 

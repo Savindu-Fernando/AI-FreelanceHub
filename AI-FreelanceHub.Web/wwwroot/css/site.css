@@ -4281,3 +4281,176 @@ html:has(.confirmation-modal[open]) {
     }
 }
 
+/* =========================================
+   FREELANCER DASHBOARD
+========================================= */
+
+.freelancer-notice strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.freelancer-notice p {
+    margin: 6px 0 0;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.freelancer-summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.freelancer-summary-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.freelancer-summary-row > span:not(.status-badge) {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.freelancer-summary-row strong {
+    color: var(--text);
+    font-size: 12px;
+    text-align: right;
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+
+.freelancer-summary-row .freelancer-rate {
+    color: var(--teal);
+    font-size: 15px;
+}
+
+
+/* =========================================
+   FREELANCER DASHBOARD NOTICES
+========================================= */
+
+.freelancer-notice {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 18px 22px;
+    margin-bottom: 24px;
+    border: 1px solid;
+    border-radius: 11px;
+}
+
+/* Notice Icon */
+
+.freelancer-notice-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 10px;
+}
+
+/* Notice Content */
+
+.freelancer-notice-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.freelancer-notice-content strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.freelancer-notice-content p {
+    margin: 6px 0 0;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* Account Approval Notice */
+
+.approval-notice {
+    background: #FFFBEB;
+    border-color: #FDE68A;
+    color: #92400E;
+}
+
+.approval-notice .freelancer-notice-icon {
+    background: #FEF3C7;
+    color: #D97706;
+}
+
+/* Profile Completion Notice */
+
+.profile-completion-notice {
+    background: #EEF2FF;
+    border-color: #C7D2FE;
+    color: #3730A3;
+}
+
+.profile-completion-notice .freelancer-notice-icon {
+    background: #E0E7FF;
+    color: var(--primary);
+}
+
+.profile-completion-notice p {
+    color: #4338CA;
+}
+
+.profile-completion-label {
+    padding: 8px 12px;
+    border-radius: 7px;
+    background: #E0E7FF;
+    color: #4338CA;
+    font-size: 11px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+
+    .freelancer-notice {
+        padding: 16px;
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    .freelancer-notice-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .profile-completion-label {
+        margin-left: 50px;
+    }
+}
+
+
+
+/* Freelancer profile skills - scoped to avoid admin styling changes */
+.freelancer-profile-page .freelancer-bio { margin-top: 18px; }
+.freelancer-profile-page .freelancer-skill-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 14px;
+    padding: 16px 0;
+    border-top: 1px solid #E2E8F0;
+}
+.freelancer-profile-page .freelancer-remove-skill { color: var(--danger); cursor: pointer; font-family: inherit; }
+.freelancer-profile-page .freelancer-remove-skill:hover { background: #FEF2F2; border-color: #FECACA; }
+.freelancer-profile-page #addFreelancerSkill { cursor: pointer; font-family: inherit; }
+@media (max-width: 760px) {
+    .freelancer-profile-page .freelancer-skill-row { grid-template-columns: 1fr; }
+    .freelancer-profile-page .freelancer-remove-skill { justify-self: start; }
+}

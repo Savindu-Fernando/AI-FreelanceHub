@@ -1,0 +1,521 @@
+@page
+@model AI_FreelanceHub.Web.Pages.Dashboard.FreelancerDashboardModel
+
+@{
+    ViewData["Title"] = "Freelancer Dashboard";
+}
+
+<div class="dashboard-page">
+
+    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+    {
+        <div class="project-error-message">
+            @Model.ErrorMessage
+        </div>
+    }
+    else
+    {
+        <!-- Welcome Section -->
+
+        <section class="welcome-section">
+
+            <div>
+
+                <span class="welcome-label">
+                    FREELANCER WORKSPACE
+                </span>
+
+                <h1>Welcome back, @Model.Summary.FirstName!</h1>
+
+                <p>
+                    Manage your freelance career and discover
+                    new AI opportunities.
+                </p>
+
+            </div>
+
+            <a asp-page="/Projects" class="primary-button">
+
+                Find Projects &rarr;
+
+            </a>
+
+        </section>
+        
+        
+        <!-- Account Status -->
+
+        @if (Model.Summary.AccountStatus == "Pending")
+        {
+            <div class="freelancer-notice approval-notice">
+
+                <div class="freelancer-notice-icon">
+
+                    <svg width="22" height="22"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 7v5l3 2"/>
+
+                    </svg>
+
+                </div>
+
+                <div class="freelancer-notice-content">
+
+                    <strong>Account approval pending</strong>
+
+                    <p>
+                        Your account is awaiting administrator approval.
+                        You can explore available projects in the meantime.
+                    </p>
+
+                </div>
+
+            </div>
+        }
+        else if (Model.Summary.AccountStatus != "Active")
+        {
+            <div class="project-error-message">
+
+                Your account is currently
+                @Model.Summary.AccountStatus.
+
+            </div>
+        }
+
+        <!-- Dashboard Statistics -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <span class="stat-label">
+                        Total Proposals
+                    </span>
+
+                    <div class="stat-icon purple">
+                        &#9638;
+                    </div>
+
+                </div>
+
+                <h2>@Model.Summary.TotalProposals</h2>
+
+                <span class="stat-description">
+                    All submitted proposals
+                </span>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <span class="stat-label">
+                        Pending Proposals
+                    </span>
+
+                    <div class="stat-icon orange">
+                        &#9201;
+                    </div>
+
+                </div>
+
+                <h2>@Model.Summary.PendingProposals</h2>
+
+                <span class="stat-description">
+                    Awaiting client response
+                </span>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <span class="stat-label">
+                        Active Assignments
+                    </span>
+
+                    <div class="stat-icon teal">
+                        &#9633;
+                    </div>
+
+                </div>
+
+                <h2>@Model.Summary.ActiveAssignments</h2>
+
+                <span class="stat-description">
+                    Currently assigned projects
+                </span>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <span class="stat-label">
+                        Completed Projects
+                    </span>
+
+                    <div class="stat-icon green">
+                        &#10003;
+                    </div>
+
+                </div>
+
+                <h2>@Model.Summary.CompletedProjects</h2>
+
+                <span class="stat-description">
+                    Successfully completed assignments
+                </span>
+
+            </div>
+
+        </section>
+
+        
+        <!-- Profile Completion -->
+
+        @if (!Model.Summary.IsProfileComplete)
+        {
+            <div class="freelancer-notice profile-completion-notice">
+
+                <div class="freelancer-notice-icon">
+
+                    <svg width="24" height="24"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <circle cx="12" cy="8" r="4"/>
+
+                        <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+
+                    </svg>
+
+                </div>
+
+                <div class="freelancer-notice-content">
+
+                    <strong>Complete your freelancer profile</strong>
+
+                    <p>
+                        Add your professional bio, hourly rate and AI
+                        skills to start applying for projects.
+                    </p>
+
+                </div>
+
+                <a asp-page="/Freelancer/MyProfile" class="primary-button">Complete Profile &rarr;</a>
+
+            </div>
+        }
+    
+
+        <!-- Dashboard Content -->
+
+        <div class="dashboard-grid">
+
+            <!-- Proposal Overview -->
+
+            <section class="dashboard-card">
+
+                <div class="card-heading">
+
+                    <div>
+
+                        <h3>Proposal Overview</h3>
+
+                        <p>
+                            Track your project applications.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                @if (Model.Summary.TotalProposals == 0)
+                {
+                    <div class="client-empty-state">
+
+                        <div class="action-icon purple">
+                            &#9638;
+                        </div>
+
+                        <h3>No proposals yet</h3>
+
+                        <p>
+                            Explore available AI projects and
+                            find your first freelance opportunity.
+                        </p>
+
+                        <a asp-page="/Projects"
+                           class="primary-button">
+
+                            Browse Projects &rarr;
+
+                        </a>
+
+                    </div>
+                }
+                else
+                {
+                    <div class="freelancer-summary-row">
+
+                        <span>Total Submitted</span>
+
+                        <strong>
+                            @Model.Summary.TotalProposals
+                        </strong>
+
+                    </div>
+
+                    <div class="freelancer-summary-row">
+
+                        <span>Pending Proposals</span>
+
+                        <strong>
+                            @Model.Summary.PendingProposals
+                        </strong>
+
+                    </div>
+
+                    <div class="freelancer-summary-row">
+
+                        <span>Accepted Proposals</span>
+
+                        <strong>
+                            @Model.Summary.AcceptedProposals
+                        </strong>
+
+                    </div>
+                }
+
+            </section>
+
+            <!-- Quick Actions -->
+
+            <section class="dashboard-card">
+
+                <div class="card-heading">
+
+                    <div>
+
+                        <h3>Quick Actions</h3>
+
+                        <p>
+                            Manage your freelancer workspace.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <a asp-page="/Projects" class="quick-action">
+
+                    <span class="action-icon purple">
+                        &#8981;
+                    </span>
+
+                    <span>
+
+                        <strong>Find Projects</strong>
+
+                        <small>
+                            Discover freelance opportunities
+                        </small>
+
+                    </span>
+
+                    <span class="action-arrow">&rsaquo;</span>
+
+                </a>
+
+                <a asp-page="/Services" class="quick-action">
+
+                    <span class="action-icon teal">
+                        AI
+                    </span>
+
+                    <span>
+
+                        <strong>Explore AI Services</strong>
+
+                        <small>
+                            Browse AI skill categories
+                        </small>
+
+                    </span>
+
+                    <span class="action-arrow">&rsaquo;</span>
+
+                </a>
+
+                <a asp-page="/Freelancer/MyProfile" class="quick-action">
+                    <span class="action-icon purple">&#9787;</span>
+                    <span><strong>My Profile</strong><small>Manage your professional information</small></span>
+                    <span class="action-arrow">&rsaquo;</span>
+                </a>
+
+                <a asp-page="/Account/Settings"
+                   class="quick-action">
+
+                    <span class="action-icon orange">
+                        &#9881;
+                    </span>
+
+                    <span>
+
+                        <strong>Account Settings</strong>
+
+                        <small>
+                            Manage your account security
+                        </small>
+
+                    </span>
+
+                    <span class="action-arrow">&rsaquo;</span>
+
+                </a>
+
+            </section>
+
+        </div>
+
+        <!-- Profile and Account Overview -->
+
+        <div class="dashboard-grid">
+
+            <section class="dashboard-card">
+
+                <div class="card-heading">
+
+                    <div>
+
+                        <h3>Professional Overview</h3>
+
+                        <p>
+                            Your freelancer profile information.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="freelancer-summary-row">
+
+                    <span>Hourly Rate</span>
+
+                    <strong class="freelancer-rate">
+                        LKR @Model.Summary.HourlyRate.ToString("N2")
+                        / hr
+                    </strong>
+
+                </div>
+
+                <div class="freelancer-summary-row">
+
+                    <span>Registered AI Skills</span>
+
+                    <strong>
+                        @Model.Summary.TotalSkills
+                    </strong>
+
+                </div>
+
+                <div class="freelancer-summary-row">
+
+                    <span>Profile Completion</span>
+
+                    @if (Model.Summary.IsProfileComplete)
+                    {
+                        <span class="status-badge status-open">
+                            Complete
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="status-badge status-progress">
+                            Incomplete
+                        </span>
+                    }
+
+                </div>
+
+            </section>
+
+            <section class="dashboard-card">
+
+                <div class="card-heading">
+
+                    <div>
+
+                        <h3>Account Overview</h3>
+
+                        <p>
+                            Your current membership status.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="freelancer-summary-row">
+
+                    <span>Account Type</span>
+
+                    <strong>Freelancer</strong>
+
+                </div>
+
+                <div class="freelancer-summary-row">
+
+                    <span>Account Status</span>
+
+                    @{
+                        var statusClass =
+                            Model.Summary.AccountStatus switch
+                            {
+                                "Active" => "status-open",
+                                "Pending" => "status-progress",
+                                _ => "status-cancelled"
+                            };
+                    }
+
+                    <span class="status-badge @statusClass">
+
+                        @Model.Summary.AccountStatus
+
+                    </span>
+
+                </div>
+
+                <div class="freelancer-summary-row">
+
+                    <span>Account Email</span>
+
+                    <strong>
+                        @User.Identity?.Name
+                    </strong>
+
+                </div>
+
+            </section>
+
+        </div>
+    }
+
+</div>

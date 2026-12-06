@@ -1,0 +1,103 @@
+@page
+@model AI_FreelanceHub.Web.Pages.Freelancer.MyProfileModel
+@using AI_FreelanceHub.Web.Repositories
+@{ ViewData["Title"] = "My Profile"; }
+<div class="account-profile-page freelancer-profile-page">
+    <section class="welcome-section"><div><span class="welcome-label">MY ACCOUNT</span><h1>My Profile</h1><p>Manage your personal information and professional expertise.</p></div></section>
+    @if (TempData["SuccessMessage"] is string success)
+    { <div class="project-success-message" role="status">@success</div> }
+    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+    { <div class="project-error-message" role="alert">@Model.ErrorMessage</div> }
+    @if (Model.Profile != null)
+    {
+        var statusClass = Model.Profile.AccountStatus switch { "Active" => "status-open", "Pending" => "status-progress", _ => "status-cancelled" };
+        <section class="dashboard-card profile-overview">
+            <div class="profile-overview-avatar">@Model.Initials</div>
+            <div class="profile-overview-info">
+                <h2>@Model.Profile.FirstName @Model.Profile.LastName</h2><p>Freelancer</p>
+                <div class="profile-overview-badges">
+                    <span class="profile-role-badge">Freelancer</span>
+                    <span class="status-badge @statusClass">@Model.Profile.AccountStatus</span>
+                    <span class="status-badge @(Model.Profile.IsComplete ? "status-open" : "status-neutral")">@(Model.Profile.IsComplete ? "Profile complete" : "Profile incomplete")</span>
+                </div>
+            </div>
+            <div class="profile-member-info"><small>Member Since</small><strong>@Model.Profile.JoinDate.Split(' ')[0]</strong></div>
+        </section>
+        @if (!Model.CanEdit) { <div class="project-error-message">Your account status does not permit profile updates.</div> }
+        <form method="post" class="profile-edit-form">
+            <div asp-validation-summary="All" class="form-validation"></div>
+            <fieldset disabled="@(!Model.CanEdit)" class="profile-fieldset">
+                <section class="dashboard-card profile-form-card">
+                    <div class="card-heading"><div><h3>Personal Information</h3><p>Update your contact details.</p></div></div>
+                    <div class="profile-form-grid">
+                        <div class="project-form-group"><label asp-for="FirstName">First Name</label><input asp-for="FirstName" required maxlength="100" /></div>
+                        <div class="project-form-group"><label asp-for="LastName">Last Name</label><input asp-for="LastName" required maxlength="100" /></div>
+                        <div class="project-form-group"><label asp-for="Phone">Phone Number</label><input asp-for="Phone" type="tel" maxlength="30" /></div>
+                        <div class="project-form-group"><label asp-for="Country">Country</label><input asp-for="Country" required maxlength="100" /></div>
+                        <div class="project-form-group"><label for="profileEmail">Email Address</label><input id="profileEmail" value="@Model.Profile.Email" readonly /><small class="profile-field-help">Manage email in Account Settings.</small></div>
+                    </div>
+                </section>
+                <section class="dashboard-card profile-form-card">
+                    <div class="card-heading"><div><h3>Professional Information</h3><p>Tell clients about your experience and expertise.</p></div></div>
+                    <div class="project-form-group"><label asp-for="HourlyRate">Hourly Rate (LKR)</label><input asp-for="HourlyRate" type="number" min="0" max="1000000000" step="0.01" required /><small class="profile-field-help">Set a positive rate to complete your profile.</small></div>
+                    <div class="project-form-group freelancer-bio"><label asp-for="Bio">Professional Bio</label><textarea asp-for="Bio" rows="5" maxlength="3000" placeholder="Describe your AI expertise and experience..."></textarea></div>
+                </section>
+                <section class="dashboard-card profile-form-card">
+                    <div class="card-heading"><div><h3>AI Skills &amp; Expertise</h3><p>Add skills, proficiency and years of experience.</p></div><button type="button" class="secondary-button" id="addFreelancerSkill">+ Add Skill</button></div>
+                    <p id="freelancerSkillsEmpty" class="profile-field-help" hidden="@(Model.Skills.Count != 0)">No skills added yet. Add at least one to complete your profile.</p>
+                    <div id="freelancerSkillRows">
+                    @for (int i = 0; i < Model.Skills.Count; i++)
+                    {
+                        <div class="freelancer-skill-row">
+                            <div class="project-form-group"><label for="skill-@i">AI Skill</label><select id="skill-@i" name="Skills[@i].SkillID" data-field="SkillID" required><option value="">Select skill</option>
+                                @foreach (var skill in Model.AvailableSkills) { <option value="@skill.SkillID" selected="@(Model.Skills[i].SkillID == skill.SkillID)">@skill.SkillName</option> }
+                            </select></div>
+                            <div class="project-form-group"><label for="level-@i">Proficiency</label><select id="level-@i" name="Skills[@i].ProficiencyLevel" data-field="ProficiencyLevel" required>
+                                @foreach (var level in FreelancerSkillInput.Levels) { <option value="@level" selected="@(Model.Skills[i].ProficiencyLevel == level)">@level</option> }
+                            </select></div>
+                            <div class="project-form-group"><label for="years-@i">Years of Experience</label><input id="years-@i" name="Skills[@i].YearsExperience" data-field="YearsExperience" type="number" min="0" step="1" value="@Model.Skills[i].YearsExperience" required /></div>
+                            <button type="button" class="secondary-button freelancer-remove-skill">Remove</button>
+                        </div>
+                    }
+                    </div>
+                    <template id="freelancerSkillTemplate">
+                        <div class="freelancer-skill-row">
+                            <div class="project-form-group"><label>AI Skill</label><select data-field="SkillID" required><option value="">Select skill</option>@foreach (var skill in Model.AvailableSkills) { <option value="@skill.SkillID">@skill.SkillName</option> }</select></div>
+                            <div class="project-form-group"><label>Proficiency</label><select data-field="ProficiencyLevel" required>@foreach (var level in FreelancerSkillInput.Levels) { <option value="@level" selected="@(level == "Intermediate")">@level</option> }</select></div>
+                            <div class="project-form-group"><label>Years of Experience</label><input data-field="YearsExperience" type="number" min="0" step="1" value="0" required /></div>
+                            <button type="button" class="secondary-button freelancer-remove-skill">Remove</button>
+                        </div>
+                    </template>
+                </section>
+                <div class="profile-form-actions"><a asp-page="/Freelancer/MyProfile" class="secondary-button">Discard Changes</a><button type="submit" class="primary-button">Save Profile</button></div>
+            </fieldset>
+        </form>
+    }
+</div>
+@section Scripts {
+<script>
+(() => {
+    const rows = document.getElementById('freelancerSkillRows');
+    const add = document.getElementById('addFreelancerSkill');
+    const template = document.getElementById('freelancerSkillTemplate');
+    const empty = document.getElementById('freelancerSkillsEmpty');
+    if (!rows || !add || !template) return;
+    function reindex() {
+        const items = rows.querySelectorAll('.freelancer-skill-row');
+        items.forEach((row, i) => row.querySelectorAll('[data-field]').forEach(field => {
+            field.name = `Skills[${i}].${field.dataset.field}`;
+            field.id = `freelancer-skill-${i}-${field.dataset.field}`;
+            const label = field.parentElement.querySelector('label');
+            if (label) label.htmlFor = field.id;
+        }));
+        empty.hidden = items.length !== 0;
+    }
+    add.addEventListener('click', () => { rows.append(template.content.cloneNode(true)); reindex(); });
+    rows.addEventListener('click', event => {
+        const button = event.target.closest('.freelancer-remove-skill');
+        if (button) { button.closest('.freelancer-skill-row').remove(); reindex(); }
+    });
+    reindex();
+})();
+</script>
+}
