@@ -27,6 +27,12 @@
         <p>Log in to continue to your AI-FreelanceHub account.</p>
     </div>
 
+    @if (TempData["SuccessMessage"] is string successMessage)
+    {
+        <div class="project-success-message" role="status">
+            @successMessage
+        </div>
+    }
     <!-- Login Form -->
     <form method="post" class="auth-form">
 

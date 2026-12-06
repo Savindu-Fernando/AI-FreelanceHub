@@ -1,10 +1,325 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿@page
+@model AI_FreelanceHub.Web.Pages.Account.SettingsModel
 
-namespace AI_FreelanceHub.Web.Pages.Account
-{
-    class Settings
+@{
+    ViewData["Title"] = "Account Settings";
+}
+
+<div class="account-profile-page">
+
+    <section class="welcome-section">
+
+        <div>
+            <span class="welcome-label">
+                MY ACCOUNT
+            </span>
+
+            <h1>Account Settings</h1>
+
+            <p>
+                Manage your account credentials and security.
+            </p>
+        </div>
+
+    </section>
+
+    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
     {
+        <div class="project-error-message" role="alert">
+            @Model.ErrorMessage
+        </div>
     }
+
+    <!-- EMAIL SETTINGS -->
+
+    <section class="dashboard-card profile-form-card">
+
+        <div class="settings-card-heading">
+
+            <div class="settings-card-icon purple">
+
+                <svg width="22" height="22"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <rect x="2" y="4" width="20"
+                          height="16" rx="2"/>
+
+                    <path d="m2 6 10 7L22 6"/>
+
+                </svg>
+
+            </div>
+
+            <div>
+                <h3>Email Address</h3>
+
+                <p>
+                    Manage the email associated with your account.
+                </p>
+            </div>
+
+        </div>
+
+        <form method="post" asp-page-handler="UpdateEmail">
+
+            <div class="settings-form-grid">
+
+                <div class="project-form-group">
+
+                    <label for="currentEmail">
+                        Current Email Address
+                    </label>
+
+                    <input type="email"
+                           id="currentEmail"
+                           value="@Model.CurrentEmail"
+                           readonly />
+
+                </div>
+
+                <div class="project-form-group">
+
+                    <label asp-for="NewEmail">
+                        New Email Address
+                    </label>
+
+                    <input asp-for="NewEmail"
+                           type="email"
+                           placeholder="Enter new email address"
+                           maxlength="254"
+                           autocomplete="email"
+                           required />
+
+                </div>
+
+                <div class="project-form-group">
+
+                    <label for="EmailPassword">
+                        Current Password
+                    </label>
+
+                    <input type="password"
+                           name="EmailPassword"
+                           id="EmailPassword"
+                           placeholder="Enter current password"
+                           autocomplete="current-password"
+                           required />
+
+                </div>
+
+            </div>
+
+            <div class="settings-card-footer">
+
+                <p>
+                    You will need to log in again after
+                    updating your email address.
+                </p>
+
+                <button type="submit" class="primary-button">
+                    Update Email
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- PASSWORD SETTINGS -->
+
+    <section class="dashboard-card profile-form-card">
+
+        <div class="settings-card-heading">
+
+            <div class="settings-card-icon teal">
+
+                <svg width="22" height="22"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <rect x="4" y="10" width="16"
+                          height="11" rx="2"/>
+
+                    <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+
+                    <circle cx="12" cy="15" r="1"/>
+
+                </svg>
+
+            </div>
+
+            <div>
+                <h3>Change Password</h3>
+
+                <p>
+                    Update your password to keep your account secure.
+                </p>
+            </div>
+
+        </div>
+
+        <form method="post" asp-page-handler="UpdatePassword">
+
+            <div class="settings-form-grid">
+
+                @{
+                    var passwordFields = new[]
+                    {
+                        new
+                        {
+                            Id = "CurrentPassword",
+                            Label = "Current Password",
+                            Placeholder = "Enter current password",
+                            Autocomplete = "current-password"
+                        },
+                        new
+                        {
+                            Id = "NewPassword",
+                            Label = "New Password",
+                            Placeholder = "Enter new password",
+                            Autocomplete = "new-password"
+                        },
+                        new
+                        {
+                            Id = "ConfirmPassword",
+                            Label = "Confirm New Password",
+                            Placeholder = "Confirm new password",
+                            Autocomplete = "new-password"
+                        }
+                    };
+                }
+
+                @foreach (var field in passwordFields)
+                {
+                    <div class="project-form-group">
+
+                        <label for="@field.Id">
+                            @field.Label
+                        </label>
+
+                        <div class="password-input-wrapper">
+
+                            <input type="password"
+                                   name="@field.Id"
+                                   id="@field.Id"
+                                   placeholder="@field.Placeholder"
+                                   autocomplete="@field.Autocomplete"
+                                   required />
+
+                            @if (field.Id != "CurrentPassword")
+                            {
+                                <button type="button"
+                                        class="password-toggle"
+                                        data-target="@field.Id"
+                                        aria-label="Show password"
+                                        aria-pressed="false">
+
+                                    <svg width="19" height="19"
+                                         viewBox="0 0 24 24"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         stroke-width="1.7"
+                                         stroke-linecap="round"
+                                         stroke-linejoin="round">
+
+                                        <path d="M2 12s3.6-7 10-7
+                                                 10 7 10 7-3.6 7-10
+                                                 7S2 12 2 12Z"/>
+
+                                        <circle cx="12" cy="12" r="3"/>
+
+                                        <path class="password-eye-slash"
+                                              d="M3 3l18 18"/>
+
+                                    </svg>
+
+                                </button>
+                            }
+
+                        </div>
+
+                        @if (field.Id == "NewPassword")
+                        {
+                            <small class="profile-field-help">
+                                Use at least 8 characters.
+                            </small>
+                        }
+
+                    </div>
+                }
+
+            </div>
+
+            <div class="settings-card-footer">
+
+                <p>
+                    Changing your password will sign you
+                    out of your current session.
+                </p>
+
+                <button type="submit" class="primary-button">
+                    Update Password
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
+
+@section Scripts {
+
+    <script>
+
+        document.querySelectorAll(".password-toggle")
+            .forEach(button => {
+
+                button.addEventListener("click", () => {
+
+                    const input = document.getElementById(
+                        button.dataset.target
+                    );
+
+                    if (!input) return;
+
+                    const isHidden =
+                        input.type === "password";
+
+                    input.type =
+                        isHidden ? "text" : "password";
+
+                    button.classList.toggle(
+                        "password-visible", isHidden
+                    );
+
+                    button.setAttribute(
+                        "aria-label",
+                        isHidden
+                            ? "Hide password"
+                            : "Show password"
+                    );
+
+                    button.setAttribute(
+                        "aria-pressed",
+                        isHidden.toString()
+                    );
+
+                });
+
+            });
+
+    </script>
+
 }

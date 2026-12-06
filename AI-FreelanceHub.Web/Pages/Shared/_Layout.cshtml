@@ -1,4 +1,6 @@
-﻿@{
+﻿@using System.Security.Claims
+@inject AI_FreelanceHub.Web.Repositories.AccountRepository AccountRepo
+@{
     var isAuthenticated = User.Identity?.IsAuthenticated ?? false;
 
     var userRole = User.FindFirst(
@@ -15,6 +17,32 @@
 
     var hasDashboard = isAuthenticated &&
         (userRole == "Client" || userRole == "Admin");
+
+    var displayName = userRole ?? "User";
+    var accountEmail = User.Identity?.Name ?? "";
+
+    if (isAuthenticated &&
+        int.TryParse(
+            User.FindFirstValue(ClaimTypes.NameIdentifier),
+            out int currentUserId))
+    {
+        var savedName =
+            await AccountRepo.GetDisplayNameAsync(currentUserId);
+
+        if (!string.IsNullOrWhiteSpace(savedName))
+        {
+            displayName = savedName;
+        }
+    }
+
+    var nameParts = displayName.Split(
+        ' ', StringSplitOptions.RemoveEmptyEntries);
+
+    var avatarInitials = nameParts.Length == 0
+        ? "U"
+        : string.Concat(
+            nameParts.Take(2).Select(
+                n => char.ToUpperInvariant(n[0])));
 }
 
 <!DOCTYPE html>
@@ -127,7 +155,18 @@
                             <span>My Profile</span>
 
                         </a>
-}
+                    }
+
+                    @if (User.IsInRole("Client") || User.IsInRole("Freelancer"))
+                    {
+                        <a asp-page="/Account/Settings"
+                           class="sidebar-link @(currentPage == "/Account/Settings" ? "active" : "")">
+
+                            <span class="nav-icon">&#9881;</span>
+                            <span>Settings</span>
+
+                        </a>
+                    }
 
                     <form method="post"
                           asp-page="/Account/Logout"
@@ -141,7 +180,7 @@
                         </button>
 
                     </form>
-                                }
+                }
                 else
                 {
                     <div class="sidebar-section-label">
@@ -213,34 +252,128 @@
 
                     @if (isAuthenticated)
                     {
-                        <button class="icon-button"
-                                type="button"
-                                aria-label="Notifications">
-                            ♧
-                        </button>
+                        <div class="account-dropdown" id="accountDropdown">
 
-                        <div class="profile-menu">
+                            <button type="button"
+                                    class="account-dropdown-trigger"
+                                    id="accountDropdownTrigger"
+                                    aria-expanded="false"
+                                    aria-controls="accountDropdownPanel">
 
-                            <div class="profile-avatar">
-                                @(User.Identity?.Name?.Substring(0, 1).ToUpper() ?? "U")
-                            </div>
+                                <span class="profile-avatar">
+                                    @avatarInitials
+                                </span>
 
-                            <div class="profile-details">
-                                <strong>@userRole</strong>
-                                <small>@User.Identity?.Name</small>
-                            </div>
+                                <span class="profile-details">
+                                    <strong>@displayName</strong>
+                                    <small>@userRole</small>
+                                </span>
 
-                        </div>
-                    }
-                    else
-                    {
-                        <div class="profile-menu">
+                                <svg class="account-dropdown-chevron"
+                                     width="16" height="16"
+                                     viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="2">
 
-                            <div class="profile-avatar">G</div>
+                                    <path d="m6 9 6 6 6-6"/>
 
-                            <div class="profile-details">
-                                <strong>Welcome</strong>
-                                <small>Guest User</small>
+                                </svg>
+
+                            </button>
+
+                            <div class="account-dropdown-panel"
+                                 id="accountDropdownPanel"
+                                 hidden>
+
+                                <div class="account-dropdown-header">
+
+                                    <strong>@displayName</strong>
+
+                                    <small>@accountEmail</small>
+
+                                </div>
+
+                                <div class="account-dropdown-links">
+
+                                    @if (User.IsInRole("Client"))
+                                    {
+                                        <a asp-page="/Client/MyProfile"
+                                           class="account-dropdown-link">
+
+                                            <svg width="17" height="17"
+                                                 viewBox="0 0 24 24"
+                                                 fill="none"
+                                                 stroke="currentColor"
+                                                 stroke-width="1.7">
+
+                                                <circle cx="12" cy="8" r="4"/>
+
+                                                <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+
+                                            </svg>
+
+                                            My Profile
+
+                                        </a>
+                                    }
+
+                                    @if (User.IsInRole("Client") ||
+                                         User.IsInRole("Freelancer"))
+                                    {
+                                        <a asp-page="/Account/Settings"
+                                           class="account-dropdown-link">
+
+                                            <svg width="17" height="17"
+                                                 viewBox="0 0 24 24"
+                                                 fill="none"
+                                                 stroke="currentColor"
+                                                 stroke-width="1.7">
+
+                                                <circle cx="12" cy="12" r="3"/>
+
+                                                <path d="M12 2v4M12 18v4
+                                                         M2 12h4M18 12h4
+                                                         M5 5l3 3M16 16l3 3
+                                                         M5 19l3-3M16 8l3-3"/>
+
+                                            </svg>
+
+                                            Account Settings
+
+                                        </a>
+                                    }
+
+                                </div>
+
+                                <div class="account-dropdown-footer">
+
+                                    <form method="post"
+                                          asp-page="/Account/Logout">
+
+                                        <button type="submit"
+                                                class="account-dropdown-link dropdown-logout">
+
+                                            <svg width="17" height="17"
+                                                 viewBox="0 0 24 24"
+                                                 fill="none"
+                                                 stroke="currentColor"
+                                                 stroke-width="1.7">
+
+                                                <path d="M10 17l5-5-5-5
+                                                         M15 12H3
+                                                         M15 3h5v18h-5"/>
+
+                                            </svg>
+
+                                            Log Out
+
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
                             </div>
 
                         </div>
@@ -264,6 +397,73 @@
     <script src="~/js/site.js" asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
+
+    
+<script>
+
+    const accountDropdown =
+        document.getElementById("accountDropdown");
+
+    const accountTrigger =
+        document.getElementById("accountDropdownTrigger");
+
+    const accountPanel =
+        document.getElementById("accountDropdownPanel");
+
+    if (accountDropdown && accountTrigger && accountPanel) {
+
+        function closeAccountDropdown() {
+
+            accountPanel.hidden = true;
+
+            accountTrigger.setAttribute(
+                "aria-expanded", "false"
+            );
+
+        }
+
+        accountTrigger.addEventListener("click", () => {
+
+            const isOpen = !accountPanel.hidden;
+
+            accountPanel.hidden = isOpen;
+
+            accountTrigger.setAttribute(
+                "aria-expanded", (!isOpen).toString()
+            );
+
+        });
+
+        // Close when clicking outside.
+
+        document.addEventListener("click", event => {
+
+            if (!accountDropdown.contains(event.target)) {
+
+                closeAccountDropdown();
+
+            }
+
+        });
+
+        // Close using Escape.
+
+        document.addEventListener("keydown", event => {
+
+            if (event.key === "Escape" &&
+                !accountPanel.hidden) {
+
+                closeAccountDropdown();
+
+                accountTrigger.focus();
+
+            }
+
+        });
+
+    }
+
+</script>
 
 </body>
 </html>
