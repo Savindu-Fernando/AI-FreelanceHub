@@ -71,3 +71,19 @@ button.accept-policy {
     border-radius: 8px;
     margin-bottom: 20px;
 }
+
+/* User Management - Suspend Button */
+.user-suspend-btn {
+    background-color: #DC2626;
+    color: #ffffff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+    .user-suspend-btn:hover {
+        background-color: #B91C1C;
+    }

@@ -197,18 +197,15 @@
                                         @(user.IsActive ? "Enabled" : "Disabled")
                                     </td>
 
+                                    
                                     <td>
                                         @if (user.AccountStatus == "Pending")
                                         {
-                                            <form method="post"
-                                                  asp-page-handler="Approve">
-
-                                                <input type="hidden"
-                                                       name="userId"
+                                            <form method="post" asp-page-handler="Approve">
+                                                <input type="hidden" name="userId"
                                                        value="@user.UserID" />
 
-                                                <input type="hidden"
-                                                       name="userType"
+                                                <input type="hidden" name="userType"
                                                        value="@user.UserType" />
 
                                                 <button type="submit"
@@ -216,7 +213,22 @@
                                                         onclick="return confirm('Are you sure you want to approve this account?');">
                                                     Approve
                                                 </button>
+                                            </form>
+                                        }
+                                        else if (user.AccountStatus == "Active")
+                                        {
+                                            <form method="post" asp-page-handler="Suspend">
+                                                <input type="hidden" name="userId"
+                                                       value="@user.UserID" />
 
+                                                <input type="hidden" name="userType"
+                                                       value="@user.UserType" />
+
+                                                <button type="submit"
+                                                        class="user-suspend-btn"
+                                                        onclick="return confirm('Are you sure you want to suspend this account? The user will lose login access.');">
+                                                    Suspend
+                                                </button>
                                             </form>
                                         }
                                         else
@@ -224,6 +236,7 @@
                                             <span>—</span>
                                         }
                                     </td>
+
                                 </tr>
                             }
                         </tbody>
