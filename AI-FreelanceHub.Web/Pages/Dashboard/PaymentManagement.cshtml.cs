@@ -95,6 +95,7 @@ namespace AI_FreelanceHub.Web.Pages.Dashboard
             }
         }
 
+        // Load payment statistics
         private async Task LoadPaymentStatisticsAsync(
             SqliteConnection connection)
         {
@@ -162,6 +163,7 @@ namespace AI_FreelanceHub.Web.Pages.Dashboard
             }
         }
 
+        // Load and filter payment records
         private async Task LoadPaymentsAsync(
             SqliteConnection connection)
         {
@@ -207,15 +209,17 @@ namespace AI_FreelanceHub.Web.Pages.Dashboard
             if (!string.IsNullOrWhiteSpace(StatusFilter) &&
                 StatusFilter != "All")
             {
-                sql += " AND p.PaymentStatus = @StatusFilter";
+                sql += "\n AND p.PaymentStatus = @StatusFilter";
+
                 command.Parameters.AddWithValue(
                     "@StatusFilter", StatusFilter);
             }
 
-            // Apply search.
+            // Apply search filter.
             if (!string.IsNullOrWhiteSpace(SearchTerm))
             {
                 sql += """
+                    
                     AND (
                         CAST(p.PaymentID AS TEXT) LIKE @Search
                         OR CAST(p.AssignmentID AS TEXT) LIKE @Search
@@ -226,10 +230,12 @@ namespace AI_FreelanceHub.Web.Pages.Dashboard
                     """;
 
                 command.Parameters.AddWithValue(
-                    "@Search", $"%{SearchTerm.Trim()}%");
+                    "@Search",
+                    $"%{SearchTerm.Trim()}%");
             }
 
-            sql += " ORDER BY p.PaymentDate DESC, p.PaymentID DESC;";
+            // Sort newest payment records first.
+            sql += "\n ORDER BY p.PaymentDate DESC, p.PaymentID DESC;";
 
             command.CommandText = sql;
 
