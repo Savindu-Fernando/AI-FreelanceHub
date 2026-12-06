@@ -1,15 +1,20 @@
 ﻿@{
     var isAuthenticated = User.Identity?.IsAuthenticated ?? false;
-    var userRole = User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value;
+
+    var userRole = User.FindFirst(
+        System.Security.Claims.ClaimTypes.Role)?.Value;
+
+    var currentPage = ViewContext.RouteData.Values["page"]?.ToString();
 
     var dashboardPage = userRole switch
     {
         "Client" => "/Dashboard/ClientDashboard",
-        "Freelancer" => "/Dashboard/FreelancerDashboard",
         "Admin" => "/Dashboard/AdminDashboard",
-        "Manager" => "/Dashboard/ManagerDashboard",
         _ => "/Index"
     };
+
+    var hasDashboard = isAuthenticated &&
+        (userRole == "Client" || userRole == "Admin");
 }
 
 <!DOCTYPE html>
@@ -41,67 +46,102 @@
                 <span class="brand-name">Freelance<span>Hub</span></span>
             </a>
 
-            <div class="sidebar-section-label">WORKSPACE</div>
-
             <nav class="sidebar-nav">
 
-                <!-- Public navigation -->
-                <a asp-page="/Index" class="sidebar-link @(ViewContext.RouteData.Values["page"]?.ToString() == "/Index" ? "active" : "")">
+                @if (hasDashboard)
+                {
+                    <div class="sidebar-section-label">
+                        WORKSPACE
+                    </div>
+
+                    <a asp-page="@dashboardPage"
+                       class="sidebar-link @(currentPage == dashboardPage ? "active" : "")">
+
+                        <span class="nav-icon">▤</span>
+                        <span>Dashboard</span>
+
+                    </a>
+
+                    @if (User.IsInRole("Client"))
+                    {
+                        <a asp-page="/Client/PostProject"
+                           class="sidebar-link @(currentPage == "/Client/PostProject" ? "active" : "")">
+
+                            <span class="nav-icon">+</span>
+                            <span>Post a Project</span>
+
+                        </a>
+                    }
+                }
+
+                <!-- Shared Marketplace Navigation -->
+
+                <div class="sidebar-section-label">
+                    MARKETPLACE
+                </div>
+
+                <a asp-page="/Index"
+                   class="sidebar-link @(currentPage == "/Index" ? "active" : "")">
+
                     <span class="nav-icon">⌂</span>
                     <span>Home</span>
+
                 </a>
 
-                <a asp-page="/Services" class="sidebar-link @(ViewContext.RouteData.Values["page"]?.ToString() == "/Services" ? "active" : "")">
+                <a asp-page="/Services"
+                   class="sidebar-link @(currentPage == "/Services" ? "active" : "")">
+
                     <span class="nav-icon">▦</span>
                     <span>AI Services</span>
+
                 </a>
 
                 <a asp-page="/Projects"
-                   class="sidebar-link @(ViewContext.RouteData.Values["page"]?.ToString() is "/Projects" or "/ProjectDetails" or "/Client/PostProject" ? "active" : "")">
+                   class="sidebar-link @(currentPage is "/Projects" or "/ProjectDetails" ? "active" : "")">
 
                     <span class="nav-icon">◇</span>
-
                     <span>Projects</span>
 
                 </a>
 
-                <a class="sidebar-link" href="/Freelancers">
-                    <span class="nav-icon">♧</span>
-                    <span>Freelancers</span>
-                </a>
-
                 @if (isAuthenticated)
                 {
-                    <!-- Authenticated user navigation -->
-                    <div class="sidebar-section-label">MY ACCOUNT</div>
+                    <div class="sidebar-section-label">
+                        MY ACCOUNT
+                    </div>
 
-                    <a class="sidebar-link" href="@dashboardPage">
-                        <span class="nav-icon">▤</span>
-                        <span>My Dashboard</span>
-                    </a>
+                    <div class="sidebar-link">
 
-                    <a class="sidebar-link" href="/Account/Profile">
-                        <span class="nav-icon">⚙</span>
-                        <span>My Profile</span>
-                    </a>
+                        <span class="nav-icon">♙</span>
+                        <span>@userRole Account</span>
+
+                    </div>
                 }
                 else
                 {
-                    <!-- Visitor account navigation -->
-                    <div class="sidebar-section-label">ACCOUNT</div>
+                    <div class="sidebar-section-label">
+                        ACCOUNT
+                    </div>
 
-                    <a class="sidebar-link" asp-page="/Account/Login">
+                    <a asp-page="/Account/Login"
+                       class="sidebar-link">
+
                         <span class="nav-icon">→</span>
                         <span>Login</span>
+
                     </a>
 
-                    <a class="sidebar-link" asp-page="/Account/ChooseRole">
+                    <a asp-page="/Account/ChooseRole"
+                       class="sidebar-link">
+
                         <span class="nav-icon">+</span>
                         <span>Register</span>
+
                     </a>
                 }
 
             </nav>
+
 
             <div class="sidebar-bottom">
 
@@ -161,7 +201,7 @@
                             </div>
 
                             <div class="profile-details">
-                                <strong>Welcome</strong>
+                                <strong>@userRole</strong>
                                 <small>@User.Identity?.Name</small>
                             </div>
 
