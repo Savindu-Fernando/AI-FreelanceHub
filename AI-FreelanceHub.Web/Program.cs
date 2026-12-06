@@ -30,6 +30,21 @@ await DatabaseInitializer.InitializeAsync(
     sampleDataPath
 );
 
+// Create database views for new and existing databases.
+var viewsPath = Path.Combine(
+    databaseDirectory, "SQL", "CreateViews.sql");
+
+using (var connection = new SqliteConnection(sqliteConnectionString))
+{
+    await connection.OpenAsync();
+
+    using var command = connection.CreateCommand();
+
+    command.CommandText = await File.ReadAllTextAsync(viewsPath);
+
+    await command.ExecuteNonQueryAsync();
+}
+
 // Add services to the container.
 builder.Services.AddRazorPages();
 
