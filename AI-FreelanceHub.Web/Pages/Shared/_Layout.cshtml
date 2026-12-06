@@ -1,22 +1,12 @@
 ﻿@using System.Security.Claims
 @inject AI_FreelanceHub.Web.Repositories.AccountRepository AccountRepo
+
 @{
     var isAuthenticated = User.Identity?.IsAuthenticated ?? false;
 
-    var userRole = User.FindFirst(
-        System.Security.Claims.ClaimTypes.Role)?.Value;
+    var userRole = User.FindFirst(ClaimTypes.Role)?.Value;
 
     var currentPage = ViewContext.RouteData.Values["page"]?.ToString();
-
-    var dashboardPage = userRole switch
-    {
-        "Client" => "/Dashboard/ClientDashboard",
-        "Admin" => "/Dashboard/AdminDashboard",
-        _ => "/Index"
-    };
-
-    var hasDashboard = isAuthenticated &&
-        (userRole == "Client" || userRole == "Admin");
 
     var displayName = userRole ?? "User";
     var accountEmail = User.Identity?.Name ?? "";
@@ -55,6 +45,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
           rel="stylesheet">
 
@@ -64,11 +55,13 @@
 </head>
 
 <body>
+
     <div class="app-shell">
 
         <!-- Sidebar -->
         <aside class="sidebar" id="appSidebar">
 
+            <!-- Brand -->
             <a class="brand" asp-page="/Index">
                 <span class="brand-mark">AI</span>
                 <span class="brand-name">Freelance<span>Hub</span></span>
@@ -76,113 +69,335 @@
 
             <nav class="sidebar-nav">
 
-                @if (hasDashboard)
+                @if (User.IsInRole("Admin"))
                 {
+                    <!-- ADMIN NAVIGATION -->
+
                     <div class="sidebar-section-label">
                         WORKSPACE
                     </div>
 
-                    <a asp-page="@dashboardPage"
-                       class="sidebar-link @(currentPage == dashboardPage ? "active" : "")">
+                    <!-- Dashboard -->
+                    <a asp-page="/Dashboard/AdminDashboard"
+                       class="sidebar-link @(currentPage == "/Dashboard/AdminDashboard" ? "active" : "")">
 
                         <span class="nav-icon">▤</span>
                         <span>Dashboard</span>
 
                     </a>
 
-                    @if (User.IsInRole("Client"))
-                    {
-                        <a asp-page="/Client/MyProjects"
-                            class="sidebar-link @(currentPage == "/Client/MyProjects" ? "active" : "")">
+                    <!-- User Management -->
+                    <a asp-page="/Dashboard/UserManagement"
+                       class="sidebar-link @(currentPage == "/Dashboard/UserManagement" ? "active" : "")">
 
-                            <span class="nav-icon">&#9638;</span>
-                            <span>My Projects</span>
+                        <span class="nav-icon">♙</span>
+                        <span>User Management</span>
 
-                        </a>
+                    </a>
 
-                        <a asp-page="/Client/PostProject"
-                           class="sidebar-link @(currentPage == "/Client/PostProject" ? "active" : "")">
+                    <!-- Upcoming Admin Modules -->
 
-                            <span class="nav-icon">+</span>
-                            <span>Post a Project</span>
+                    <div class="sidebar-link"
+                         aria-disabled="true"
+                         title="Coming soon">
 
-                        </a>
-                    }
-                }
+                        <span class="nav-icon">▣</span>
+                        <span>Payment Management</span>
 
-                <!-- Shared Marketplace Navigation -->
+                    </div>
 
-                <div class="sidebar-section-label">
-                    MARKETPLACE
-                </div>
+                    <div class="sidebar-link"
+                         aria-disabled="true"
+                         title="Coming soon">
 
-                <a asp-page="/Index"
-                   class="sidebar-link @(currentPage == "/Index" ? "active" : "")">
+                        <span class="nav-icon">▦</span>
+                        <span>AI Categories</span>
 
-                    <span class="nav-icon">⌂</span>
-                    <span>Home</span>
+                    </div>
 
-                </a>
+                    <div class="sidebar-link"
+                         aria-disabled="true"
+                         title="Coming soon">
 
-                <a asp-page="/Services"
-                   class="sidebar-link @(currentPage == "/Services" ? "active" : "")">
+                        <span class="nav-icon">◇</span>
+                        <span>AI Skills</span>
 
-                    <span class="nav-icon">▦</span>
-                    <span>AI Services</span>
+                    </div>
 
-                </a>
+                    <div class="sidebar-link"
+                         aria-disabled="true"
+                         title="Coming soon">
 
-                <a asp-page="/Projects"
-                   class="sidebar-link @(currentPage is "/Projects" or "/ProjectDetails" ? "active" : "")">
+                        <span class="nav-icon">✧</span>
+                        <span>AI Services</span>
 
-                    <span class="nav-icon">◇</span>
-                    <span>Projects</span>
+                    </div>
 
-                </a>
+                    <div class="sidebar-link"
+                         aria-disabled="true"
+                         title="Coming soon">
 
-                @if (isAuthenticated)
-                {
+                        <span class="nav-icon">⚑</span>
+                        <span>Complaints &amp; Disputes</span>
+
+                    </div>
+
+                    <!-- Admin Account -->
+
                     <div class="sidebar-section-label">
                         MY ACCOUNT
                     </div>
-
-                    @if (User.IsInRole("Client"))
-                    {
-                        <a asp-page="/Client/MyProfile"
-                           class="sidebar-link @(currentPage == "/Client/MyProfile" ? "active" : "")">
-
-                            <span class="nav-icon">&#9787;</span>
-                            <span>My Profile</span>
-
-                        </a>
-                    }
-
-                    @if (User.IsInRole("Client") || User.IsInRole("Freelancer"))
-                    {
-                        <a asp-page="/Account/Settings"
-                           class="sidebar-link @(currentPage == "/Account/Settings" ? "active" : "")">
-
-                            <span class="nav-icon">&#9881;</span>
-                            <span>Settings</span>
-
-                        </a>
-                    }
 
                     <form method="post"
                           asp-page="/Account/Logout"
                           class="sidebar-logout-form">
 
-                        <button type="submit" class="sidebar-link logout-button">
+                        <button type="submit"
+                                class="sidebar-link logout-button">
 
-                            <span class="nav-icon">&#8617;</span>
+                            <span class="nav-icon">↪</span>
                             <span>Log Out</span>
 
                         </button>
 
                     </form>
                 }
+
+                else if (User.IsInRole("Client"))
+                {
+                    <!-- CLIENT NAVIGATION -->
+
+                    <div class="sidebar-section-label">
+                        WORKSPACE
+                    </div>
+
+                    <!-- Dashboard -->
+                    <a asp-page="/Dashboard/ClientDashboard"
+                       class="sidebar-link @(currentPage == "/Dashboard/ClientDashboard" ? "active" : "")">
+
+                        <span class="nav-icon">▤</span>
+                        <span>Dashboard</span>
+
+                    </a>
+
+                    <!-- My Projects -->
+                    <a asp-page="/Client/MyProjects"
+                       class="sidebar-link @(currentPage == "/Client/MyProjects" ? "active" : "")">
+
+                        <span class="nav-icon">▣</span>
+                        <span>My Projects</span>
+
+                    </a>
+
+                    <!-- Post Project -->
+                    <a asp-page="/Client/PostProject"
+                       class="sidebar-link @(currentPage == "/Client/PostProject" ? "active" : "")">
+
+                        <span class="nav-icon">+</span>
+                        <span>Post a Project</span>
+
+                    </a>
+
+                    <!-- Marketplace -->
+
+                    <div class="sidebar-section-label">
+                        MARKETPLACE
+                    </div>
+
+                    <a asp-page="/Index"
+                       class="sidebar-link @(currentPage == "/Index" ? "active" : "")">
+
+                        <span class="nav-icon">⌂</span>
+                        <span>Home</span>
+
+                    </a>
+
+                    <a asp-page="/Services"
+                       class="sidebar-link @(currentPage == "/Services" ? "active" : "")">
+
+                        <span class="nav-icon">▦</span>
+                        <span>AI Services</span>
+
+                    </a>
+
+                    <a asp-page="/Projects"
+                       class="sidebar-link @(currentPage is "/Projects" or "/ProjectDetails" ? "active" : "")">
+
+                        <span class="nav-icon">◇</span>
+                        <span>Projects</span>
+
+                    </a>
+
+                    <!-- Client Account -->
+
+                    <div class="sidebar-section-label">
+                        MY ACCOUNT
+                    </div>
+
+                    <a asp-page="/Client/MyProfile"
+                       class="sidebar-link @(currentPage == "/Client/MyProfile" ? "active" : "")">
+
+                        <span class="nav-icon">&#9787;</span>
+                        <span>My Profile</span>
+
+                    </a>
+
+                    <a asp-page="/Account/Settings"
+                       class="sidebar-link @(currentPage == "/Account/Settings" ? "active" : "")">
+
+                        <span class="nav-icon">&#9881;</span>
+                        <span>Settings</span>
+
+                    </a>
+
+                    <form method="post"
+                          asp-page="/Account/Logout"
+                          class="sidebar-logout-form">
+
+                        <button type="submit"
+                                class="sidebar-link logout-button">
+
+                            <span class="nav-icon">↪</span>
+                            <span>Log Out</span>
+
+                        </button>
+
+                    </form>
+                }
+
+                else if (User.IsInRole("Freelancer"))
+                {
+                    <!-- FREELANCER NAVIGATION -->
+
+                    <div class="sidebar-section-label">
+                        MARKETPLACE
+                    </div>
+
+                    <a asp-page="/Index"
+                       class="sidebar-link @(currentPage == "/Index" ? "active" : "")">
+
+                        <span class="nav-icon">⌂</span>
+                        <span>Home</span>
+
+                    </a>
+
+                    <a asp-page="/Services"
+                       class="sidebar-link @(currentPage == "/Services" ? "active" : "")">
+
+                        <span class="nav-icon">▦</span>
+                        <span>AI Services</span>
+
+                    </a>
+
+                    <a asp-page="/Projects"
+                       class="sidebar-link @(currentPage is "/Projects" or "/ProjectDetails" ? "active" : "")">
+
+                        <span class="nav-icon">◇</span>
+                        <span>Projects</span>
+
+                    </a>
+
+                    <div class="sidebar-section-label">
+                        MY ACCOUNT
+                    </div>
+
+                    <a asp-page="/Account/Settings"
+                       class="sidebar-link @(currentPage == "/Account/Settings" ? "active" : "")">
+
+                        <span class="nav-icon">&#9881;</span>
+                        <span>Settings</span>
+
+                    </a>
+
+                    <form method="post"
+                          asp-page="/Account/Logout"
+                          class="sidebar-logout-form">
+
+                        <button type="submit"
+                                class="sidebar-link logout-button">
+
+                            <span class="nav-icon">↪</span>
+                            <span>Log Out</span>
+
+                        </button>
+
+                    </form>
+                }
+
+                else if (isAuthenticated)
+                {
+                    <!-- OTHER AUTHENTICATED ROLES -->
+
+                    <div class="sidebar-section-label">
+                        MARKETPLACE
+                    </div>
+
+                    <a asp-page="/Index" class="sidebar-link">
+                        <span class="nav-icon">⌂</span>
+                        <span>Home</span>
+                    </a>
+
+                    <a asp-page="/Services" class="sidebar-link">
+                        <span class="nav-icon">▦</span>
+                        <span>AI Services</span>
+                    </a>
+
+                    <a asp-page="/Projects" class="sidebar-link">
+                        <span class="nav-icon">◇</span>
+                        <span>Projects</span>
+                    </a>
+
+                    <div class="sidebar-section-label">
+                        MY ACCOUNT
+                    </div>
+
+                    <form method="post"
+                          asp-page="/Account/Logout"
+                          class="sidebar-logout-form">
+
+                        <button type="submit"
+                                class="sidebar-link logout-button">
+
+                            <span class="nav-icon">↪</span>
+                            <span>Log Out</span>
+
+                        </button>
+
+                    </form>
+                }
+
                 else
                 {
+                    <!-- GUEST NAVIGATION -->
+
+                    <div class="sidebar-section-label">
+                        MARKETPLACE
+                    </div>
+
+                    <a asp-page="/Index"
+                       class="sidebar-link @(currentPage == "/Index" ? "active" : "")">
+
+                        <span class="nav-icon">⌂</span>
+                        <span>Home</span>
+
+                    </a>
+
+                    <a asp-page="/Services"
+                       class="sidebar-link @(currentPage == "/Services" ? "active" : "")">
+
+                        <span class="nav-icon">▦</span>
+                        <span>AI Services</span>
+
+                    </a>
+
+                    <a asp-page="/Projects"
+                       class="sidebar-link @(currentPage == "/Projects" ? "active" : "")">
+
+                        <span class="nav-icon">◇</span>
+                        <span>Projects</span>
+
+                    </a>
+
                     <div class="sidebar-section-label">
                         ACCOUNT
                     </div>
@@ -206,16 +421,19 @@
 
             </nav>
 
+            <!-- Sidebar Bottom -->
 
             <div class="sidebar-bottom">
 
                 <div class="help-card">
+
                     <div class="help-icon">?</div>
 
                     <div>
                         <strong>Need help?</strong>
                         <small>Contact our support team</small>
                     </div>
+
                 </div>
 
                 <div class="sidebar-footer">
@@ -226,32 +444,41 @@
 
         </aside>
 
-        <!-- Main application area -->
+        <!-- Main Application Area -->
+
         <div class="main-area">
 
-            <!-- Top navigation -->
+            <!-- Top Navigation -->
+
             <header class="topbar @(!isAuthenticated ? "guest-topbar" : "")">
 
                 <button class="mobile-menu-button"
                         type="button"
                         onclick="document.getElementById('appSidebar')?.classList.toggle('sidebar-open')"
                         aria-label="Toggle navigation">
+
                     ☰
+
                 </button>
 
                 <div class="topbar-heading">
+
                     <span class="topbar-title">
-                    @(ViewData["Title"] ?? "Workspace")
+                        @(ViewData["Title"] ?? "Workspace")
                     </span>
+
                     <span class="topbar-subtitle">
                         AI Projects and Services Platform
                     </span>
+
                 </div>
 
                 <div class="topbar-actions">
 
                     @if (isAuthenticated)
                     {
+                        <!-- Account Dropdown -->
+
                         <div class="account-dropdown" id="accountDropdown">
 
                             <button type="button"
@@ -270,17 +497,20 @@
                                 </span>
 
                                 <svg class="account-dropdown-chevron"
-                                     width="16" height="16"
+                                     width="16"
+                                     height="16"
                                      viewBox="0 0 24 24"
                                      fill="none"
                                      stroke="currentColor"
                                      stroke-width="2">
 
-                                    <path d="m6 9 6 6 6-6"/>
+                                    <path d="m6 9 6 6 6-6" />
 
                                 </svg>
 
                             </button>
+
+                            <!-- Dropdown Panel -->
 
                             <div class="account-dropdown-panel"
                                  id="accountDropdownPanel"
@@ -301,15 +531,16 @@
                                         <a asp-page="/Client/MyProfile"
                                            class="account-dropdown-link">
 
-                                            <svg width="17" height="17"
+                                            <svg width="17"
+                                                 height="17"
                                                  viewBox="0 0 24 24"
                                                  fill="none"
                                                  stroke="currentColor"
                                                  stroke-width="1.7">
 
-                                                <circle cx="12" cy="8" r="4"/>
+                                                <circle cx="12" cy="8" r="4" />
 
-                                                <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+                                                <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
 
                                             </svg>
 
@@ -324,18 +555,19 @@
                                         <a asp-page="/Account/Settings"
                                            class="account-dropdown-link">
 
-                                            <svg width="17" height="17"
+                                            <svg width="17"
+                                                 height="17"
                                                  viewBox="0 0 24 24"
                                                  fill="none"
                                                  stroke="currentColor"
                                                  stroke-width="1.7">
 
-                                                <circle cx="12" cy="12" r="3"/>
+                                                <circle cx="12" cy="12" r="3" />
 
                                                 <path d="M12 2v4M12 18v4
-                                                         M2 12h4M18 12h4
-                                                         M5 5l3 3M16 16l3 3
-                                                         M5 19l3-3M16 8l3-3"/>
+                                                M2 12h4M18 12h4
+                                                M5 5l3 3M16 16l3 3
+                                                M5 19l3-3M16 8l3-3" />
 
                                             </svg>
 
@@ -346,6 +578,8 @@
 
                                 </div>
 
+                                <!-- Dropdown Logout -->
+
                                 <div class="account-dropdown-footer">
 
                                     <form method="post"
@@ -354,15 +588,16 @@
                                         <button type="submit"
                                                 class="account-dropdown-link dropdown-logout">
 
-                                            <svg width="17" height="17"
+                                            <svg width="17"
+                                                 height="17"
                                                  viewBox="0 0 24 24"
                                                  fill="none"
                                                  stroke="currentColor"
                                                  stroke-width="1.7">
 
                                                 <path d="M10 17l5-5-5-5
-                                                         M15 12H3
-                                                         M15 3h5v18h-5"/>
+                                                M15 12H3
+                                                M15 3h5v18h-5" />
 
                                             </svg>
 
@@ -383,14 +618,19 @@
 
             </header>
 
-            <!-- Page content -->
+            <!-- Page Content -->
+
             <main class="page-content" role="main">
+
                 @RenderBody()
+
             </main>
 
         </div>
 
     </div>
+
+    <!-- JavaScript Libraries -->
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
@@ -398,8 +638,10 @@
 
     @await RenderSectionAsync("Scripts", required: false)
 
-    
+    <!-- Account Dropdown JavaScript -->
+
     <script>
+
         const accountDropdown =
             document.getElementById("accountDropdown");
 
@@ -413,7 +655,6 @@
 
             function closeAccountDropdown() {
 
-                // Check that the elements still exist before using them.
                 if (accountPanel) {
                     accountPanel.hidden = true;
                 }
@@ -424,9 +665,11 @@
                         "false"
                     );
                 }
+
             }
 
             // Toggle the account dropdown.
+
             accountTrigger.addEventListener("click", () => {
 
                 const isOpen = !accountPanel.hidden;
@@ -441,31 +684,39 @@
             });
 
             // Close when clicking outside.
+
             document.addEventListener("click", event => {
 
                 if (
                     event.target instanceof Node &&
                     !accountDropdown.contains(event.target)
                 ) {
+
                     closeAccountDropdown();
+
                 }
 
             });
 
             // Close using Escape.
+
             document.addEventListener("keydown", event => {
 
                 if (
                     event.key === "Escape" &&
                     !accountPanel.hidden
                 ) {
+
                     closeAccountDropdown();
+
                     accountTrigger.focus();
+
                 }
 
             });
 
         }
+
     </script>
 
 </body>
