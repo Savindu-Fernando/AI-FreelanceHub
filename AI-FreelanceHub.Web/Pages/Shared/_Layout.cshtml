@@ -111,17 +111,16 @@
 
                     </a>
 
-                    <!-- Upcoming Admin Modules -->
-
-                    <div class="sidebar-link"
-                         aria-disabled="true"
-                         title="Coming soon">
+                    <!-- AI Skills -->
+                    <a asp-page="/Dashboard/AISkills"
+                       class="sidebar-link @(currentPage == "/Dashboard/AISkills" ? "active" : "")">
 
                         <span class="nav-icon">◇</span>
                         <span>AI Skills</span>
 
-                    </div>
+                    </a>
 
+                    <!-- AI Services -->
                     <div class="sidebar-link"
                          aria-disabled="true"
                          title="Coming soon">
@@ -131,6 +130,7 @@
 
                     </div>
 
+                    <!-- Complaints -->
                     <div class="sidebar-link"
                          aria-disabled="true"
                          title="Coming soon">
@@ -281,8 +281,12 @@
 
                     </a>
 
-                    <a asp-page="/Freelancer/MyProposals" class="sidebar-link @(currentPage is "/Freelancer/MyProposals" or "/Freelancer/EditProposal" ? "active" : "")">
-                        <span class="nav-icon">▤</span><span>My Proposals</span>
+                    <a asp-page="/Freelancer/MyProposals"
+                       class="sidebar-link @(currentPage is "/Freelancer/MyProposals" or "/Freelancer/EditProposal" ? "active" : "")">
+
+                        <span class="nav-icon">▤</span>
+                        <span>My Proposals</span>
+
                     </a>
 
                     <!-- Marketplace -->
@@ -681,16 +685,12 @@
 
             function closeAccountDropdown() {
 
-                if (accountPanel) {
-                    accountPanel.hidden = true;
-                }
+                accountPanel.hidden = true;
 
-                if (accountTrigger) {
-                    accountTrigger.setAttribute(
-                        "aria-expanded",
-                        "false"
-                    );
-                }
+                accountTrigger.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
 
             }
 
