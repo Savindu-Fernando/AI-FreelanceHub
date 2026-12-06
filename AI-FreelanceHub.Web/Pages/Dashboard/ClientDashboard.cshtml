@@ -1,0 +1,399 @@
+﻿@page
+@model AI_FreelanceHub.Web.Pages.Dashboard.ClientDashboardModel
+
+@{
+    ViewData["Title"] = "Client Dashboard";
+}
+
+<div class="dashboard-page">
+
+    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+    {
+        <div class="services-error">
+            @Model.ErrorMessage
+        </div>
+    }
+    else
+    {
+        <!-- Welcome Section -->
+
+        <section class="welcome-section">
+
+            <div>
+
+                <span class="welcome-label">
+                    CLIENT WORKSPACE
+                </span>
+
+                <h1>Welcome back, @Model.Summary.ContactPerson!</h1>
+
+                <p>
+                    Manage your projects and connect with talented
+                    AI freelancers.
+                </p>
+
+            </div>
+
+            <a asp-page="/Client/PostProject"
+               class="primary-button">
+                + Post a Project
+            </a>
+
+        </section>
+
+        <!-- Account Status -->
+
+        @if (Model.Summary.AccountStatus != "Active")
+        {
+            <section class="client-account-notice">
+
+                <div>
+                    <h3>Account Status: @Model.Summary.AccountStatus</h3>
+
+                    <p>
+                        Your account must be active before you
+                        can publish new projects.
+                    </p>
+                </div>
+
+            </section>
+        }
+
+        <!-- Dashboard Statistics -->
+
+        <section class="stats-grid">
+
+            <!-- Total Projects -->
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <span class="stat-label">
+                        Total Projects
+                    </span>
+
+                    <div class="stat-icon purple">
+                        &#9638;
+                    </div>
+
+                </div>
+
+                <h2>@Model.Summary.TotalProjects</h2>
+
+                <span class="stat-description">
+                    All published projects
+                </span>
+
+            </div>
+
+            <!-- Open Projects -->
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <span class="stat-label">
+                        Open Projects
+                    </span>
+
+                    <div class="stat-icon teal">
+                        &#43;
+                    </div>
+
+                </div>
+
+                <h2>@Model.Summary.OpenProjects</h2>
+
+                <span class="stat-description">
+                    Receiving freelancer proposals
+                </span>
+
+            </div>
+
+            <!-- In Progress -->
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <span class="stat-label">
+                        In Progress
+                    </span>
+
+                    <div class="stat-icon orange">
+                        &#9201;
+                    </div>
+
+                </div>
+
+                <h2>
+                    @(Model.Summary.AssignedProjects +
+                      Model.Summary.InProgressProjects)
+                </h2>
+
+                <span class="stat-description">
+                    Assigned and ongoing projects
+                </span>
+
+            </div>
+
+            <!-- Completed Projects -->
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+
+                    <span class="stat-label">
+                        Completed
+                    </span>
+
+                    <div class="stat-icon green">
+                        &#10003;
+                    </div>
+
+                </div>
+
+                <h2>@Model.Summary.CompletedProjects</h2>
+
+                <span class="stat-description">
+                    Successfully completed projects
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- Main Dashboard Content -->
+
+        <div class="dashboard-grid">
+
+            <!-- Recent Projects -->
+
+            <section class="dashboard-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <h3>My Recent Projects</h3>
+
+                        <p>
+                            Your latest published AI projects.
+                        </p>
+                    </div>
+
+                </div>
+
+                @if (Model.RecentProjects.Count == 0)
+                {
+                    <div class="client-empty-state">
+
+                        <div class="action-icon purple">
+                            &#9638;
+                        </div>
+
+                        <h3>No projects yet</h3>
+
+                        <p>
+                            Publish your first project and start
+                            receiving proposals from AI freelancers.
+                        </p>
+
+                        <a asp-page="/Client/PostProject"
+                           class="primary-button">
+                            + Post Your First Project
+                        </a>
+
+                    </div>
+                }
+                else
+                {
+                    @foreach (var project in Model.RecentProjects)
+                    {
+                        var statusClass = project.ProjectStatus switch
+                        {
+                            "Open" => "status-open",
+                            "Assigned" => "status-progress",
+                            "In Progress" => "status-progress",
+                            "Completed" => "status-completed",
+                            "Cancelled" => "status-cancelled",
+                            _ => "status-neutral"
+                        };
+
+                        <div class="project-item">
+
+                            <div class="project-avatar purple">
+                                AI
+                            </div>
+
+                            <div class="project-info">
+
+                                @if (project.ProjectStatus == "Open" &&
+                                     DateTime.TryParse(project.Deadline,
+                                         out var deadline) &&
+                                     deadline.Date >= DateTime.UtcNow.Date)
+                                {
+                                    <a asp-page="/ProjectDetails"
+                                       asp-route-id="@project.ProjectID"
+                                       class="client-project-link">
+
+                                        <h4>@project.Title</h4>
+
+                                    </a>
+                                }
+                                else
+                                {
+                                    <h4>@project.Title</h4>
+                                }
+
+                                <p>
+                                    @project.ProposalCount proposal(s)
+                                    &middot;
+                                    Due @project.Deadline.Split(' ')[0]
+                                </p>
+
+                            </div>
+
+                            <div class="project-meta">
+
+                                <strong>
+                                    LKR @project.Budget.ToString("N2")
+                                </strong>
+
+                                <span class="status-badge @statusClass">
+                                    @project.ProjectStatus
+                                </span>
+
+                            </div>
+
+                        </div>
+                    }
+                }
+
+            </section>
+
+            <!-- Quick Actions -->
+
+            <section class="dashboard-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <h3>Quick Actions</h3>
+                        <p>Manage your client workspace.</p>
+                    </div>
+
+                </div>
+
+                <a asp-page="/Client/PostProject"
+                   class="quick-action">
+
+                    <span class="action-icon purple">
+                        &#43;
+                    </span>
+
+                    <span>
+                        <strong>Post a Project</strong>
+                        <small>Create a new AI project</small>
+                    </span>
+
+                    <span class="action-arrow">&rsaquo;</span>
+
+                </a>
+
+                <a asp-page="/Projects"
+                   class="quick-action">
+
+                    <span class="action-icon teal">
+                        &#9638;
+                    </span>
+
+                    <span>
+                        <strong>Browse Projects</strong>
+                        <small>Explore the AI marketplace</small>
+                    </span>
+
+                    <span class="action-arrow">&rsaquo;</span>
+
+                </a>
+
+                <a asp-page="/Services"
+                   class="quick-action">
+
+                    <span class="action-icon orange">
+                        AI
+                    </span>
+
+                    <span>
+                        <strong>Explore AI Services</strong>
+                        <small>Discover available AI expertise</small>
+                    </span>
+
+                    <span class="action-arrow">&rsaquo;</span>
+
+                </a>
+
+            </section>
+
+        </div>
+
+        <!-- Budget Overview -->
+
+        <section class="dashboard-card client-budget-overview">
+
+            <div class="card-heading">
+
+                <div>
+                    <h3>Project Budget Overview</h3>
+                    <p>Summary of your published project budgets.</p>
+                </div>
+
+            </div>
+
+            <div class="client-overview-grid">
+
+                <div>
+
+                    <span>Total Posted Budget</span>
+
+                    <h2 class="client-budget-value">
+                        LKR @Model.Summary.TotalBudget.ToString("N2")
+                    </h2>
+
+                    <small>Combined budget of all published projects</small>
+
+                </div>
+
+                <div>
+
+                    <span>Cancelled Projects</span>
+
+                    <h2>@Model.Summary.CancelledProjects</h2>
+
+                    <small>Projects marked as cancelled</small>
+
+                </div>
+
+                <div>
+
+                    <span>Account Status</span>
+
+                    <h2 class="client-account-value
+                        @(Model.Summary.AccountStatus == "Active"
+                            ? "account-active"
+                            : "account-pending")">
+
+                        @Model.Summary.AccountStatus
+
+                    </h2>
+
+                    <small>Current client account status</small>
+
+                </div>
+
+            </div>
+
+        </section>
+    }
+
+</div>
