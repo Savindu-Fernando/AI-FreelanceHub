@@ -251,6 +251,84 @@ namespace AI_FreelanceHub.Web.Repositories
                 throw;
             }
         }
+
+        // Retrieve all projects belonging to the authenticated client.
+        public async Task<List<ClientProjectItem>> GetClientProjectsAsync(
+            int userId)
+        {
+            var projects = new List<ClientProjectItem>();
+
+            using var connection = new SqliteConnection(_connectionString);
+            await connection.OpenAsync();
+
+            using var command = connection.CreateCommand();
+
+            command.CommandText = @"
+         SELECT
+             p.ProjectID,
+             p.Title,
+             COALESCE(p.Description, ''),
+             p.Budget,
+             p.Deadline,
+             p.ProjectStatus,
+             p.PostedDate,
+
+             (
+                 SELECT COUNT(*)
+                 FROM Proposal pr
+                 WHERE pr.ProjectID = p.ProjectID
+                 AND pr.ProposalStatus != 'Withdrawn'
+             ) AS ProposalCount,
+
+             COALESCE(
+                 (
+                     SELECT GROUP_CONCAT(s.SkillName, ', ')
+                     FROM ProjectRequirement r
+                     JOIN AISkill s
+                         ON r.SkillID = s.SkillID
+                     WHERE r.ProjectID = p.ProjectID
+                 ), ''
+             ) AS Skills
+
+         FROM Project p
+
+         INNER JOIN Client c
+             ON p.ClientID = c.ClientID
+
+         INNER JOIN UserAccount u
+             ON c.UserID = u.UserID
+
+         WHERE c.UserID = @UserID
+           AND u.UserRole = 'Client'
+           AND u.IsActive = 1
+
+         ORDER BY p.PostedDate DESC,
+                  p.ProjectID DESC;
+     ";
+
+            command.Parameters.AddWithValue("@UserID", userId);
+
+            using var reader = await command.ExecuteReaderAsync();
+
+            while (await reader.ReadAsync())
+            {
+                projects.Add(new ClientProjectItem
+                {
+                    ProjectID = reader.GetInt32(0),
+                    Title = reader.GetString(1),
+                    Description = reader.GetString(2),
+                    Budget = reader.GetDecimal(3),
+                    Deadline = reader.GetString(4),
+                    ProjectStatus = reader.GetString(5),
+                    PostedDate = reader.GetString(6),
+                    ProposalCount = reader.GetInt32(7),
+                    Skills = reader.GetString(8)
+                });
+            }
+
+            return projects;
+        }
+
     }
 
     // Represents an available skill from the database.
@@ -270,4 +348,27 @@ namespace AI_FreelanceHub.Web.Repositories
 
         public string? Notes { get; set; }
     }
+
+
+    public class ClientProjectItem
+    {
+        public int ProjectID { get; set; }
+
+        public string Title { get; set; } = string.Empty;
+
+        public string Description { get; set; } = string.Empty;
+
+        public decimal Budget { get; set; }
+
+        public string Deadline { get; set; } = string.Empty;
+
+        public string ProjectStatus { get; set; } = string.Empty;
+
+        public string PostedDate { get; set; } = string.Empty;
+
+        public int ProposalCount { get; set; }
+
+        public string Skills { get; set; } = string.Empty;
+    }
+
 }

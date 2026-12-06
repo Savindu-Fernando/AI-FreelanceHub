@@ -1,0 +1,415 @@
+﻿@page
+@model AI_FreelanceHub.Web.Pages.Client.MyProjectsModel
+
+@{
+    ViewData["Title"] = "My Projects";
+}
+
+<div class="projects-page">
+
+    <!-- Page Heading -->
+
+    <section class="welcome-section">
+
+        <div>
+            <span class="welcome-label">
+                CLIENT WORKSPACE
+            </span>
+
+            <h1>My Projects</h1>
+
+            <p>
+                Manage and track your published AI projects.
+            </p>
+        </div>
+
+        <a asp-page="/Client/PostProject"
+           class="primary-button">
+            + Post a Project
+        </a>
+
+    </section>
+
+    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+    {
+        <div class="services-error">
+            @Model.ErrorMessage
+        </div>
+    }
+    else
+    {
+        <!-- Project Statistics -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-label">Total Projects</span>
+                    <div class="stat-icon purple">&#9638;</div>
+                </div>
+
+                <h2>@Model.TotalProjects</h2>
+
+                <span class="stat-description">
+                    All published projects
+                </span>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-label">Open Projects</span>
+                    <div class="stat-icon teal">&#43;</div>
+                </div>
+
+                <h2>@Model.OpenProjects</h2>
+
+                <span class="stat-description">
+                    Open project records
+                </span>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-label">In Progress</span>
+                    <div class="stat-icon orange">&#9201;</div>
+                </div>
+
+                <h2>@Model.InProgressProjects</h2>
+
+                <span class="stat-description">
+                    Assigned and ongoing projects
+                </span>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-label">Completed</span>
+                    <div class="stat-icon green">&#10003;</div>
+                </div>
+
+                <h2>@Model.CompletedProjects</h2>
+
+                <span class="stat-description">
+                    Successfully completed projects
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- Search and Filter -->
+
+        <div class="projects-toolbar">
+
+            <input type="search"
+                   id="myProjectSearch"
+                   class="project-search"
+                   placeholder="Search your projects..."
+                   aria-label="Search your projects" />
+
+            <div class="my-project-filter-group">
+
+                <select id="projectStatusFilter"
+                        class="project-status-filter"
+                        aria-label="Filter by project status">
+
+                    <option value="All">All Statuses</option>
+                    <option value="Open">Open</option>
+                    <option value="Assigned">Assigned</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Cancelled">Cancelled</option>
+
+                </select>
+
+                <span id="myProjectCount">
+                    @Model.Projects.Count projects
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- Project List -->
+
+        @if (Model.Projects.Count == 0)
+        {
+            <section class="dashboard-card client-empty-state">
+
+                <div class="action-icon purple">
+                    &#9638;
+                </div>
+
+                <h3>No projects yet</h3>
+
+                <p>
+                    Publish your first AI project and start
+                    receiving proposals from skilled freelancers.
+                </p>
+
+                <a asp-page="/Client/PostProject"
+                   class="primary-button">
+                    + Post Your First Project
+                </a>
+
+            </section>
+        }
+        else
+        {
+            <div class="projects-list" id="myProjectsList">
+
+                @foreach (var project in Model.Projects)
+                {
+                    var statusClass = project.ProjectStatus switch
+                    {
+                        "Open" => "status-open",
+                        "Assigned" => "status-progress",
+                        "In Progress" => "status-progress",
+                        "Completed" => "status-completed",
+                        "Cancelled" => "status-cancelled",
+                        _ => "status-neutral"
+                    };
+
+                    var isPubliclyAvailable =
+                        project.ProjectStatus == "Open" &&
+                        DateTime.TryParse(project.Deadline, out var deadline) &&
+                        deadline.Date >= DateTime.UtcNow.Date;
+
+                    <article class="project-list-card my-project-card"
+                             data-status="@project.ProjectStatus"
+                             data-search="@project.Title @project.Description @project.Skills">
+
+                        <!-- Project Header -->
+
+                        <div class="project-card-header">
+
+                            <div class="project-card-icon">
+                                AI
+                            </div>
+
+                            <div class="project-card-heading">
+
+                                <h3>@project.Title</h3>
+
+                                <p>
+                                    Posted @project.PostedDate.Split(' ')[0]
+                                </p>
+
+                            </div>
+
+                            <span class="status-badge @statusClass">
+                                @project.ProjectStatus
+                            </span>
+
+                        </div>
+
+                        <!-- Description -->
+
+                        <p class="project-card-description">
+                            @project.Description
+                        </p>
+
+                        <!-- Required Skills -->
+
+                        @if (!string.IsNullOrWhiteSpace(project.Skills))
+                        {
+                            <div class="project-skills">
+
+                                @foreach (var skill in project.Skills.Split(','))
+                                {
+                                    <span class="project-skill">
+                                        @skill.Trim()
+                                    </span>
+                                }
+
+                            </div>
+                        }
+
+                        <!-- Project Information -->
+
+                        <div class="project-card-meta">
+
+                            <div>
+                                <small>Project Budget</small>
+
+                                <strong class="project-budget">
+                                    LKR @project.Budget.ToString("N2")
+                                </strong>
+                            </div>
+
+                            <div>
+                                <small>Deadline</small>
+
+                                <strong>
+                                    @project.Deadline.Split(' ')[0]
+                                </strong>
+                            </div>
+
+                            <div>
+                                <small>Proposals Received</small>
+
+                                <strong>
+                                    @project.ProposalCount
+                                </strong>
+                            </div>
+
+                        </div>
+
+                        <!-- Project Actions -->
+
+                        <div class="project-card-actions">
+
+                            <span class="project-reference">
+                                Project #@project.ProjectID
+                            </span>
+
+                            <div class="project-action-buttons">
+
+                                @if (isPubliclyAvailable)
+                                {
+                                    <a asp-page="/ProjectDetails"
+                                       asp-route-id="@project.ProjectID"
+                                       class="secondary-button">
+
+                                        View Details &rarr;
+
+                                    </a>
+                                }
+
+                                @if (project.ProjectStatus == "Open")
+                                {
+                                    <button type="button"
+                                            class="secondary-button"
+                                            disabled>
+
+                                        Edit Project
+
+                                    </button>
+
+                                    <button type="button"
+                                            class="danger-button"
+                                            disabled>
+
+                                        Cancel Project
+
+                                    </button>
+                                }
+
+                                <button type="button"
+                                        class="primary-button"
+                                        disabled>
+
+                                    View Proposals
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+                }
+
+            </div>
+
+            <!-- No Search Results -->
+
+            <section id="myProjectsNoResults"
+                     class="dashboard-card client-empty-state"
+                     hidden>
+
+                <h3>No matching projects</h3>
+
+                <p>
+                    Try a different search or status filter.
+                </p>
+
+            </section>
+        }
+    }
+
+</div>
+
+@section Scripts {
+
+    <script>
+
+        const searchInput =
+            document.getElementById("myProjectSearch");
+
+        const statusFilter =
+            document.getElementById("projectStatusFilter");
+
+        const projectCards =
+            document.querySelectorAll(".my-project-card");
+
+        const projectCount =
+            document.getElementById("myProjectCount");
+
+        const noResults =
+            document.getElementById("myProjectsNoResults");
+
+        function filterProjects() {
+
+            const searchTerm =
+                searchInput.value.toLowerCase().trim();
+
+            const selectedStatus =
+                statusFilter.value;
+
+            let visibleCount = 0;
+
+            projectCards.forEach(card => {
+
+                const searchableText =
+                    card.dataset.search.toLowerCase();
+
+                const matchesSearch =
+                    searchableText.includes(searchTerm);
+
+                const matchesStatus =
+                    selectedStatus === "All" ||
+                    card.dataset.status === selectedStatus;
+
+                const isVisible =
+                    matchesSearch && matchesStatus;
+
+                card.hidden = !isVisible;
+
+                if (isVisible) {
+                    visibleCount++;
+                }
+
+            });
+
+            projectCount.textContent =
+                `${visibleCount} of ${projectCards.length} projects`;
+
+            if (noResults) {
+                noResults.hidden = visibleCount !== 0;
+            }
+
+        }
+
+        if (searchInput && statusFilter) {
+
+            searchInput.addEventListener(
+                "input", filterProjects
+            );
+
+            statusFilter.addEventListener(
+                "change", filterProjects
+            );
+
+        }
+
+    </script>
+
+}

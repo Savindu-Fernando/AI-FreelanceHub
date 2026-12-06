@@ -64,6 +64,14 @@
 
                     @if (User.IsInRole("Client"))
                     {
+                        <a asp-page="/Client/MyProjects"
+                            class="sidebar-link @(currentPage == "/Client/MyProjects" ? "active" : "")">
+
+                            <span class="nav-icon">&#9638;</span>
+                            <span>My Projects</span>
+
+                        </a>
+
                         <a asp-page="/Client/PostProject"
                            class="sidebar-link @(currentPage == "/Client/PostProject" ? "active" : "")">
 
