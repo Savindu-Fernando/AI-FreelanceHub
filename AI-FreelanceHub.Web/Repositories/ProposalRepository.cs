@@ -56,6 +56,64 @@ public class ProposalRepository
         command.Parameters.AddWithValue("@Letter", coverLetter.Trim());
         return await command.ExecuteNonQueryAsync() == 1;
     }
+    private const string ManageEligibility = @"pr.ProposalStatus='Pending'
+        AND s.AccountStatus='Active' AND s.IsProfileComplete=1
+        AND p.ProjectStatus='Open' AND DATE(p.Deadline)>=DATE('now')";
+    private const string OwnedRows = @" FROM Proposal pr
+        JOIN Project p ON p.ProjectID=pr.ProjectID
+        JOIN Client c ON c.ClientID=p.ClientID
+        JOIN vw_FreelancerDashboardSummary s ON s.FreelancerID=pr.FreelancerID
+        JOIN UserAccount u ON u.UserID=s.UserID
+        WHERE s.UserID=@UserID AND u.IsActive=1 AND u.UserRole='Freelancer'";
+
+    public async Task<List<OwnedProposal>> GetMyProposalsAsync(int userId, int? proposalId = null)
+    {
+        using var connection = new SqliteConnection(_connectionString);
+        await connection.OpenAsync();
+        using var command = connection.CreateCommand();
+        command.CommandText = @"SELECT pr.ProposalID,p.ProjectID,p.Title,c.OrganizationName,
+            p.Budget,p.Deadline,p.ProjectStatus,pr.BidAmount,pr.EstimatedDays,
+            COALESCE(pr.CoverLetter,''),pr.SubmittedDate,pr.ProposalStatus,
+            CASE WHEN " + ManageEligibility + " THEN 1 ELSE 0 END " + OwnedRows
+            + (proposalId.HasValue ? " AND pr.ProposalID=@ID" : "")
+            + " ORDER BY pr.SubmittedDate DESC,pr.ProposalID DESC;";
+        command.Parameters.AddWithValue("@UserID",userId);
+        if (proposalId.HasValue) command.Parameters.AddWithValue("@ID",proposalId.Value);
+        using var reader = await command.ExecuteReaderAsync();
+        var rows = new List<OwnedProposal>();
+        while (await reader.ReadAsync()) rows.Add(new OwnedProposal(reader.GetInt32(0),reader.GetInt32(1),
+            reader.GetString(2),reader.GetString(3),reader.GetDecimal(4),reader.GetString(5),
+            reader.GetString(6),reader.GetDecimal(7),reader.GetInt32(8),reader.GetString(9),
+            reader.GetString(10),reader.GetString(11),reader.GetInt32(12)==1));
+        return rows;
+    }
+
+    public async Task<bool> UpdateProposalAsync(int userId,int proposalId,decimal bid,int days,string letter)
+    {
+        if (proposalId<=0 || bid<=0 || bid>999999999 || decimal.Round(bid,2)!=bid || days<1 || days>3650 || string.IsNullOrWhiteSpace(letter) || letter.Trim().Length>5000) return false;
+        using var connection = new SqliteConnection(_connectionString);
+        await connection.OpenAsync();
+        using var command = connection.CreateCommand();
+        command.CommandText = "UPDATE Proposal SET BidAmount=@Bid,EstimatedDays=@Days,CoverLetter=@Letter WHERE ProposalID IN (SELECT pr.ProposalID" + OwnedRows + " AND pr.ProposalID=@ID AND " + ManageEligibility + ");";
+        command.Parameters.AddWithValue("@UserID",userId);
+        command.Parameters.AddWithValue("@ID",proposalId);
+        command.Parameters.AddWithValue("@Bid",bid);
+        command.Parameters.AddWithValue("@Days",days);
+        command.Parameters.AddWithValue("@Letter",letter.Trim());
+        return await command.ExecuteNonQueryAsync()==1;
+    }
+
+    public async Task<bool> WithdrawProposalAsync(int userId,int proposalId)
+    {
+        using var connection = new SqliteConnection(_connectionString);
+        await connection.OpenAsync();
+        using var command = connection.CreateCommand();
+        command.CommandText = "UPDATE Proposal SET ProposalStatus='Withdrawn' WHERE ProposalID IN (SELECT pr.ProposalID" + OwnedRows + " AND pr.ProposalID=@ID AND " + ManageEligibility + ");";
+        command.Parameters.AddWithValue("@UserID",userId);
+        command.Parameters.AddWithValue("@ID",proposalId);
+        return await command.ExecuteNonQueryAsync()==1;
+    }
+
 }
 
 public record ProposalOpportunity(int ProjectID, string Title, decimal Budget, string Deadline,
@@ -67,3 +125,5 @@ public record ProposalOpportunity(int ProjectID, string Title, decimal Budget, s
         : AccountStatus != "Active" ? "An active freelancer account is required."
         : !IsProfileComplete ? "Complete your freelancer profile before applying." : "";
 }
+
+public record OwnedProposal(int ProposalID,int ProjectID,string Title,string OrganizationName,decimal Budget,string Deadline,string ProjectStatus,decimal BidAmount,int EstimatedDays,string CoverLetter,string SubmittedDate,string ProposalStatus,bool CanManage);

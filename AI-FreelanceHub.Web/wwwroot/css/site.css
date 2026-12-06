@@ -5073,3 +5073,44 @@ html:has(.confirmation-modal[open]) {
         padding: 20px;
     }
 }
+
+/* My Proposals */
+
+.my-proposals-page .proposal-letter { 
+margin-top:18px;
+color:var(--text); 
+}
+.my-proposals-page .proposal-letter summary {
+cursor:pointer;
+color:var(--primary);
+font-weight:650;
+font-size:13px; 
+
+}
+.my-proposals-page .proposal-letter p {
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+margin:14px 0 0;
+color:var(--muted);
+line-height:1.8; 
+}
+
+.my-proposals-page #proposalEmpty {
+margin-top:18px; 
+}
+
+.my-proposals-page [hidden] {
+display:none !important; 
+
+}
+.my-proposals-page #proposalCount {
+color:var(--muted);
+font-size:12px; 
+}
+
+.project-action-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
