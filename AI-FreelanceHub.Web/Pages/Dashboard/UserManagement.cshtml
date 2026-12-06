@@ -8,6 +8,7 @@
 
 <div class="admin-dashboard">
 
+    <!-- Page Header -->
     <section class="admin-welcome">
         <div>
             <span class="admin-eyebrow">ADMINISTRATION</span>
@@ -29,6 +30,7 @@
     }
     else
     {
+        <!-- User Statistics -->
         <section class="admin-overview">
             <div class="admin-stats-grid">
 
@@ -37,7 +39,7 @@
                         <span>Total Users</span>
                         <span class="admin-stat-icon users-icon">U</span>
                     </div>
-                    <h3>@Model.Users.Count</h3>
+                    <h3>@Model.TotalUsers</h3>
                     <p>Clients and freelancers</p>
                 </div>
 
@@ -46,7 +48,7 @@
                         <span>Clients</span>
                         <span class="admin-stat-icon category-icon">C</span>
                     </div>
-                    <h3>@Model.Users.Count(u => u.UserType == "Client")</h3>
+                    <h3>@Model.TotalClients</h3>
                     <p>Registered organizations</p>
                 </div>
 
@@ -55,7 +57,7 @@
                         <span>Freelancers</span>
                         <span class="admin-stat-icon skill-icon">F</span>
                     </div>
-                    <h3>@Model.Users.Count(u => u.UserType == "Freelancer")</h3>
+                    <h3>@Model.TotalFreelancers</h3>
                     <p>Registered professionals</p>
                 </div>
 
@@ -64,13 +66,14 @@
                         <span>Pending Approvals</span>
                         <span class="admin-stat-icon approval-icon">A</span>
                     </div>
-                    <h3>@Model.Users.Count(u => u.AccountStatus == "Pending")</h3>
+                    <h3>@Model.PendingApprovals</h3>
                     <p>Accounts awaiting review</p>
                 </div>
 
             </div>
         </section>
 
+        <!-- Registered Users -->
         <section class="admin-management">
 
             <div class="admin-section-heading">
@@ -80,42 +83,63 @@
                 </div>
             </div>
 
+            <!-- Search and Filters -->
             <div class="user-management-filters">
                 <form method="get" class="user-search-form">
+
                     <input type="text"
-                           name="search"
-                           value="@Request.Query["search"]"
+                           name="Search"
+                           value="@Model.Search"
                            placeholder="Search by name or email..." />
 
-                    <select name="userType">
+                    <select name="UserType">
                         <option value="">All User Types</option>
-                        <option value="Client">Clients</option>
-                        <option value="Freelancer">Freelancers</option>
+                        <option value="Client"
+                                selected="@(Model.UserType == "Client")">
+                            Clients
+                        </option>
+                        <option value="Freelancer"
+                                selected="@(Model.UserType == "Freelancer")">
+                            Freelancers
+                        </option>
                     </select>
 
-                    <select name="status">
+                    <select name="Status">
                         <option value="">All Statuses</option>
-                        <option value="Pending">Pending</option>
-                        <option value="Active">Active</option>
-                        <option value="Suspended">Suspended</option>
+                        <option value="Pending"
+                                selected="@(Model.Status == "Pending")">
+                            Pending
+                        </option>
+                        <option value="Active"
+                                selected="@(Model.Status == "Active")">
+                            Active
+                        </option>
+                        <option value="Suspended"
+                                selected="@(Model.Status == "Suspended")">
+                            Suspended
+                        </option>
                     </select>
 
                     <button type="submit">Search</button>
+
                     <a asp-page="/Dashboard/UserManagement">Clear</a>
+
                 </form>
             </div>
 
+            <!-- User Records -->
             @if (Model.Users.Count == 0)
             {
                 <div class="admin-empty-state">
                     <h3>No registered users found</h3>
-                    <p>User records will appear here when available.</p>
+                    <p>Try changing your search or filter options.</p>
                 </div>
             }
             else
             {
                 <div class="user-table-container">
                     <table class="user-management-table">
+
                         <thead>
                             <tr>
                                 <th>User</th>
@@ -137,7 +161,9 @@
                                     </td>
 
                                     <td>@user.UserType</td>
+
                                     <td>@user.Country</td>
+
                                     <td>@user.JoinDate</td>
 
                                     <td>
@@ -152,6 +178,7 @@
                                 </tr>
                             }
                         </tbody>
+
                     </table>
                 </div>
             }

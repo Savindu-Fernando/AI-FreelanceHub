@@ -1,5 +1,5 @@
-
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Data.Sqlite;
 
@@ -27,6 +27,20 @@ namespace AI_FreelanceHub.Web.Pages.Dashboard
 
         public string? DatabaseError { get; private set; }
 
+        [BindProperty(SupportsGet = true)]
+        public string? Search { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        public string? UserType { get; set; }
+
+        [BindProperty(SupportsGet = true)]
+        public string? Status { get; set; }
+
+        public long TotalUsers { get; private set; }
+        public long TotalClients { get; private set; }
+        public long TotalFreelancers { get; private set; }
+        public long PendingApprovals { get; private set; }
+
         public async Task OnGetAsync()
         {
             try
@@ -36,6 +50,39 @@ namespace AI_FreelanceHub.Web.Pages.Dashboard
 
                 await connection.OpenAsync();
 
+                // Load independent statistics.
+                await using (var statsCommand = connection.CreateCommand())
+                {
+                    statsCommand.CommandText = """
+                        SELECT
+                            (SELECT COUNT(*) FROM Client)
+                            +
+                            (SELECT COUNT(*) FROM Freelancer),
+
+                            (SELECT COUNT(*) FROM Client),
+
+                            (SELECT COUNT(*) FROM Freelancer),
+
+                            (SELECT COUNT(*) FROM Client
+                             WHERE AccountStatus = 'Pending')
+                            +
+                            (SELECT COUNT(*) FROM Freelancer
+                             WHERE AccountStatus = 'Pending');
+                        """;
+
+                    await using var reader =
+                        await statsCommand.ExecuteReaderAsync();
+
+                    if (await reader.ReadAsync())
+                    {
+                        TotalUsers = reader.GetInt64(0);
+                        TotalClients = reader.GetInt64(1);
+                        TotalFreelancers = reader.GetInt64(2);
+                        PendingApprovals = reader.GetInt64(3);
+                    }
+                }
+
+                // Load filtered user records.
                 await using var command = connection.CreateCommand();
 
                 command.CommandText = """
@@ -74,27 +121,55 @@ namespace AI_FreelanceHub.Web.Pages.Dashboard
                     ORDER BY JoinDate DESC;
                     """;
 
-                await using var reader =
+                await using var reader2 =
                     await command.ExecuteReaderAsync();
 
-                while (await reader.ReadAsync())
+                while (await reader2.ReadAsync())
                 {
-                    Users.Add(new ManagedUser
+                    var user = new ManagedUser
                     {
-                        UserID = reader.GetInt32(0),
-                        ProfileID = reader.GetInt32(1),
-                        UserType = reader.GetString(2),
-                        DisplayName = reader.GetString(3),
-                        ContactPerson = reader.IsDBNull(4)
-                            ? null : reader.GetString(4),
-                        Email = reader.GetString(5),
-                        Phone = reader.IsDBNull(6)
-                            ? null : reader.GetString(6),
-                        Country = reader.GetString(7),
-                        AccountStatus = reader.GetString(8),
-                        IsActive = reader.GetInt32(9) == 1,
-                        JoinDate = reader.GetString(10)
-                    });
+                        UserID = reader2.GetInt32(0),
+                        ProfileID = reader2.GetInt32(1),
+                        UserType = reader2.GetString(2),
+                        DisplayName = reader2.GetString(3),
+                        ContactPerson = reader2.IsDBNull(4)
+                            ? null : reader2.GetString(4),
+                        Email = reader2.GetString(5),
+                        Phone = reader2.IsDBNull(6)
+                            ? null : reader2.GetString(6),
+                        Country = reader2.IsDBNull(7)
+                            ? "" : reader2.GetString(7),
+                        AccountStatus = reader2.GetString(8),
+                        IsActive = reader2.GetInt32(9) == 1,
+                        JoinDate = reader2.GetString(10)
+                    };
+
+                    // Apply search.
+                    bool matchesSearch =
+                        string.IsNullOrWhiteSpace(Search) ||
+                        user.DisplayName.Contains(
+                            Search, StringComparison.OrdinalIgnoreCase) ||
+                        user.Email.Contains(
+                            Search, StringComparison.OrdinalIgnoreCase) ||
+                        (user.ContactPerson?.Contains(
+                            Search, StringComparison.OrdinalIgnoreCase) ?? false);
+
+                    // Apply user type filter.
+                    bool matchesType =
+                        string.IsNullOrWhiteSpace(UserType) ||
+                        user.UserType.Equals(
+                            UserType, StringComparison.OrdinalIgnoreCase);
+
+                    // Apply account status filter.
+                    bool matchesStatus =
+                        string.IsNullOrWhiteSpace(Status) ||
+                        user.AccountStatus.Equals(
+                            Status, StringComparison.OrdinalIgnoreCase);
+
+                    if (matchesSearch && matchesType && matchesStatus)
+                    {
+                        Users.Add(user);
+                    }
                 }
             }
             catch (SqliteException ex)
