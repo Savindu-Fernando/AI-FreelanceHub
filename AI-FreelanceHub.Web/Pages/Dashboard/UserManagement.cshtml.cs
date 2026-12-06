@@ -1,4 +1,3 @@
-
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -466,6 +465,166 @@ namespace AI_FreelanceHub.Web.Pages.Dashboard
 
                 TempData["ErrorMessage"] =
                     "Unable to suspend the account. Please try again.";
+
+                return RedirectToPage(new
+                {
+                    Search,
+                    UserType,
+                    Status
+                });
+            }
+        }
+
+        // Reactivate a suspended Client or Freelancer account.
+        public async Task<IActionResult> OnPostReactivateAsync(
+            int userId,
+            string userType)
+        {
+            if (userType != "Client" && userType != "Freelancer")
+            {
+                return BadRequest();
+            }
+
+            try
+            {
+                await using var connection =
+                    new SqliteConnection(_connectionString);
+
+                await connection.OpenAsync();
+
+                // Identify the currently authenticated Admin.
+                var currentUserId = User.FindFirst(
+                    ClaimTypes.NameIdentifier)?.Value;
+
+                if (!int.TryParse(currentUserId, out int adminUserId))
+                {
+                    return Forbid();
+                }
+
+                await using var transaction =
+                    await connection.BeginTransactionAsync();
+
+                // Verify that the current user is an active Admin.
+                await using var adminCommand =
+                    connection.CreateCommand();
+
+                adminCommand.Transaction =
+                    (SqliteTransaction)transaction;
+
+                adminCommand.CommandText = """
+                    SELECT AdminID
+                    FROM Admin
+                    WHERE UserID = $userId
+                      AND Status = 'Active';
+                    """;
+
+                adminCommand.Parameters.AddWithValue(
+                    "$userId", adminUserId);
+
+                var adminResult =
+                    await adminCommand.ExecuteScalarAsync();
+
+                if (adminResult == null)
+                {
+                    await transaction.RollbackAsync();
+                    return Forbid();
+                }
+
+                // Select the permitted profile table.
+                string profileTable = userType == "Client"
+                    ? "Client"
+                    : "Freelancer";
+
+                // Change the profile status from Suspended to Active.
+                await using var profileCommand =
+                    connection.CreateCommand();
+
+                profileCommand.Transaction =
+                    (SqliteTransaction)transaction;
+
+                profileCommand.CommandText = $"""
+                    UPDATE {profileTable}
+                    SET AccountStatus = 'Active'
+                    WHERE UserID = $targetUserId
+                      AND AccountStatus = 'Suspended';
+                    """;
+
+                profileCommand.Parameters.AddWithValue(
+                    "$targetUserId", userId);
+
+                int profileRowsUpdated =
+                    await profileCommand.ExecuteNonQueryAsync();
+
+                if (profileRowsUpdated != 1)
+                {
+                    await transaction.RollbackAsync();
+
+                    TempData["ErrorMessage"] =
+                        "The account could not be reactivated. It may no longer be suspended.";
+
+                    return RedirectToPage(new
+                    {
+                        Search,
+                        UserType,
+                        Status
+                    });
+                }
+
+                // Re-enable the corresponding login account.
+                await using var accountCommand =
+                    connection.CreateCommand();
+
+                accountCommand.Transaction =
+                    (SqliteTransaction)transaction;
+
+                accountCommand.CommandText = """
+                    UPDATE UserAccount
+                    SET IsActive = 1
+                    WHERE UserID = $targetUserId;
+                    """;
+
+                accountCommand.Parameters.AddWithValue(
+                    "$targetUserId", userId);
+
+                int accountRowsUpdated =
+                    await accountCommand.ExecuteNonQueryAsync();
+
+                if (accountRowsUpdated != 1)
+                {
+                    await transaction.RollbackAsync();
+
+                    TempData["ErrorMessage"] =
+                        "The account could not be reactivated. Please try again.";
+
+                    return RedirectToPage(new
+                    {
+                        Search,
+                        UserType,
+                        Status
+                    });
+                }
+
+                // Save both updates together.
+                await transaction.CommitAsync();
+
+                TempData["SuccessMessage"] =
+                    "The user account has been reactivated successfully.";
+
+                return RedirectToPage(new
+                {
+                    Search,
+                    UserType,
+                    Status
+                });
+            }
+            catch (SqliteException ex)
+            {
+                _logger.LogError(
+                    ex,
+                    "Failed to reactivate user account.");
+
+                TempData["ErrorMessage"] =
+                    "Unable to reactivate the account. Please try again.";
 
                 return RedirectToPage(new
                 {

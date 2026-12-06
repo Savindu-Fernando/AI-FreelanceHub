@@ -87,3 +87,19 @@ button.accept-policy {
     .user-suspend-btn:hover {
         background-color: #B91C1C;
     }
+
+/* User Management - Reactivate Button */
+.user-reactivate-btn {
+    background-color: #2563EB;
+    color: #ffffff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+    .user-reactivate-btn:hover {
+        background-color: #1D4ED8;
+    }
