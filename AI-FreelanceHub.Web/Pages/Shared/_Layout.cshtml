@@ -3,9 +3,7 @@
 
 @{
     var isAuthenticated = User.Identity?.IsAuthenticated ?? false;
-
     var userRole = User.FindFirst(ClaimTypes.Role)?.Value;
-
     var currentPage = ViewContext.RouteData.Values["page"]?.ToString();
 
     var displayName = userRole ?? "User";
@@ -95,16 +93,16 @@
 
                     </a>
 
-                    <!-- Upcoming Admin Modules -->
-
-                    <div class="sidebar-link"
-                         aria-disabled="true"
-                         title="Coming soon">
+                    <!-- Payment Management -->
+                    <a asp-page="/Dashboard/PaymentManagement"
+                       class="sidebar-link @(currentPage == "/Dashboard/PaymentManagement" ? "active" : "")">
 
                         <span class="nav-icon">▣</span>
                         <span>Payment Management</span>
 
-                    </div>
+                    </a>
+
+                    <!-- Upcoming Admin Modules -->
 
                     <div class="sidebar-link"
                          aria-disabled="true"
