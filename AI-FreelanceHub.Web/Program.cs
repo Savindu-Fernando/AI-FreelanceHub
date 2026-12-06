@@ -49,6 +49,7 @@ using (var connection = new SqliteConnection(sqliteConnectionString))
 builder.Services.AddRazorPages();
 
 builder.Services.AddScoped<ProjectRepository>();
+builder.Services.AddScoped<AccountRepository>();
 
 builder.Services.AddAuthentication(
     CookieAuthenticationDefaults.AuthenticationScheme)

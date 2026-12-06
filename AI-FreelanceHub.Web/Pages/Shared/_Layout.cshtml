@@ -118,11 +118,16 @@
                         MY ACCOUNT
                     </div>
 
-                    <div class="sidebar-link">
+                    @if (User.IsInRole("Client"))
+                    {
+                        <a asp-page="/Client/MyProfile"
+                           class="sidebar-link @(currentPage == "/Client/MyProfile" ? "active" : "")">
 
-                        <span class="nav-icon">♙</span>
-                        <span>@userRole Account</span>
-                    </div>
+                            <span class="nav-icon">&#9787;</span>
+                            <span>My Profile</span>
+
+                        </a>
+}
 
                     <form method="post"
                           asp-page="/Account/Logout"
