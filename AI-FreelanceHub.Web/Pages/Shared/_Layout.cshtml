@@ -399,71 +399,74 @@
     @await RenderSectionAsync("Scripts", required: false)
 
     
-<script>
+    <script>
+        const accountDropdown =
+            document.getElementById("accountDropdown");
 
-    const accountDropdown =
-        document.getElementById("accountDropdown");
+        const accountTrigger =
+            document.getElementById("accountDropdownTrigger");
 
-    const accountTrigger =
-        document.getElementById("accountDropdownTrigger");
+        const accountPanel =
+            document.getElementById("accountDropdownPanel");
 
-    const accountPanel =
-        document.getElementById("accountDropdownPanel");
+        if (accountDropdown && accountTrigger && accountPanel) {
 
-    if (accountDropdown && accountTrigger && accountPanel) {
+            function closeAccountDropdown() {
 
-        function closeAccountDropdown() {
+                // Check that the elements still exist before using them.
+                if (accountPanel) {
+                    accountPanel.hidden = true;
+                }
 
-            accountPanel.hidden = true;
+                if (accountTrigger) {
+                    accountTrigger.setAttribute(
+                        "aria-expanded",
+                        "false"
+                    );
+                }
+            }
 
-            accountTrigger.setAttribute(
-                "aria-expanded", "false"
-            );
+            // Toggle the account dropdown.
+            accountTrigger.addEventListener("click", () => {
+
+                const isOpen = !accountPanel.hidden;
+
+                accountPanel.hidden = isOpen;
+
+                accountTrigger.setAttribute(
+                    "aria-expanded",
+                    (!isOpen).toString()
+                );
+
+            });
+
+            // Close when clicking outside.
+            document.addEventListener("click", event => {
+
+                if (
+                    event.target instanceof Node &&
+                    !accountDropdown.contains(event.target)
+                ) {
+                    closeAccountDropdown();
+                }
+
+            });
+
+            // Close using Escape.
+            document.addEventListener("keydown", event => {
+
+                if (
+                    event.key === "Escape" &&
+                    !accountPanel.hidden
+                ) {
+                    closeAccountDropdown();
+                    accountTrigger.focus();
+                }
+
+            });
 
         }
-
-        accountTrigger.addEventListener("click", () => {
-
-            const isOpen = !accountPanel.hidden;
-
-            accountPanel.hidden = isOpen;
-
-            accountTrigger.setAttribute(
-                "aria-expanded", (!isOpen).toString()
-            );
-
-        });
-
-        // Close when clicking outside.
-
-        document.addEventListener("click", event => {
-
-            if (!accountDropdown.contains(event.target)) {
-
-                closeAccountDropdown();
-
-            }
-
-        });
-
-        // Close using Escape.
-
-        document.addEventListener("keydown", event => {
-
-            if (event.key === "Escape" &&
-                !accountPanel.hidden) {
-
-                closeAccountDropdown();
-
-                accountTrigger.focus();
-
-            }
-
-        });
-
-    }
-
-</script>
+    </script>
 
 </body>
 </html>
