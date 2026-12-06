@@ -1,0 +1,161 @@
+﻿@page
+@model AI_FreelanceHub.Web.Pages.Dashboard.UserManagementModel
+
+@{
+    ViewData["Title"] = "User Management";
+    Layout = "_Layout";
+}
+
+<div class="admin-dashboard">
+
+    <section class="admin-welcome">
+        <div>
+            <span class="admin-eyebrow">ADMINISTRATION</span>
+            <h1>User Management</h1>
+            <p>Review and manage registered clients and freelancers.</p>
+        </div>
+
+        <a asp-page="/Dashboard/AdminDashboard" class="admin-welcome-badge">
+            ← Back to Dashboard
+        </a>
+    </section>
+
+    @if (Model.DatabaseError != null)
+    {
+        <div class="admin-database-error" role="alert">
+            <strong>User records unavailable</strong>
+            <p>@Model.DatabaseError</p>
+        </div>
+    }
+    else
+    {
+        <section class="admin-overview">
+            <div class="admin-stats-grid">
+
+                <div class="admin-stat-card">
+                    <div class="admin-stat-top">
+                        <span>Total Users</span>
+                        <span class="admin-stat-icon users-icon">U</span>
+                    </div>
+                    <h3>@Model.Users.Count</h3>
+                    <p>Clients and freelancers</p>
+                </div>
+
+                <div class="admin-stat-card">
+                    <div class="admin-stat-top">
+                        <span>Clients</span>
+                        <span class="admin-stat-icon category-icon">C</span>
+                    </div>
+                    <h3>@Model.Users.Count(u => u.UserType == "Client")</h3>
+                    <p>Registered organizations</p>
+                </div>
+
+                <div class="admin-stat-card">
+                    <div class="admin-stat-top">
+                        <span>Freelancers</span>
+                        <span class="admin-stat-icon skill-icon">F</span>
+                    </div>
+                    <h3>@Model.Users.Count(u => u.UserType == "Freelancer")</h3>
+                    <p>Registered professionals</p>
+                </div>
+
+                <div class="admin-stat-card">
+                    <div class="admin-stat-top">
+                        <span>Pending Approvals</span>
+                        <span class="admin-stat-icon approval-icon">A</span>
+                    </div>
+                    <h3>@Model.Users.Count(u => u.AccountStatus == "Pending")</h3>
+                    <p>Accounts awaiting review</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="admin-management">
+
+            <div class="admin-section-heading">
+                <div>
+                    <h2>Registered Users</h2>
+                    <p>View and review platform accounts.</p>
+                </div>
+            </div>
+
+            <div class="user-management-filters">
+                <form method="get" class="user-search-form">
+                    <input type="text"
+                           name="search"
+                           value="@Request.Query["search"]"
+                           placeholder="Search by name or email..." />
+
+                    <select name="userType">
+                        <option value="">All User Types</option>
+                        <option value="Client">Clients</option>
+                        <option value="Freelancer">Freelancers</option>
+                    </select>
+
+                    <select name="status">
+                        <option value="">All Statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Active">Active</option>
+                        <option value="Suspended">Suspended</option>
+                    </select>
+
+                    <button type="submit">Search</button>
+                    <a asp-page="/Dashboard/UserManagement">Clear</a>
+                </form>
+            </div>
+
+            @if (Model.Users.Count == 0)
+            {
+                <div class="admin-empty-state">
+                    <h3>No registered users found</h3>
+                    <p>User records will appear here when available.</p>
+                </div>
+            }
+            else
+            {
+                <div class="user-table-container">
+                    <table class="user-management-table">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Type</th>
+                                <th>Country</th>
+                                <th>Registration Date</th>
+                                <th>Status</th>
+                                <th>Login</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var user in Model.Users)
+                            {
+                                <tr>
+                                    <td>
+                                        <strong>@user.DisplayName</strong>
+                                        <small>@user.Email</small>
+                                    </td>
+
+                                    <td>@user.UserType</td>
+                                    <td>@user.Country</td>
+                                    <td>@user.JoinDate</td>
+
+                                    <td>
+                                        <span class="user-status @user.AccountStatus.ToLower()">
+                                            @user.AccountStatus
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        @(user.IsActive ? "Enabled" : "Disabled")
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+
+        </section>
+    }
+</div>
