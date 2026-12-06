@@ -33,7 +33,6 @@
                     <span class="payment-stat-label">Total Payments</span>
                     <span class="payment-stat-icon icon-blue">▤</span>
                 </div>
-
                 <h2>@Model.TotalPayments.ToString("N0")</h2>
                 <span class="payment-stat-description">All recorded transactions</span>
             </div>
@@ -43,7 +42,6 @@
                     <span class="payment-stat-label">Pending Payments</span>
                     <span class="payment-stat-icon icon-orange">◷</span>
                 </div>
-
                 <h2>@Model.PendingPayments.ToString("N0")</h2>
                 <span class="payment-stat-description">Awaiting verification</span>
             </div>
@@ -53,7 +51,6 @@
                     <span class="payment-stat-label">Paid Payments</span>
                     <span class="payment-stat-icon icon-green">✓</span>
                 </div>
-
                 <h2>@Model.PaidPayments.ToString("N0")</h2>
                 <span class="payment-stat-description">Successfully paid transactions</span>
             </div>
@@ -63,7 +60,6 @@
                     <span class="payment-stat-label">Failed Payments</span>
                     <span class="payment-stat-icon icon-red">!</span>
                 </div>
-
                 <h2>@Model.FailedPayments.ToString("N0")</h2>
                 <span class="payment-stat-description">Unsuccessful transactions</span>
             </div>
@@ -180,6 +176,7 @@
                             <th>METHOD</th>
                             <th>DATE</th>
                             <th>STATUS</th>
+                            <th>ACTIONS</th>
                         </tr>
                     </thead>
 
@@ -263,13 +260,22 @@
                                         }
                                     </td>
 
+                                    <!-- View Details Action -->
+                                    <td>
+                                        <a asp-page="/Dashboard/PaymentDetails"
+                                           asp-route-id="@payment.PaymentID"
+                                           class="payment-view-button">
+                                            View Details
+                                        </a>
+                                    </td>
+
                                 </tr>
                             }
                         }
                         else
                         {
                             <tr>
-                                <td colspan="8">
+                                <td colspan="9">
                                     <div class="payment-empty-state">
                                         <div class="payment-empty-icon">▤</div>
                                         <h3>No payment records found</h3>
