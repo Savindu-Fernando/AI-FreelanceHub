@@ -21,6 +21,21 @@
         </a>
     </section>
 
+    <!-- Success and Error Messages -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="admin-success-message" role="status">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="admin-database-error" role="alert">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
     @if (Model.DatabaseError != null)
     {
         <div class="admin-database-error" role="alert">
@@ -94,10 +109,12 @@
 
                     <select name="UserType">
                         <option value="">All User Types</option>
+
                         <option value="Client"
                                 selected="@(Model.UserType == "Client")">
                             Clients
                         </option>
+
                         <option value="Freelancer"
                                 selected="@(Model.UserType == "Freelancer")">
                             Freelancers
@@ -106,14 +123,17 @@
 
                     <select name="Status">
                         <option value="">All Statuses</option>
+
                         <option value="Pending"
                                 selected="@(Model.Status == "Pending")">
                             Pending
                         </option>
+
                         <option value="Active"
                                 selected="@(Model.Status == "Active")">
                             Active
                         </option>
+
                         <option value="Suspended"
                                 selected="@(Model.Status == "Suspended")">
                             Suspended
@@ -148,6 +168,7 @@
                                 <th>Registration Date</th>
                                 <th>Status</th>
                                 <th>Login</th>
+                                <th>Actions</th>
                             </tr>
                         </thead>
 
@@ -175,6 +196,34 @@
                                     <td>
                                         @(user.IsActive ? "Enabled" : "Disabled")
                                     </td>
+
+                                    <td>
+                                        @if (user.AccountStatus == "Pending")
+                                        {
+                                            <form method="post"
+                                                  asp-page-handler="Approve">
+
+                                                <input type="hidden"
+                                                       name="userId"
+                                                       value="@user.UserID" />
+
+                                                <input type="hidden"
+                                                       name="userType"
+                                                       value="@user.UserType" />
+
+                                                <button type="submit"
+                                                        class="user-approve-btn"
+                                                        onclick="return confirm('Are you sure you want to approve this account?');">
+                                                    Approve
+                                                </button>
+
+                                            </form>
+                                        }
+                                        else
+                                        {
+                                            <span>—</span>
+                                        }
+                                    </td>
                                 </tr>
                             }
                         </tbody>
@@ -185,4 +234,5 @@
 
         </section>
     }
+
 </div>
