@@ -50,6 +50,7 @@ builder.Services.AddRazorPages();
 
 builder.Services.AddScoped<ProjectRepository>();
 builder.Services.AddScoped<AccountRepository>();
+builder.Services.AddScoped<ProposalRepository>();
 
 builder.Services.AddAuthentication(
     CookieAuthenticationDefaults.AuthenticationScheme)

@@ -1,4 +1,6 @@
-﻿
+using AI_FreelanceHub.Web.Repositories;
+using System.Security.Claims;
+
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Authorization;
@@ -10,11 +12,13 @@ namespace AI_FreelanceHub.Web.Pages
     public class ProjectDetailsModel : PageModel
     {
         private readonly string _connectionString;
+        private readonly ProposalRepository _proposalRepository;
+        public ProposalOpportunity? ProposalOpportunity { get; private set; }
         private readonly ILogger<ProjectDetailsModel> _logger;
 
         public ProjectDetailsModel(
             IConfiguration configuration,
-            ILogger<ProjectDetailsModel> logger)
+            ILogger<ProjectDetailsModel> logger, ProposalRepository proposalRepository)
         {
             _connectionString = configuration
                 .GetConnectionString("DefaultConnection")
@@ -22,6 +26,7 @@ namespace AI_FreelanceHub.Web.Pages
                     "Database connection string not found.");
 
             _logger = logger;
+            _proposalRepository = proposalRepository;
         }
 
         public class ProjectInfo
@@ -164,6 +169,8 @@ namespace AI_FreelanceHub.Web.Pages
                     });
                 }
 
+                if (User.IsInRole("Freelancer") && int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out int userId))
+                    ProposalOpportunity = await _proposalRepository.GetOpportunityAsync(userId, id);
                 return Page();
             }
             catch (SqliteException ex)

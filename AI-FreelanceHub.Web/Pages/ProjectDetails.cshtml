@@ -1,4 +1,4 @@
-﻿
+
 @page
 @model AI_FreelanceHub.Web.Pages.ProjectDetailsModel
 
@@ -23,6 +23,10 @@
     }
     else
     {
+        @if (TempData["ProposalSuccess"] is string success)
+        {
+            <div class="project-success-message" role="status">@success</div>
+        }
         <!-- Project Hero -->
 
         <section class="services-hero">
@@ -247,17 +251,18 @@
                             completion time.
                         </p>
 
-                        <button type="button"
-                                class="primary-button detail-action-button"
-                                disabled>
-
-                            Submit Proposal
-
-                        </button>
-
-                        <p class="detail-notice">
-                            Proposal submission is coming soon.
-                        </p>
+                        @if (Model.ProposalOpportunity?.CanSubmit == true)
+                        {
+                            <a asp-page="/Freelancer/SubmitProposal" asp-route-id="@Model.Project.ProjectID" class="primary-button detail-action-button">Submit Proposal</a>
+                        }
+                        else
+                        {
+                            <p class="detail-notice">@(Model.ProposalOpportunity?.EligibilityMessage ?? "Proposal submission is currently unavailable.")</p>
+                            @if (Model.ProposalOpportunity is { AlreadySubmitted: false, IsProfileComplete: false, AccountStatus: "Active" or "Pending" })
+                            {
+                                <a asp-page="/Freelancer/MyProfile" class="secondary-button detail-action-button">Complete Profile</a>
+                            }
+                        }
                     }
                     else if (User.IsInRole("Client"))
                     {
