@@ -1,3 +1,4 @@
+
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Authorization;
@@ -32,15 +33,11 @@ namespace AI_FreelanceHub.Web.Pages.Dashboard
 
         // Payment statistics
         public long TotalPayments { get; private set; }
-
         public long PendingPayments { get; private set; }
-
         public long PaidPayments { get; private set; }
-
         public long FailedPayments { get; private set; }
 
         public decimal TotalPaidAmount { get; private set; }
-
         public decimal TotalPlatformFees { get; private set; }
 
         // Payment records
@@ -59,7 +56,6 @@ namespace AI_FreelanceHub.Web.Pages.Dashboard
 
                 await connection.OpenAsync();
 
-                // Enable foreign-key enforcement.
                 await using (var foreignKeyCommand =
                     connection.CreateCommand())
                 {
@@ -69,10 +65,7 @@ namespace AI_FreelanceHub.Web.Pages.Dashboard
                     await foreignKeyCommand.ExecuteNonQueryAsync();
                 }
 
-                // Retrieve payment statistics.
                 await LoadPaymentStatisticsAsync(connection);
-
-                // Retrieve payment records.
                 await LoadPaymentsAsync(connection);
             }
             catch (SqliteException ex)
@@ -205,7 +198,7 @@ namespace AI_FreelanceHub.Web.Pages.Dashboard
                 WHERE 1 = 1
                 """;
 
-            // Apply status filter.
+            // Status filter
             if (!string.IsNullOrWhiteSpace(StatusFilter) &&
                 StatusFilter != "All")
             {
@@ -215,11 +208,11 @@ namespace AI_FreelanceHub.Web.Pages.Dashboard
                     "@StatusFilter", StatusFilter);
             }
 
-            // Apply search filter.
+            // Search filter
             if (!string.IsNullOrWhiteSpace(SearchTerm))
             {
                 sql += """
-                    
+
                     AND (
                         CAST(p.PaymentID AS TEXT) LIKE @Search
                         OR CAST(p.AssignmentID AS TEXT) LIKE @Search
@@ -234,7 +227,7 @@ namespace AI_FreelanceHub.Web.Pages.Dashboard
                     $"%{SearchTerm.Trim()}%");
             }
 
-            // Sort newest payment records first.
+            // Sort newest first
             sql += "\n ORDER BY p.PaymentDate DESC, p.PaymentID DESC;";
 
             command.CommandText = sql;
@@ -269,25 +262,19 @@ namespace AI_FreelanceHub.Web.Pages.Dashboard
         public class PaymentRecord
         {
             public long PaymentID { get; set; }
-
             public long AssignmentID { get; set; }
 
             public decimal Amount { get; set; }
-
             public decimal PlatformFee { get; set; }
 
             public string PaymentDate { get; set; } = "";
-
             public string PaymentMethod { get; set; } = "";
-
             public string PaymentStatus { get; set; } = "";
 
             public long? VerifiedByAdminID { get; set; }
 
             public string ProjectTitle { get; set; } = "";
-
             public string ClientName { get; set; } = "";
-
             public string FreelancerName { get; set; } = "";
         }
     }
