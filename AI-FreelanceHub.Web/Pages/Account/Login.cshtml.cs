@@ -202,9 +202,20 @@ namespace AI_FreelanceHub.Web.Pages.Account
 
                     authProperties);
 
-                // 9. Redirect to homepage temporarily
+                // 9. Redirect users to their role-specific dashboard
 
-                return RedirectToPage("/Index");
+                return userRole switch
+                {
+                    "Client" => RedirectToPage("/Dashboard/ClientDashboard"),
+
+                    "Admin" => RedirectToPage("/Dashboard/AdminDashboard"),
+
+                    "Freelancer" => RedirectToPage("/Index"),
+
+                    "Manager" => RedirectToPage("/Index"),
+
+                    _ => RedirectToPage("/Index")
+                };
             }
             catch (SqliteException ex)
             {
