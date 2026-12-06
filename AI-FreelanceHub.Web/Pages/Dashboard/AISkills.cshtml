@@ -8,6 +8,7 @@
 
 <div class="admin-skills-page">
 
+    <!-- Page Header -->
     <div class="admin-skills-header">
         <div>
             <h1>AI Skills Management</h1>
@@ -21,6 +22,7 @@
         </button>
     </div>
 
+    <!-- Notifications -->
     @if (!string.IsNullOrEmpty(Model.SuccessMessage))
     {
         <div class="admin-skills-alert success">
@@ -42,6 +44,7 @@
         </div>
     }
 
+    <!-- Statistics -->
     <div class="admin-skills-stats">
 
         <div class="admin-skills-stat-card">
@@ -70,6 +73,7 @@
 
     </div>
 
+    <!-- Skills Content -->
     <div class="admin-skills-content">
 
         <div class="admin-skills-content-header">
@@ -79,10 +83,12 @@
             </div>
         </div>
 
+        <!-- Search and Filter -->
         <form method="get" class="admin-skills-filter-form">
 
             <div class="admin-skills-search">
                 <label for="SearchTerm">Search skills</label>
+
                 <input type="text"
                        id="SearchTerm"
                        name="SearchTerm"
@@ -117,9 +123,11 @@
 
         </form>
 
+        <!-- Skills Table -->
         <div class="admin-skills-table-wrapper">
 
             <table class="admin-skills-table">
+
                 <thead>
                     <tr>
                         <th>Skill</th>
@@ -141,6 +149,7 @@
                                     <div class="admin-skill-name">
                                         @skill.SkillName
                                     </div>
+
                                     <span class="admin-skill-id">
                                         ID: #@skill.SkillID
                                     </span>
@@ -159,15 +168,16 @@
                                 <td>
                                     <div class="admin-skill-actions">
 
+                                        <!-- Edit Button -->
                                         <button type="button"
                                                 class="admin-skill-edit-btn"
-                                                onclick="openEditSkillModal(
-                                            @skill.SkillID,
-                                            @Html.Raw(System.Text.Json.JsonSerializer.Serialize(skill.SkillName)),
-                                            @skill.CategoryID)">
+                                                data-skill-id="@skill.SkillID"
+                                                data-skill-name="@skill.SkillName"
+                                                data-category-id="@skill.CategoryID">
                                             Edit
                                         </button>
 
+                                        <!-- Delete Form -->
                                         <form method="post"
                                               asp-page-handler="Delete"
                                               onsubmit="return confirm('Are you sure you want to delete this skill?');">
@@ -182,6 +192,7 @@
                                                     title="@(skill.FreelancerCount > 0 || skill.ProjectRequirementCount > 0 ? "This skill is currently in use." : "Delete skill")">
                                                 Delete
                                             </button>
+
                                         </form>
 
                                     </div>
@@ -200,6 +211,7 @@
                     }
 
                 </tbody>
+
             </table>
 
         </div>
@@ -214,7 +226,6 @@
 
 
 <!-- Add / Edit Skill Modal -->
-
 <div id="skillModal" class="admin-skill-modal">
 
     <div class="admin-skill-modal-content">
@@ -222,6 +233,7 @@
         <div class="admin-skill-modal-header">
             <div>
                 <h2 id="skillModalTitle">Add New Skill</h2>
+
                 <p id="skillModalDescription">
                     Add a new skill to an AI category.
                 </p>
@@ -295,73 +307,138 @@
 </div>
 
 
+
 @section Scripts {
 
     <script>
 
+        // Get page elements
         const skillModal = document.getElementById("skillModal");
         const skillForm = document.getElementById("skillForm");
 
+        const editSkillIdInput = document.getElementById("EditSkillID");
+        const skillNameInput = document.getElementById("Input_SkillName");
+        const categoryInput = document.getElementById("Input_CategoryID");
+
+        const modalTitle = document.getElementById("skillModalTitle");
+        const modalDescription = document.getElementById("skillModalDescription");
+        const submitButton = document.getElementById("skillSubmitButton");
+
+
+        // Open Add Skill modal
         function openSkillModal() {
 
+            if (!skillModal || !skillForm || !editSkillIdInput ||
+                !modalTitle || !modalDescription || !submitButton) {
+                console.error("Skill modal elements could not be found.");
+                return;
+            }
+
             skillForm.reset();
 
-            document.getElementById("EditSkillID").value = "0";
+            editSkillIdInput.value = "0";
 
-            document.getElementById("skillModalTitle").textContent =
-                "Add New Skill";
+            modalTitle.textContent = "Add New Skill";
 
-            document.getElementById("skillModalDescription").textContent =
+            modalDescription.textContent =
                 "Add a new skill to an AI category.";
 
-            document.getElementById("skillSubmitButton").textContent =
-                "Add Skill";
+            submitButton.textContent = "Add Skill";
 
-            document.getElementById("skillSubmitButton").setAttribute(
-                "formaction", "?handler=Create");
+            submitButton.setAttribute("formaction", "?handler=Create");
 
             skillModal.classList.add("active");
         }
 
+
+        // Open Edit Skill modal
         function openEditSkillModal(skillId, skillName, categoryId) {
+
+            if (!skillModal || !skillForm || !editSkillIdInput ||
+                !skillNameInput || !categoryInput ||
+                !modalTitle || !modalDescription || !submitButton) {
+
+                console.error("Edit modal elements could not be found.");
+                return;
+            }
 
             skillForm.reset();
 
-            document.getElementById("EditSkillID").value = skillId;
+            editSkillIdInput.value = String(skillId);
 
-            document.getElementById("Input_SkillName").value = skillName;
+            skillNameInput.value = skillName;
 
-            document.getElementById("Input_CategoryID").value = categoryId;
+            categoryInput.value = String(categoryId);
 
-            document.getElementById("skillModalTitle").textContent =
-                "Edit AI Skill";
+            modalTitle.textContent = "Edit AI Skill";
 
-            document.getElementById("skillModalDescription").textContent =
+            modalDescription.textContent =
                 "Update the skill name or its category.";
 
-            document.getElementById("skillSubmitButton").textContent =
-                "Save Changes";
+            submitButton.textContent = "Save Changes";
 
-            document.getElementById("skillSubmitButton").setAttribute(
-                "formaction", "?handler=Update");
+            submitButton.setAttribute("formaction", "?handler=Update");
 
             skillModal.classList.add("active");
         }
 
-        function closeSkillModal() {
-            skillModal.classList.remove("active");
-        }
 
-        skillModal.addEventListener("click", function (event) {
-            if (event.target === skillModal) {
-                closeSkillModal();
-            }
+        // Register Edit button click events
+        document.querySelectorAll(".admin-skill-edit-btn").forEach(function (button) {
+
+            button.addEventListener("click", function () {
+
+                const skillId = this.getAttribute("data-skill-id");
+                const skillName = this.getAttribute("data-skill-name");
+                const categoryId = this.getAttribute("data-category-id");
+
+                if (skillId === null || skillName === null || categoryId === null) {
+                    console.error("Skill information is missing from the Edit button.");
+                    return;
+                }
+
+                openEditSkillModal(
+                    skillId,
+                    skillName,
+                    categoryId
+                );
+
+            });
+
         });
 
+
+        // Close modal
+        function closeSkillModal() {
+
+            if (skillModal) {
+                skillModal.classList.remove("active");
+            }
+
+        }
+
+
+        // Close when clicking outside modal
+        if (skillModal) {
+
+            skillModal.addEventListener("click", function (event) {
+
+                if (event.target === skillModal) {
+                    closeSkillModal();
+                }
+
+            });
+
+        }
+
+
+        // Close using Escape key
         document.addEventListener("keydown", function (event) {
+
             if (event.key === "Escape") {
                 closeSkillModal();
             }
+
         });
 
     </script>
