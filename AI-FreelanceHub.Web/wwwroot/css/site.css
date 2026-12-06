@@ -5658,3 +5658,35 @@ font-size:12px;
         width: 100%;
     }
 }
+
+/* =========================================
+   ADMIN AI SERVICES MANAGEMENT
+========================================= */
+
+.admin-services-page .service-description {
+    display: block;
+    max-width: 280px;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.admin-services-page .service-base-price {
+    color: #0f172a;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.admin-services-page .admin-skills-table {
+    min-width: 950px;
+}
+
+    .admin-services-page .admin-skills-table td {
+        vertical-align: middle;
+    }
+
+.admin-services-page .admin-skill-actions {
+    white-space: nowrap;
+}
