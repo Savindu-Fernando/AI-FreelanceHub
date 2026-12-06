@@ -1,0 +1,298 @@
+﻿@page
+@model AI_FreelanceHub.Web.Pages.Dashboard.PaymentManagementModel
+
+@{
+    ViewData["Title"] = "Payment Management";
+}
+
+<div class="payment-page">
+
+    <!-- Page Header -->
+    <div class="payment-page-header">
+        <div>
+            <h1>Payment Management</h1>
+            <p>Monitor transactions, review payment records and track platform revenue.</p>
+        </div>
+    </div>
+
+    <!-- Database Error -->
+    @if (!string.IsNullOrEmpty(Model.DatabaseError))
+    {
+        <div class="payment-alert payment-alert-error" role="alert">
+            <strong>Database Error</strong>
+            <span>@Model.DatabaseError</span>
+        </div>
+    }
+    else
+    {
+        <!-- Payment Statistics -->
+        <div class="payment-stats-grid">
+
+            <div class="payment-stat-card">
+                <div class="payment-stat-top">
+                    <span class="payment-stat-label">Total Payments</span>
+                    <span class="payment-stat-icon icon-blue">▤</span>
+                </div>
+
+                <h2>@Model.TotalPayments.ToString("N0")</h2>
+                <span class="payment-stat-description">All recorded transactions</span>
+            </div>
+
+            <div class="payment-stat-card">
+                <div class="payment-stat-top">
+                    <span class="payment-stat-label">Pending Payments</span>
+                    <span class="payment-stat-icon icon-orange">◷</span>
+                </div>
+
+                <h2>@Model.PendingPayments.ToString("N0")</h2>
+                <span class="payment-stat-description">Awaiting verification</span>
+            </div>
+
+            <div class="payment-stat-card">
+                <div class="payment-stat-top">
+                    <span class="payment-stat-label">Paid Payments</span>
+                    <span class="payment-stat-icon icon-green">✓</span>
+                </div>
+
+                <h2>@Model.PaidPayments.ToString("N0")</h2>
+                <span class="payment-stat-description">Successfully paid transactions</span>
+            </div>
+
+            <div class="payment-stat-card">
+                <div class="payment-stat-top">
+                    <span class="payment-stat-label">Failed Payments</span>
+                    <span class="payment-stat-icon icon-red">!</span>
+                </div>
+
+                <h2>@Model.FailedPayments.ToString("N0")</h2>
+                <span class="payment-stat-description">Unsuccessful transactions</span>
+            </div>
+
+        </div>
+
+        <!-- Financial Overview -->
+        <div class="payment-financial-grid">
+
+            <div class="payment-financial-card">
+                <div class="payment-financial-icon">↗</div>
+                <div>
+                    <span>Total Paid Amount</span>
+                    <h2>@Model.TotalPaidAmount.ToString("N2")</h2>
+                    <small>Total amount from paid transactions</small>
+                </div>
+            </div>
+
+            <div class="payment-financial-card">
+                <div class="payment-financial-icon fee-icon">%</div>
+                <div>
+                    <span>Total Platform Fees</span>
+                    <h2>@Model.TotalPlatformFees.ToString("N2")</h2>
+                    <small>Platform fees from paid transactions</small>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Payment Records Section -->
+        <section class="payment-records-section">
+
+            <div class="payment-records-header">
+                <div>
+                    <h2>Payment Records</h2>
+                    <p>Search and review all platform payment transactions.</p>
+                </div>
+
+                <span class="payment-record-count">
+                    @Model.Payments.Count records
+                </span>
+            </div>
+
+            <!-- Search and Filters -->
+            <form method="get"
+                  asp-page="/Dashboard/PaymentManagement"
+                  class="payment-filter-form">
+
+                <div class="payment-search-wrapper">
+                    <span class="payment-search-icon">⌕</span>
+
+                    <input type="text"
+                           name="SearchTerm"
+                           value="@Model.SearchTerm"
+                           placeholder="Search payment, project, client or freelancer..."
+                           aria-label="Search payment records" />
+                </div>
+
+                <div class="payment-status-filter">
+                    <select name="StatusFilter"
+                            aria-label="Filter by payment status">
+
+                        <option value="All"
+                                selected="@(string.IsNullOrEmpty(Model.StatusFilter) || Model.StatusFilter == "All")">
+                            All Statuses
+                        </option>
+
+                        <option value="Pending"
+                                selected="@(Model.StatusFilter == "Pending")">
+                            Pending
+                        </option>
+
+                        <option value="Paid"
+                                selected="@(Model.StatusFilter == "Paid")">
+                            Paid
+                        </option>
+
+                        <option value="Failed"
+                                selected="@(Model.StatusFilter == "Failed")">
+                            Failed
+                        </option>
+
+                        <option value="Refunded"
+                                selected="@(Model.StatusFilter == "Refunded")">
+                            Refunded
+                        </option>
+
+                    </select>
+                </div>
+
+                <button type="submit" class="payment-filter-button">
+                    Search
+                </button>
+
+                <a asp-page="/Dashboard/PaymentManagement"
+                   class="payment-reset-button">
+                    Reset
+                </a>
+
+            </form>
+
+            <!-- Payment Table -->
+            <div class="payment-table-wrapper">
+
+                <table class="payment-table">
+
+                    <thead>
+                        <tr>
+                            <th>PAYMENT ID</th>
+                            <th>PROJECT / ASSIGNMENT</th>
+                            <th>CLIENT</th>
+                            <th>FREELANCER</th>
+                            <th>AMOUNT</th>
+                            <th>METHOD</th>
+                            <th>DATE</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @if (Model.Payments.Any())
+                        {
+                            @foreach (var payment in Model.Payments)
+                            {
+                                <tr>
+
+                                    <td>
+                                        <span class="payment-id">
+                                            #@payment.PaymentID
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <div class="payment-project-name">
+                                            @payment.ProjectTitle
+                                        </div>
+                                        <small class="payment-assignment">
+                                            Assignment #@payment.AssignmentID
+                                        </small>
+                                    </td>
+
+                                    <td>
+                                        <span class="payment-person-name">
+                                            @payment.ClientName
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="payment-person-name">
+                                            @payment.FreelancerName
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <strong class="payment-amount">
+                                            @payment.Amount.ToString("N2")
+                                        </strong>
+                                    </td>
+
+                                    <td>
+                                        <span class="payment-method">
+                                            @payment.PaymentMethod
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="payment-date">
+                                            @payment.PaymentDate
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        @if (payment.PaymentStatus == "Paid")
+                                        {
+                                            <span class="payment-status status-paid">
+                                                Paid
+                                            </span>
+                                        }
+                                        else if (payment.PaymentStatus == "Pending")
+                                        {
+                                            <span class="payment-status status-pending">
+                                                Pending
+                                            </span>
+                                        }
+                                        else if (payment.PaymentStatus == "Failed")
+                                        {
+                                            <span class="payment-status status-failed">
+                                                Failed
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="payment-status status-refunded">
+                                                @payment.PaymentStatus
+                                            </span>
+                                        }
+                                    </td>
+
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="8">
+                                    <div class="payment-empty-state">
+                                        <div class="payment-empty-icon">▤</div>
+                                        <h3>No payment records found</h3>
+                                        <p>
+                                            Try changing your search term or status filter.
+                                        </p>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- Table Footer -->
+            <div class="payment-table-footer">
+                Showing @Model.Payments.Count payment records
+            </div>
+
+        </section>
+    }
+
+</div>
