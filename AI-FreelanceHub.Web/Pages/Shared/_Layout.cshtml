@@ -114,9 +114,21 @@
 
                         <span class="nav-icon">♙</span>
                         <span>@userRole Account</span>
-
                     </div>
-                }
+
+                    <form method="post"
+                          asp-page="/Account/Logout"
+                          class="sidebar-logout-form">
+
+                        <button type="submit" class="sidebar-link logout-button">
+
+                            <span class="nav-icon">&#8617;</span>
+                            <span>Log Out</span>
+
+                        </button>
+
+                    </form>
+                                }
                 else
                 {
                     <div class="sidebar-section-label">

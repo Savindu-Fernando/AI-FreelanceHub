@@ -2541,3 +2541,26 @@ button.detail-action-button {
         border-top: 1px solid #E2E8F0;
     }
 }
+
+/* =========================================
+   SIDEBAR LOGOUT
+========================================= */
+
+.sidebar-logout-form {
+    margin: 0;
+    width: 100%;
+}
+
+.logout-button {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.logout-button:hover {
+    background: rgba(220, 38, 38, 0.15);
+    color: #FCA5A5;
+}
