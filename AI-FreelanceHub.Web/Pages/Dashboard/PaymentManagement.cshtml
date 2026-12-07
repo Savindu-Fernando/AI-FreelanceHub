@@ -1,4 +1,4 @@
-﻿@page
+@page
 @model AI_FreelanceHub.Web.Pages.Dashboard.PaymentManagementModel
 
 @{
@@ -267,6 +267,8 @@
                                            class="payment-view-button">
                                             View Details
                                         </a>
+                                        @if(payment.PaymentStatus == "Pending") { <a asp-page="/Dashboard/VerifyPayment" asp-route-id="@payment.PaymentID" class="payment-view-button">Verify Payment</a> }
+
                                     </td>
 
                                 </tr>

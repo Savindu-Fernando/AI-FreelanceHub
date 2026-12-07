@@ -1,0 +1,15 @@
+@page
+@model AI_FreelanceHub.Web.Pages.Dashboard.VerifyPaymentModel
+@{ ViewData["Title"]="Verify Payment"; }
+<div class="dashboard-page marketplace-payments">
+<section class="welcome-section"><div><span class="welcome-label">ADMIN WORKSPACE</span><h1>Verify Payment</h1><p>Simulated payments for the university project. No real money is transferred.</p></div></section>
+@if(TempData["PaymentMessage"] is string message) { <div class="project-success-message" role="status">@message</div> }
+@if(Model.ErrorMessage != null) { <div class="project-error-message" role="alert">@Model.ErrorMessage</div> }
+else {
+<a asp-page="/Dashboard/PaymentManagement" class="secondary-button">Back to Payment Management</a><section class="dashboard-card"><h3>Payment History</h3>
+@if(Model.History.Count==0){<p>No payment records yet.</p>}
+@foreach(var p in Model.History){<article class="marketplace-payment-row"><div><h3>@p.Title</h3><p>Payment #@p.PaymentID · @p.Client · @p.Freelancer</p><p>@p.Date · @p.Method</p><p>Gross LKR @p.Amount.ToString("N2") · Fee LKR @p.Fee.ToString("N2") · Net LKR @p.Net.ToString("N2")</p></div><span class="status-badge @(p.Status=="Paid"?"status-open":p.Status=="Pending"?"status-progress":"status-neutral")">@p.Status</span>
+@if(p.Status=="Pending"){<form method="post" asp-page-handler="Verify" class="marketplace-payment-form" onsubmit="return confirm('Confirm this demo payment decision?');"><input type="hidden" name="id" value="@p.PaymentID"/><button class="primary-button" name="decision" value="approve">Approve</button><button class="secondary-button" name="decision" value="reject">Reject</button></form>}</article>}
+</section>
+}
+</div>

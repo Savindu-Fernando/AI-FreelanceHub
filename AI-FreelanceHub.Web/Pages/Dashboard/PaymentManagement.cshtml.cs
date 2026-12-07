@@ -147,9 +147,9 @@ namespace AI_FreelanceHub.Web.Pages.Dashboard
             if (await reader.ReadAsync())
             {
                 TotalPayments = reader.GetInt64(0);
-                PendingPayments = reader.GetInt64(1);
-                PaidPayments = reader.GetInt64(2);
-                FailedPayments = reader.GetInt64(3);
+                PendingPayments = reader.IsDBNull(1) ? 0 : reader.GetInt64(1);
+                PaidPayments = reader.IsDBNull(2) ? 0 : reader.GetInt64(2);
+                FailedPayments = reader.IsDBNull(3) ? 0 : reader.GetInt64(3);
 
                 TotalPaidAmount = reader.GetDecimal(4);
                 TotalPlatformFees = reader.GetDecimal(5);

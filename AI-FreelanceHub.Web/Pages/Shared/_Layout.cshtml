@@ -187,6 +187,8 @@
 
                     </a>
 
+                    
+                    <a asp-page="/Client/MyPayments" class="sidebar-link @(currentPage == "/Client/MyPayments" ? "active" : "")"><span class="nav-icon">¤</span><span>My Payments</span></a>
                     <!-- Post Project -->
                     <a asp-page="/Client/PostProject"
                        class="sidebar-link @(currentPage == "/Client/PostProject" ? "active" : "")">
@@ -287,6 +289,8 @@
                     <a asp-page="/Freelancer/MyAssignments" class="sidebar-link @(currentPage is "/Freelancer/MyAssignments" or "/Freelancer/AssignmentDetails" ? "active" : "")">
                         <span class="nav-icon">▣</span><span>My Assignments</span>
                     </a>
+                    <a asp-page="/Freelancer/MyEarnings" class="sidebar-link @(currentPage == "/Freelancer/MyEarnings" ? "active" : "")"><span class="nav-icon">¤</span><span>My Earnings</span></a>
+                    
 
                     <!-- Marketplace -->
 
