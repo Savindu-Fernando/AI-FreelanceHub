@@ -342,8 +342,13 @@
 
                                 <a asp-page="/Client/ViewProposals" asp-route-id="@project.ProjectID" class="primary-button">View Proposals</a>
 
-                            </div>
+                                @if (project.ProjectStatus is "Assigned" or "In Progress" or "Completed")
+                                {
+                                    <a asp-page="/Client/AssignmentDetails" asp-route-id="@project.ProjectID" class="secondary-button">View Assignment</a>
+                                }
 
+                            </div>
+                                
 
                         </div>
 

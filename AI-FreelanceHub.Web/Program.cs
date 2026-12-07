@@ -58,12 +58,23 @@ using (var connection = new SqliteConnection(sqliteConnectionString))
     transaction.Commit();
 }
 
+// Install the additive completion-request table for existing and new databases.
+var workflowPath = Path.Combine(databaseDirectory, "SQL", "CreateAssignmentWorkflow.sql");
+using (var connection = new SqliteConnection(sqliteConnectionString))
+{
+    await connection.OpenAsync();
+    using var command = connection.CreateCommand();
+    command.CommandText = await File.ReadAllTextAsync(workflowPath);
+    await command.ExecuteNonQueryAsync();
+}
+
 // Add services to the container.
 builder.Services.AddRazorPages();
 
 builder.Services.AddScoped<ProjectRepository>();
 builder.Services.AddScoped<AccountRepository>();
 builder.Services.AddScoped<ProposalRepository>();
+builder.Services.AddScoped<AssignmentRepository>();
 
 builder.Services.AddAuthentication(
     CookieAuthenticationDefaults.AuthenticationScheme)

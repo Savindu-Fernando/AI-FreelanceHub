@@ -111,32 +111,34 @@
 
                     </a>
 
-                    <!-- AI Skills -->
-                    <a asp-page="/Dashboard/AISkills"
-                       class="sidebar-link @(currentPage == "/Dashboard/AISkills" ? "active" : "")">
+                    <!-- Upcoming Admin Modules -->
+
+                    <div class="sidebar-link"
+                         aria-disabled="true"
+                         title="Coming soon">
 
                         <span class="nav-icon">◇</span>
                         <span>AI Skills</span>
 
-                    </a>
+                    </div>
 
-                    <!-- AI Services -->
-                    <a asp-page="/Dashboard/AIServices"
-                       class="sidebar-link @(currentPage == "/Dashboard/AIServices" ? "active" : "")">
+                    <div class="sidebar-link"
+                         aria-disabled="true"
+                         title="Coming soon">
 
                         <span class="nav-icon">✧</span>
                         <span>AI Services</span>
 
-                    </a>
+                    </div>
 
-                    <!-- Complaints & Disputes -->
-                    <a asp-page="/Dashboard/ComplaintsManagement"
-                       class="sidebar-link @(currentPage == "/Dashboard/ComplaintsManagement" ? "active" : "")">
+                    <div class="sidebar-link"
+                         aria-disabled="true"
+                         title="Coming soon">
 
                         <span class="nav-icon">⚑</span>
                         <span>Complaints &amp; Disputes</span>
 
-                    </a>
+                    </div>
 
                     <!-- Admin Account -->
 
@@ -279,12 +281,11 @@
 
                     </a>
 
-                    <a asp-page="/Freelancer/MyProposals"
-                       class="sidebar-link @(currentPage is "/Freelancer/MyProposals" or "/Freelancer/EditProposal" ? "active" : "")">
-
-                        <span class="nav-icon">▤</span>
-                        <span>My Proposals</span>
-
+                    <a asp-page="/Freelancer/MyProposals" class="sidebar-link @(currentPage is "/Freelancer/MyProposals" or "/Freelancer/EditProposal" ? "active" : "")">
+                        <span class="nav-icon">▤</span><span>My Proposals</span>
+                    </a>
+                    <a asp-page="/Freelancer/MyAssignments" class="sidebar-link @(currentPage is "/Freelancer/MyAssignments" or "/Freelancer/AssignmentDetails" ? "active" : "")">
+                        <span class="nav-icon">▣</span><span>My Assignments</span>
                     </a>
 
                     <!-- Marketplace -->
@@ -683,12 +684,16 @@
 
             function closeAccountDropdown() {
 
-                accountPanel.hidden = true;
+                if (accountPanel) {
+                    accountPanel.hidden = true;
+                }
 
-                accountTrigger.setAttribute(
-                    "aria-expanded",
-                    "false"
-                );
+                if (accountTrigger) {
+                    accountTrigger.setAttribute(
+                        "aria-expanded",
+                        "false"
+                    );
+                }
 
             }
 
