@@ -28,53 +28,53 @@ PRAGMA foreign_keys = ON;
    --------------------------------------------------------------------- */
 INSERT INTO UserAccount (Email, PasswordHash, UserRole, IsActive, CreatedDate) VALUES
 -- Admins (1-10)
-('nimal.perera@aifreelance.com',         'PLACEHOLDER_HASH', 'Admin', 1, '2025-06-01'),
-('kasun.silva@aifreelance.com',          'PLACEHOLDER_HASH', 'Admin', 1, '2025-06-01'),
-('dilani.fernando@aifreelance.com',      'PLACEHOLDER_HASH', 'Admin', 1, '2025-06-15'),
-('ruwan.jayasinghe@aifreelance.com',     'PLACEHOLDER_HASH', 'Admin', 1, '2025-07-01'),
-('sanduni.wickramasinghe@aifreelance.com','PLACEHOLDER_HASH','Admin', 1, '2025-07-10'),
-('chamara.bandara@aifreelance.com',      'PLACEHOLDER_HASH', 'Admin', 1, '2025-08-01'),
-('tharushi.desilva@aifreelance.com',     'PLACEHOLDER_HASH', 'Admin', 1, '2025-08-15'),
-('isuru.gunawardena@aifreelance.com',    'PLACEHOLDER_HASH', 'Admin', 1, '2025-09-01'),
-('nadeesha.rathnayake@aifreelance.com',  'PLACEHOLDER_HASH', 'Admin', 1, '2025-09-10'),
-('pradeep.kumara@aifreelance.com',       'PLACEHOLDER_HASH', 'Admin', 0, '2025-09-20'),
+('nimal.perera@aifreelance.com',         'AQAAAAIAAYagAAAAECgUhCsjbR/bjb3oeaiVxwnUTGTfjhRcORrcqkrnbpxwQyDEiPgBwuzTYVNgnRCx7g==', 'Admin', 1, '2025-06-01'),
+('kasun.silva@aifreelance.com',          'AQAAAAIAAYagAAAAEJCCY6/rv44y7Q+kzVl/mtb0TQXFvzRTZyxZTXyigVV1kt3uj52PMVTbgp+vYXs1JQ==', 'Admin', 1, '2025-06-01'),
+('dilani.fernando@aifreelance.com',      'AQAAAAIAAYagAAAAECfwu+uYXIadlzV8mHwmlX3RqPTLTPw2Gzn7Wa94oPZJHDzED6JT5XZFQu8OUhqhzA==', 'Admin', 1, '2025-06-15'),
+('ruwan.jayasinghe@aifreelance.com',     'AQAAAAIAAYagAAAAEK8inMlGgIeiHRe3wtoj6c/vXg9WwXcD5t7PR5II+p0l9Zu5RZh5UxPbw2LxbJsoLA==', 'Admin', 1, '2025-07-01'),
+('sanduni.wickramasinghe@aifreelance.com','AQAAAAIAAYagAAAAEIxgaHiYHRBZionCCCPhqNvFfAiK7vAQo2dpJn23wZYSKhbRSw7Uzc/Vgh70tRfk6w==','Admin', 1, '2025-07-10'),
+('chamara.bandara@aifreelance.com',      'AQAAAAIAAYagAAAAEOkh/bOxwDDG0DZtE/wLouWBoXZBpvAJVVrYfmpYDlZBHwAIr1Vb2xyY8AiLCeXO4A==', 'Admin', 1, '2025-08-01'),
+('tharushi.desilva@aifreelance.com',     'AQAAAAIAAYagAAAAEMrqQOodtGXFE81NfRh0KOaB7dRbuHD+3+41pfMjUY3ulj7N1AID3YqNXjdKrC2lRg==', 'Admin', 1, '2025-08-15'),
+('isuru.gunawardena@aifreelance.com',    'AQAAAAIAAYagAAAAEEmSnRirkcOO0s18dIJUcxcUkuvPuwy/bTxOs0+3gMhQENpoITtjPdkqOKqaOwkvWg==', 'Admin', 1, '2025-09-01'),
+('nadeesha.rathnayake@aifreelance.com',  'AQAAAAIAAYagAAAAEBoipW7bLfazlneCibKt07BS0NUbRacgFpDBmYDO0hfqIan971/Pz5LPt8bIbsKi8w==', 'Admin', 1, '2025-09-10'),
+('pradeep.kumara@aifreelance.com',       'AQAAAAIAAYagAAAAEO+vxmJEtOI3u+2y0qbB23rbURX7ulNwOP2eT66V/1SiZHi93KZCoI8uSnkr+/hlsg==', 'Admin', 0, '2025-09-20'),
 -- Managers (11-20)
-('amaya.senanayake@aifreelance.com',     'PLACEHOLDER_HASH', 'Manager', 1, '2025-06-05'),
-('lahiru.dissanayake@aifreelance.com',   'PLACEHOLDER_HASH', 'Manager', 1, '2025-06-20'),
-('hasini.abeywickrama@aifreelance.com',  'PLACEHOLDER_HASH', 'Manager', 1, '2025-07-05'),
-('tharindu.weerasinghe@aifreelance.com', 'PLACEHOLDER_HASH', 'Manager', 1, '2025-07-15'),
-('kavindi.herath@aifreelance.com',       'PLACEHOLDER_HASH', 'Manager', 1, '2025-08-05'),
-('sajith.ranasinghe@aifreelance.com',    'PLACEHOLDER_HASH', 'Manager', 1, '2025-08-20'),
-('malsha.karunaratne@aifreelance.com',   'PLACEHOLDER_HASH', 'Manager', 1, '2025-09-05'),
-('dinesh.samarasinghe@aifreelance.com',  'PLACEHOLDER_HASH', 'Manager', 1, '2025-09-15'),
-('ishara.peiris@aifreelance.com',        'PLACEHOLDER_HASH', 'Manager', 1, '2025-10-01'),
-('gayan.liyanage@aifreelance.com',       'PLACEHOLDER_HASH', 'Manager', 1, '2025-10-10'),
+('amaya.senanayake@aifreelance.com',     'AQAAAAIAAYagAAAAEDIiSC0rmDZgBbGbEPMCVw1E+KGoqQCZ3orGtIXng1Lj9iwD3o6/65OqnYFDsv1KsA==', 'Manager', 1, '2025-06-05'),
+('lahiru.dissanayake@aifreelance.com',   'AQAAAAIAAYagAAAAEJ4gUMC8QaF6/5yMjXNjJh5ErL/FUI3MlgDsaKzZ58cQrX90KDDUSzDOg9mGtQDk7g==', 'Manager', 1, '2025-06-20'),
+('hasini.abeywickrama@aifreelance.com',  'AQAAAAIAAYagAAAAELU3NZJo5961eUFOtD1lWuZLf4ThCx4ilVgHjHEsGUwKtVGWdsKMOIMcqM1x+FyIBA==', 'Manager', 1, '2025-07-05'),
+('tharindu.weerasinghe@aifreelance.com', 'AQAAAAIAAYagAAAAEKKroAozwLboKdvWVphn4uCVBjTpLP04QIV/6fyoV+Tt8GpuwM2qOEsDtzKy/0dRXQ==', 'Manager', 1, '2025-07-15'),
+('kavindi.herath@aifreelance.com',       'AQAAAAIAAYagAAAAEA9Vx0ieGToQveJWfbzwbTOz2nrF5vH9TwEBqLbQaAc82hEiI/+7vc6f+w+aRIdPmw==', 'Manager', 1, '2025-08-05'),
+('sajith.ranasinghe@aifreelance.com',    'AQAAAAIAAYagAAAAEMcatH+O0F7wQ3NXCRF1BF1OS6H+VlR0o3ekA/byYFLrznV/0MPLQ8H3g5iaCcsvIQ==', 'Manager', 1, '2025-08-20'),
+('malsha.karunaratne@aifreelance.com',   'AQAAAAIAAYagAAAAEP30jTCk8hX/F7iAlKARKUdAUFTvvc5LDWw3xbOwtVOUkkl0C235vBNmmH1ppByxeg==', 'Manager', 1, '2025-09-05'),
+('dinesh.samarasinghe@aifreelance.com',  'AQAAAAIAAYagAAAAEFI9aeoF6+579YqxbxrhzSMekD/HO9PbC3zBFLXYqGe0IYG8njdig+6rhNjUqAUblQ==', 'Manager', 1, '2025-09-15'),
+('ishara.peiris@aifreelance.com',        'AQAAAAIAAYagAAAAEMXIOV51YugZ5QNw6q9l6gD3507RyDZJdXA2GgScoMsf3ub4fxqhkzaXS3PO0v3X8A==', 'Manager', 1, '2025-10-01'),
+('gayan.liyanage@aifreelance.com',       'AQAAAAIAAYagAAAAEIp+0mu50iX8hip+12yfCN5hjUyosFFIiwDAZ59nHlLcxhoZSX3meVaIMaKjpiCmzA==', 'Manager', 1, '2025-10-10'),
 -- Clients (21-32)
-('contact@technova.com',                 'PLACEHOLDER_HASH', 'Client', 1, '2025-11-05'),
-('info@medicare-analytics.com',          'PLACEHOLDER_HASH', 'Client', 1, '2025-11-20'),
-('hello@retailhub.com',                  'PLACEHOLDER_HASH', 'Client', 1, '2025-12-02'),
-('projects@finsecure.com',               'PLACEHOLDER_HASH', 'Client', 1, '2025-12-10'),
-('admin@edusmart.edu',                   'PLACEHOLDER_HASH', 'Client', 1, '2026-01-15'),
-('it@agrogrow.lk',                       'PLACEHOLDER_HASH', 'Client', 1, '2026-02-20'),
-('ops@logitrack.ae',                     'PLACEHOLDER_HASH', 'Client', 1, '2026-03-18'),
-('tech@greenenergy.de',                  'PLACEHOLDER_HASH', 'Client', 1, '2026-05-02'),
-('studio@streamline.com',                'PLACEHOLDER_HASH', 'Client', 1, '2026-02-25'),
-('rnd@autodrive.jp',                     'PLACEHOLDER_HASH', 'Client', 1, '2026-06-30'),
-('digital@travelease.lk',                'PLACEHOLDER_HASH', 'Client', 1, '2026-08-12'),
-('it@brightfuture.ca',                   'PLACEHOLDER_HASH', 'Client', 1, '2026-11-20'),
+('contact@technova.com',                 'AQAAAAIAAYagAAAAECtf2xamDEvHRewdfnSHfGhR/fBUtO0hjw1lBYrMxCv8CgnwurdZqMDtXdaDTbscdA==', 'Client', 1, '2025-11-05'),
+('info@medicare-analytics.com',          'AQAAAAIAAYagAAAAEOo9bFKSpqKkILow5julFKwrirOBH1rggFQgNrlZZfUX/+2/NasgIk1RyTVeExyW8Q==', 'Client', 1, '2025-11-20'),
+('hello@retailhub.com',                  'AQAAAAIAAYagAAAAENjjJErwMW80J3ffbQ2saIylw385yaLDZ5SS9nhMNoQFzP1SSxMkyfVuwiu/bw3dSA==', 'Client', 1, '2025-12-02'),
+('projects@finsecure.com',               'AQAAAAIAAYagAAAAELsU1j50ICesxPbnqTvkmOrWgmWmqGgbePviBVJPy1/tbezl7Y9Rx/rGZHv9qC4sZA==', 'Client', 1, '2025-12-10'),
+('admin@edusmart.edu',                   'AQAAAAIAAYagAAAAEC6iBOqAUJlJUJsVsg5awVdcRdQl4uFnYfmMDDaNRfFrqC7piFpRg3h3VWoRNwVsIg==', 'Client', 1, '2026-01-15'),
+('it@agrogrow.lk',                       'AQAAAAIAAYagAAAAEHsj7Fx9k/poxcm9+VGEku0Dl68pIXiybCfPbXZ/JM49Rc/9Sg5aW79VLp5Ziot3Bw==', 'Client', 1, '2026-02-20'),
+('ops@logitrack.ae',                     'AQAAAAIAAYagAAAAEMQNZm2BfuTC3zn5ZN6aQ40v4MsHao8YmAe9i1gCF7qhuTS1gCluxzP08xJj250NuA==', 'Client', 1, '2026-03-18'),
+('tech@greenenergy.de',                  'AQAAAAIAAYagAAAAEJ8nqYml5+lQBIK2jRU1TavNkZ2r26Om550Nsdb/hR3dR5byCaG0C01GUMOP060fbA==', 'Client', 1, '2026-05-02'),
+('studio@streamline.com',                'AQAAAAIAAYagAAAAEPrWGU5nqsAwaI3a/dfJVO1s/wD2iRx0Ygl5rpF98IDAIhYTFAQ2zmDtbCXnsZsFpw==', 'Client', 1, '2026-02-25'),
+('rnd@autodrive.jp',                     'AQAAAAIAAYagAAAAEKI71M0KISZRhnrsYnr3DAZTOFCFV0a1XoJYDQlXSbUpS1jgcipEqG2UCghd0jIj6g==', 'Client', 1, '2026-06-30'),
+('digital@travelease.lk',                'AQAAAAIAAYagAAAAEDMO/9drvZkWQUAKMwHKUduZiptnai+/+IPmvC4Xb6xvkD8X7qI7M9jGyaHcnnzMLQ==', 'Client', 1, '2026-08-12'),
+('it@brightfuture.ca',                   'AQAAAAIAAYagAAAAEMFhbVO6pj22ItUSFqeOod64d4GaCUZkqOmf8xw2qGKCS6LOOEs2x+I5QRxDtVsAiw==', 'Client', 1, '2026-11-20'),
 -- Freelancers (33-44)
-('ayesha.khan@mail.com',                 'PLACEHOLDER_HASH', 'Freelancer', 1, '2025-10-12'),
-('ravindu.madushanka@mail.com',          'PLACEHOLDER_HASH', 'Freelancer', 1, '2025-10-30'),
-('priya.sharma@mail.com',                'PLACEHOLDER_HASH', 'Freelancer', 1, '2025-11-15'),
-('michael.chen@mail.com',                'PLACEHOLDER_HASH', 'Freelancer', 1, '2025-11-18'),
-('sofia.martinez@mail.com',              'PLACEHOLDER_HASH', 'Freelancer', 0, '2025-12-05'),
-('tharaka.weerakoon@mail.com',           'PLACEHOLDER_HASH', 'Freelancer', 1, '2025-12-20'),
-('james.wilson@mail.com',                'PLACEHOLDER_HASH', 'Freelancer', 1, '2025-12-28'),
-('fatima.zahra@mail.com',                'PLACEHOLDER_HASH', 'Freelancer', 1, '2026-01-08'),
-('arjun.mehta@mail.com',                 'PLACEHOLDER_HASH', 'Freelancer', 1, '2025-12-30'),
-('emily.johnson@mail.com',               'PLACEHOLDER_HASH', 'Freelancer', 1, '2026-01-18'),
-('hiroshi.tanaka@mail.com',              'PLACEHOLDER_HASH', 'Freelancer', 1, '2026-01-05'),
-('nethmi.ranasinghe@mail.com',           'PLACEHOLDER_HASH', 'Freelancer', 1, '2026-11-22');
+('ayesha.khan@mail.com',                 'AQAAAAIAAYagAAAAENhr5r6mv7spPoHpZnuLhQ9A9uhAu61vDM5XsgKc7/E5sENyEyMe/MK2PkOXkTOz7g==', 'Freelancer', 1, '2025-10-12'),
+('ravindu.madushanka@mail.com',          'AQAAAAIAAYagAAAAEIg2vKzFR1I3BXlHwcsqfmwKX0/8xoQlq0Zri8d1hECcTdFE+kf4BCVAqwRBaM7N1g==', 'Freelancer', 1, '2025-10-30'),
+('priya.sharma@mail.com',                'AQAAAAIAAYagAAAAEBAqH6NWR6TtM2Ha3JYUnVT4XlGKApGbj6XOcoS1e2P1p/XLHlBllwolPTDZIwjMkA==', 'Freelancer', 1, '2025-11-15'),
+('michael.chen@mail.com',                'AQAAAAIAAYagAAAAEInGSNxr3JkGmcqvdUJb//koQebxEYr8CWr/z1qoKbK5w0+oWKBrCm6gwiTUKHuUXA==', 'Freelancer', 1, '2025-11-18'),
+('sofia.martinez@mail.com',              'AQAAAAIAAYagAAAAEOm9V4ciz+2/MhXxLWJjYXfOt7bBdG4r1wm2E+puE0yicrXtN/KBhjNFZAdxFaXVHg==', 'Freelancer', 0, '2025-12-05'),
+('tharaka.weerakoon@mail.com',           'AQAAAAIAAYagAAAAEEfguYD4IAWCcngEaL/T7fHbRXpq7Fi9SMLLQSAX/rTYpN4kxFNIctXUBENVmdgguQ==', 'Freelancer', 1, '2025-12-20'),
+('james.wilson@mail.com',                'AQAAAAIAAYagAAAAEH5rsDN39ildKq+6Gfn3izFCcqu5m37iZrrc17hL2dc2yedQYtIHdPhC+UeSP4A0cA==', 'Freelancer', 1, '2025-12-28'),
+('fatima.zahra@mail.com',                'AQAAAAIAAYagAAAAEFyWcOHwuw+PfeLPFkj7SEaXJBi7LpkwAUzc5V0e6TNlHewb5vehHvYKA679bZPQvw==', 'Freelancer', 1, '2026-01-08'),
+('arjun.mehta@mail.com',                 'AQAAAAIAAYagAAAAEMj3ICneCfbKepJ9yfLT91yGKI9XWOFE9IJCIQAuNbfgbFMjo4Z6RBg4phZ0UeyZKw==', 'Freelancer', 1, '2025-12-30'),
+('emily.johnson@mail.com',               'AQAAAAIAAYagAAAAEBWHITLggpIo6ietAYISoxtO07aS9zjcuA6RCk1FdfxuMdHVx0n9p1ZRurNnHrE6Og==', 'Freelancer', 1, '2026-01-18'),
+('hiroshi.tanaka@mail.com',              'AQAAAAIAAYagAAAAEMwx0C+E7ESkCyexkmV8neU+Q6a0WdUWydG0wTS9cxj+UPNwinAeMLMkpv2S5E9SAA==', 'Freelancer', 1, '2026-01-05'),
+('nethmi.ranasinghe@mail.com',           'AQAAAAIAAYagAAAAEBsgx54pr04IglAV0BtCJnX3DM7nJkc99tyKRMYNxB+WnUw2vBpLa9UpNcy7rhzHUg==', 'Freelancer', 1, '2026-11-22');
 
 /* ---------------------------------------------------------------------
    2. Admin  (10 rows)
@@ -273,10 +273,10 @@ INSERT INTO Project (ClientID, Title, Description, Budget, PostedDate, Deadline,
 (9,  'Marketing Content Generator',              'Generative AI tool for social media and campaign copy.',                              5000.00, '2026-06-01', '2026-12-20', 'In Progress'),
 (8,  'Energy Consumption Analytics Dashboard',   'Dashboard showing energy usage trends and anomalies.',                                2800.00, '2026-07-15', '2026-12-31', 'Assigned'),
 (10, 'Driver Voice Command Recognition',         'Speech recognition for in-car voice commands.',                                       4800.00, '2026-08-20', '2027-01-31', 'Assigned'),
-(11, 'Tourism Review Sentiment Analysis',        'Analyse hotel and tour reviews to measure customer sentiment.',                       1800.00, '2026-10-05', '2027-01-15', 'Open'),
-(10, 'Lane Detection for Autonomous Driving',    'Real-time lane detection model for test vehicles.',                                   9000.00, '2026-10-20', '2027-03-31', 'Open'),
+(11, 'Tourism Review Sentiment Analysis',        'Analyse hotel and tour reviews to measure customer sentiment.',                       1800.00, '2026-10-05', DATE('now','+60 days'), 'Open'),
+(10, 'Lane Detection for Autonomous Driving',    'Real-time lane detection model for test vehicles.',                                   9000.00, '2026-10-20', DATE('now','+90 days'), 'Open'),
 (9,  'Stock Price Prediction Prototype',         'Prototype model predicting short-term price movement.',                               2500.00, '2026-03-10', '2026-06-10', 'Cancelled'),
-(3,  'Retail Sales Forecast Dashboard',          'Dashboard forecasting weekly sales per store.',                                       2200.00, '2026-11-10', '2027-02-28', 'Open');
+(3,  'Retail Sales Forecast Dashboard',          'Dashboard forecasting weekly sales per store.',                                       2200.00, '2026-11-10', DATE('now','+75 days'), 'Open');
 
 /* ---------------------------------------------------------------------
    12. ProjectRequirement  (32 rows)
@@ -436,6 +436,27 @@ INSERT INTO Complaint (AssignmentID, RaisedByType, RaisedByClientID, RaisedByFre
 (8,  'Freelancer', NULL, 10,   'Scope increased without a budget change.',                        'Under Review', '2026-11-05', NULL,         NULL,                                               5),
 (9,  'Client',     8,    NULL, 'Dashboard colours do not match our branding.',                    'Open',         '2026-11-10', NULL,         NULL,                                               NULL),
 (10, 'Freelancer', NULL, 8,    'First payment attempt failed.',                                   'Resolved',     '2026-08-26', '2026-08-28', 'Payment retried successfully and verified.',               4);
+
+
+/* Dedicated local testing accounts and an open project (no proposals yet). */
+INSERT INTO UserAccount (Email, PasswordHash, UserRole, IsActive) VALUES ('proposal.client@example.test', 'AQAAAAIAAYagAAAAENMssWYdVzA626GwwgHyM0A5RK3I1tfVNIZfCySR7rwxl+yCLGuLCEzvEAucMFb6uA==', 'Client', 1);
+INSERT INTO UserAccount (Email, PasswordHash, UserRole, IsActive) VALUES ('proposal.alex@example.test', 'AQAAAAIAAYagAAAAEE9U8FZZgLsKHWk3svmDN76rSJb6Zj4EUGCOwPu9aFTrxPsKVOliYYeUbS6FCpzm/w==', 'Freelancer', 1);
+INSERT INTO UserAccount (Email, PasswordHash, UserRole, IsActive) VALUES ('proposal.sam@example.test', 'AQAAAAIAAYagAAAAECfnS5PM3+BVYqjQuYzcFnQtp7sfB0K5ijurS2v6Ex3mNTG1gZTUM/I4wfdNRgEYww==', 'Freelancer', 1);
+INSERT INTO Client (UserID, OrganizationName, ContactPerson, Country, Industry, AccountStatus)
+SELECT UserID, 'Demo AI Studio', 'Demo Client', 'Sri Lanka', 'Technology', 'Active' FROM UserAccount WHERE Email='proposal.client@example.test';
+INSERT INTO Freelancer (UserID, FirstName, LastName, Country, HourlyRate, Bio, AccountStatus)
+SELECT UserID, CASE WHEN Email='proposal.alex@example.test' THEN 'Alex' ELSE 'Sam' END, 'Demo', 'Sri Lanka', 2500, 'Experienced AI developer specializing in chatbot development.', 'Active' FROM UserAccount WHERE Email IN ('proposal.alex@example.test','proposal.sam@example.test');
+INSERT OR IGNORE INTO AISkillCategory (CategoryName) VALUES ('Demo AI Development');
+INSERT OR IGNORE INTO AISkill (CategoryID, SkillName) SELECT CategoryID, 'Demo Chatbot Development' FROM AISkillCategory WHERE CategoryName='Demo AI Development';
+INSERT INTO FreelancerSkill (FreelancerID, SkillID, ProficiencyLevel, YearsExperience)
+SELECT f.FreelancerID, s.SkillID, 'Advanced', 3 FROM Freelancer f JOIN UserAccount u ON u.UserID=f.UserID CROSS JOIN AISkill s WHERE u.Email IN ('proposal.alex@example.test','proposal.sam@example.test') AND s.SkillName='Demo Chatbot Development';
+INSERT INTO Project (ClientID, Title, Description, Budget, Deadline, ProjectStatus)
+SELECT c.ClientID, 'TEST - AI Customer Support Chatbot', 'Build an AI chatbot for customer support.', 75000, DATE('now','+60 days'), 'Open' FROM Client c JOIN UserAccount u ON u.UserID=c.UserID WHERE u.Email='proposal.client@example.test';
+INSERT INTO ProjectRequirement (ProjectID, SkillID, RequiredLevel)
+SELECT p.ProjectID, s.SkillID, 'Intermediate' FROM Project p JOIN Client c ON c.ClientID=p.ClientID JOIN UserAccount u ON u.UserID=c.UserID CROSS JOIN AISkill s WHERE u.Email='proposal.client@example.test' AND p.Title='TEST - AI Customer Support Chatbot' AND s.SkillName='Demo Chatbot Development';
+
+UPDATE Client SET ApprovedByAdminID = 1 WHERE UserID = (SELECT UserID FROM UserAccount WHERE Email = 'proposal.client@example.test');
+UPDATE Freelancer SET ApprovedByAdminID = 1 WHERE UserID IN (SELECT UserID FROM UserAccount WHERE Email IN ('proposal.alex@example.test', 'proposal.sam@example.test'));
 
 /* ---------------------------------------------------------------------
    VERIFY: row count for every table
