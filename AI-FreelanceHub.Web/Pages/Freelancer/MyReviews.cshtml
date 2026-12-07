@@ -1,0 +1,85 @@
+@page
+@model AI_FreelanceHub.Web.Pages.Freelancer.MyReviewsModel
+@{
+    ViewData["Title"] = "My Reviews";
+}
+
+<div class="dashboard-page reputation-page">
+    <section class="welcome-section">
+        <div>
+            <span class="welcome-label">FREELANCER WORKSPACE</span>
+            <h1>My Reviews</h1>
+            <p>Track your reputation and feedback from completed, fully paid projects.</p>
+        </div>
+    </section>
+
+    @if (Model.ErrorMessage != null)
+    {
+        <div class="project-error-message" role="alert">@Model.ErrorMessage</div>
+    }
+    else
+    {
+        <section class="dashboard-card reputation-overview">
+            <div class="reputation-average">
+                <span class="reputation-muted">Average rating</span>
+                <strong>@(Model.Reviews.Count == 0 ? "—" : Model.AverageRating.ToString("0.0"))</strong>
+                @{
+                    int filledStars = (int)Math.Round(Model.AverageRating, MidpointRounding.AwayFromZero);
+                }
+                <span class="reputation-stars" aria-hidden="true">
+                    @(new string('★', filledStars))<span>@(new string('★', 5 - filledStars))</span>
+                </span>
+                <span class="reputation-muted">@Model.Reviews.Count total reviews</span>
+            </div>
+            <div class="reputation-breakdown">
+                @for (int star = 5; star >= 1; star--)
+                {
+                    int count = Model.Reviews.Count(r => r.Rating == star);
+                    double percent = Model.Reviews.Count == 0 ? 0 : 100.0 * count / Model.Reviews.Count;
+                    <div class="reputation-bar-row">
+                        <span>@star ★</span>
+                        <progress value="@percent.ToString(System.Globalization.CultureInfo.InvariantCulture)"
+                                  max="100" aria-label="@star star reviews"></progress>
+                        <span>@count</span>
+                    </div>
+                }
+            </div>
+        </section>
+
+        <div class="reputation-section-heading">
+            <h2>Client Feedback</h2>
+            <p>Reviews from clients who completed their payments.</p>
+        </div>
+
+        @if (Model.Reviews.Count == 0)
+        {
+            <section class="dashboard-card reputation-empty">
+                <div class="project-card-icon">★</div>
+                <h3>No reviews yet</h3>
+                <p>Client feedback will appear here after a review is submitted.</p>
+            </section>
+        }
+        else
+        {
+            <div class="projects-list">
+                @foreach (var review in Model.Reviews)
+                {
+                    <article class="project-list-card">
+                        <div class="project-card-header">
+                            <div class="project-card-icon">★</div>
+                            <div class="project-card-heading">
+                                <h3>@review.ClientName</h3>
+                                <p>@review.ProjectTitle · @review.ReviewDate</p>
+                            </div>
+                            <div class="reputation-stars" aria-label="@review.Rating out of 5 stars">
+                                @(new string('★', review.Rating))<span>@(new string('★', 5 - review.Rating))</span>
+                            </div>
+                        </div>
+                        <p class="reputation-comment">@review.Comment</p>
+                        <span class="status-badge status-open">Verified project review</span>
+                    </article>
+                }
+            </div>
+        }
+    }
+</div>

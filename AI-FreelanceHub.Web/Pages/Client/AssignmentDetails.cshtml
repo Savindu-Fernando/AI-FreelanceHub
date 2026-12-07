@@ -12,7 +12,17 @@
 @if(a.CanConfirm) { <div class="assignment-notice">The freelancer has submitted a completion request. Review the delivered work before confirming.</div><button type="button" class="primary-button" id="openConfirm">Confirm Completion</button>
 <dialog id="confirmCompletion" class="confirmation-modal" aria-labelledby="confirmTitle"><div class="confirmation-modal-content"><h2 id="confirmTitle">Confirm project completion?</h2><p class="confirmation-description">This will mark both the project and assignment as completed. Payment is handled separately.</p><div class="confirmation-project-info"><span>PROJECT</span><strong>@a.Title</strong></div><form method="post" asp-page-handler="Confirm" asp-route-id="@a.ProjectID"><div class="confirmation-modal-actions"><button type="button" class="secondary-button" id="cancelConfirm" autofocus>Cancel</button><button type="submit" class="primary-button">Confirm Completion</button></div></form></div></dialog>
 }
-else if(a.AssignmentStatus=="Completed") { <div class="project-success-message">This assignment is completed.</div><a asp-page="/Client/MyPayments" class="primary-button">View Payments</a> }
+else if (a.AssignmentStatus == "Completed")
+{
+    <div class="project-success-message">This assignment is completed.</div>
+    <div class="project-action-buttons">
+        <a asp-page="/Client/MyPayments" class="primary-button">View Payments</a>
+        <a asp-page="/Client/LeaveReview"
+           asp-route-id="@a.AssignmentID"
+           class="secondary-button">Rate &amp; Review Freelancer</a>
+    </div>
+    <p class="reputation-muted">Reviews can be submitted once the full payment has been verified.</p>
+}
 else if(a.ProjectStatus=="Assigned") { <p class="assignment-copy">Waiting for the freelancer to start work.</p> }
 else if(a.ProjectStatus=="In Progress" && !a.AwaitingReview) { <p class="assignment-copy">Waiting for the freelancer to submit work for completion.</p> }
 else { <p class="assignment-copy">No completion actions are available.</p> }

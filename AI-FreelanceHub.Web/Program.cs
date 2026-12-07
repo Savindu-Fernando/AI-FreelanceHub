@@ -76,6 +76,7 @@ builder.Services.AddScoped<AccountRepository>();
 builder.Services.AddScoped<ProposalRepository>();
 builder.Services.AddScoped<AssignmentRepository>();
 builder.Services.AddScoped<PaymentRepository>();
+builder.Services.AddScoped<ReviewRepository>();
 
 builder.Services.AddAuthentication(
     CookieAuthenticationDefaults.AuthenticationScheme)

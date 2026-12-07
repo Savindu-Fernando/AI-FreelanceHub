@@ -22,7 +22,19 @@
         {
             var statusClass = item.ProposalStatus switch { "Accepted" => "status-open", "Pending" => "status-progress", "Rejected" => "status-cancelled", _ => "status-neutral" };
             <article class="project-list-card" data-name="@item.Name" data-status="@item.ProposalStatus">
-                <div class="project-card-header"><div class="project-card-icon review-avatar">@(string.Concat(item.Name.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(n => char.ToUpperInvariant(n[0]))))</div><div class="project-card-heading"><h3>@item.Name</h3><p>@item.Country · Submitted @item.SubmittedDate</p></div><span class="status-badge @statusClass">@item.ProposalStatus</span></div>
+                <div class="project-card-header"><div class="project-card-icon review-avatar">@(string.Concat(item.Name.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(n => char.ToUpperInvariant(n[0]))))</div><div class="project-card-heading"><h3>@item.Name</h3><p>@item.Country · Submitted @item.SubmittedDate</p>
+                    <div class="reputation-inline">
+                        @if (item.AverageRating.HasValue)
+                        {
+                            <span>★ @item.AverageRating.Value.ToString("0.0") / 5</span>
+                            <span>(@item.ReviewCount reviews)</span>
+                        }
+                        else
+                        {
+                            <span>No reviews yet</span>
+                        }
+                    </div>
+                </div><span class="status-badge @statusClass">@item.ProposalStatus</span></div>
                 <div class="project-card-meta"><div><small>Proposed Bid</small><strong class="project-budget">LKR @item.BidAmount.ToString("N2")</strong></div><div><small>Estimated Duration</small><strong>@item.EstimatedDays days</strong></div><div><small>Hourly Rate</small><strong>LKR @item.HourlyRate.ToString("N2")</strong></div></div>
                 <details class="review-details"><summary>View Cover Letter</summary><p>@item.CoverLetter</p></details>
                 <details class="review-details"><summary>View Freelancer Profile</summary><h4>Professional Bio</h4><p>@item.Bio</p><h4>AI Skills &amp; Experience</h4><p>@(string.IsNullOrWhiteSpace(item.Skills) ? "No skills listed." : item.Skills)</p></details>

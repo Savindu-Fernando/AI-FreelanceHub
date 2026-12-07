@@ -1,4 +1,4 @@
-﻿/* =========================================
+/* =========================================
    VIEW 01: CLIENT PROJECT SUMMARY
 ========================================= */
 
@@ -127,3 +127,31 @@ SELECT
     END AS IsProfileComplete
 
 FROM Freelancer f;
+
+
+-- =========================================
+-- VIEW 03: VERIFIED CLIENT REVIEWS
+-- =========================================
+
+CREATE VIEW IF NOT EXISTS vw_FreelancerClientReviews AS
+SELECT
+    r.ReviewID,
+    a.FreelancerID,
+    p.Title AS ProjectTitle,
+    c.OrganizationName AS ClientName,
+    r.Rating,
+    COALESCE(r.Comment, '') AS Comment,
+    r.ReviewDate
+FROM Review r
+JOIN Assignment a ON a.AssignmentID = r.AssignmentID
+JOIN Project p ON p.ProjectID = a.ProjectID
+JOIN Client c ON c.ClientID = p.ClientID
+WHERE r.ReviewerType = 'Client'
+  AND a.AssignmentStatus = 'Completed'
+  AND p.ProjectStatus = 'Completed'
+  AND ROUND(a.AgreedAmount - COALESCE((
+      SELECT SUM(pay.Amount)
+      FROM Payment pay
+      WHERE pay.AssignmentID = a.AssignmentID
+        AND pay.PaymentStatus = 'Paid'
+  ), 0), 2) <= 0;

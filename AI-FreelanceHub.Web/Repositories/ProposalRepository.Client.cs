@@ -41,12 +41,39 @@ public partial class ProposalRepository
             pr.SubmittedDate, pr.ProposalStatus,
             COALESCE((SELECT GROUP_CONCAT(k.SkillName || ' (' || fs.ProficiencyLevel || ', ' || fs.YearsExperience || ' yrs)', char(10))
                 FROM FreelancerSkill fs JOIN AISkill k ON k.SkillID=fs.SkillID WHERE fs.FreelancerID=f.FreelancerID),''),
-            CASE WHEN " + ApplicantEligibility + @" THEN 1 ELSE 0 END
+            CASE WHEN " + ApplicantEligibility + @" THEN 1 ELSE 0 END,
+            (SELECT AVG(v.Rating)
+             FROM vw_FreelancerClientReviews v
+             WHERE v.FreelancerID = f.FreelancerID),
+            (SELECT COUNT(*)
+             FROM vw_FreelancerClientReviews v
+             WHERE v.FreelancerID = f.FreelancerID)
             FROM Proposal pr JOIN Freelancer f ON f.FreelancerID=pr.FreelancerID
             WHERE pr.ProjectID IN (SELECT p.ProjectID" + ClientProjectOwnership + @")
             ORDER BY CASE pr.ProposalStatus WHEN 'Accepted' THEN 0 WHEN 'Pending' THEN 1 ELSE 2 END, pr.SubmittedDate DESC,pr.ProposalID DESC;";
-        using(var reader=await command.ExecuteReaderAsync())
-            while(await reader.ReadAsync()) project.Proposals.Add(new ClientApplicant(reader.GetInt32(0),reader.GetString(1),reader.GetString(2),reader.GetDecimal(3),reader.GetString(4),reader.GetDecimal(5),reader.GetInt32(6),reader.GetString(7),reader.GetString(8),reader.GetString(9),reader.GetString(10),reader.GetInt32(11)==1));
+        using (var reader = await command.ExecuteReaderAsync())
+        {
+            while (await reader.ReadAsync())
+            {
+                project.Proposals.Add(new ClientApplicant(
+                    reader.GetInt32(0),
+                    reader.GetString(1),
+                    reader.GetString(2),
+                    reader.GetDecimal(3),
+                    reader.GetString(4),
+                    reader.GetDecimal(5),
+                    reader.GetInt32(6),
+                    reader.GetString(7),
+                    reader.GetString(8),
+                    reader.GetString(9),
+                    reader.GetString(10),
+                    reader.GetInt32(11) == 1)
+                {
+                    AverageRating = reader.IsDBNull(12) ? null : reader.GetDouble(12),
+                    ReviewCount = reader.GetInt32(13)
+                });
+            }
+        }
         return project;
     }
 
@@ -104,4 +131,8 @@ public record ClientProposalProject(int ProjectID,string Title,decimal Budget,st
 {
     public List<ClientApplicant> Proposals { get; } = new();
 }
-public record ClientApplicant(int ProposalID,string Name,string Country,decimal HourlyRate,string Bio,decimal BidAmount,int EstimatedDays,string CoverLetter,string SubmittedDate,string ProposalStatus,string Skills,bool CanAccept);
+public record ClientApplicant(int ProposalID,string Name,string Country,decimal HourlyRate,string Bio,decimal BidAmount,int EstimatedDays,string CoverLetter,string SubmittedDate,string ProposalStatus,string Skills,bool CanAccept)
+{
+    public double? AverageRating { get; init; }
+    public int ReviewCount { get; init; }
+}

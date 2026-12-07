@@ -372,6 +372,14 @@
                     <span class="action-icon teal">▣</span><span><strong>My Assignments</strong><small>Manage your assigned projects</small></span><span class="action-arrow">&rsaquo;</span>
                 </a>
                 <a asp-page="/Freelancer/MyEarnings" class="quick-action"><span class="action-icon teal">¤</span><span><strong>My Earnings</strong><small>View payment information</small></span><span class="action-arrow">&rsaquo;</span></a>
+                <a asp-page="/Freelancer/MyReviews" class="quick-action">
+                    <span class="action-icon orange">★</span>
+                    <span>
+                        <strong>My Reviews</strong>
+                        <small>View client ratings and feedback</small>
+                    </span>
+                    <span class="action-arrow">&rsaquo;</span>
+                </a>
 
 
                 <a asp-page="/Freelancer/MyProfile" class="quick-action">
@@ -434,6 +442,16 @@
                         / hr
                     </strong>
 
+                </div>
+
+                <div class="freelancer-summary-row">
+                    <span>Client Rating</span>
+                    <strong class="reputation-inline">
+                        @(Model.Summary.AverageRating.HasValue
+                            ? Model.Summary.AverageRating.Value.ToString("0.0") + " / 5 ★"
+                            : "Not rated yet")
+                        (@Model.Summary.ReviewCount reviews)
+                    </strong>
                 </div>
 
                 <div class="freelancer-summary-row">

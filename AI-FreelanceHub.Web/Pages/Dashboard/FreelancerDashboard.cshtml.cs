@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Data.Sqlite;
@@ -59,7 +59,13 @@ namespace AI_FreelanceHub.Web.Pages.Dashboard
                         s.ActiveAssignments,
                         s.CompletedProjects,
                         s.TotalSkills,
-                        s.IsProfileComplete
+                        s.IsProfileComplete,
+                        (SELECT AVG(v.Rating)
+                         FROM vw_FreelancerClientReviews v
+                         WHERE v.FreelancerID = s.FreelancerID),
+                        (SELECT COUNT(*)
+                         FROM vw_FreelancerClientReviews v
+                         WHERE v.FreelancerID = s.FreelancerID)
 
                     FROM vw_FreelancerDashboardSummary s
 
@@ -93,7 +99,9 @@ namespace AI_FreelanceHub.Web.Pages.Dashboard
                     ActiveAssignments = reader.GetInt32(8),
                     CompletedProjects = reader.GetInt32(9),
                     TotalSkills = reader.GetInt32(10),
-                    IsProfileComplete = reader.GetInt32(11) == 1
+                    IsProfileComplete = reader.GetInt32(11) == 1,
+                    AverageRating = reader.IsDBNull(12) ? null : reader.GetDouble(12),
+                    ReviewCount = reader.GetInt32(13)
                 };
 
                 return Page();
@@ -136,5 +144,9 @@ namespace AI_FreelanceHub.Web.Pages.Dashboard
         public int TotalSkills { get; set; }
 
         public bool IsProfileComplete { get; set; }
+
+        public double? AverageRating { get; set; }
+
+        public int ReviewCount { get; set; }
     }
 }

@@ -5342,3 +5342,250 @@ font-size:12px;
     .finance-page.finance-freelancer .finance-stats { grid-template-columns:1fr; }
     .finance-page .finance-pay-form button { width:100%; }
 }
+
+
+/* =========================================
+   RATINGS AND REVIEWS
+========================================= */
+
+.reputation-page .reputation-form {
+    max-width: 760px;
+    padding: 28px;
+}
+
+.reputation-muted {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.reputation-inline {
+    color: #92400E;
+    font-size: 12px;
+    font-weight: 650;
+    margin-top: 8px;
+}
+
+.reputation-form .reputation-rating-field {
+    border: 0;
+    border-top: 1px solid #E2E8F0;
+    border-bottom: 1px solid #E2E8F0;
+    padding: 24px 0;
+    margin: 20px 0;
+    min-width: 0;
+}
+
+.reputation-rating-field legend {
+    font-size: 15px;
+    font-weight: 700;
+    padding: 0 10px 0 0;
+}
+
+.reputation-rating-options {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.reputation-rating-option {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    color: #CBD5E1;
+}
+
+.reputation-rating-option input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.reputation-rating-option > span {
+    font-size: 36px;
+    line-height: 1.4;
+}
+
+.reputation-rating-option small {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.reputation-rating-option:has(input:checked),
+.reputation-rating-option:has(~ .reputation-rating-option input:checked) {
+    color: #D97706;
+}
+
+.reputation-rating-option:has(input:focus-visible) {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+    border-radius: 6px;
+}
+
+.reputation-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 650;
+    margin-bottom: 10px;
+}
+
+.reputation-textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    color: var(--text);
+    font: inherit;
+    resize: vertical;
+    background: var(--surface);
+}
+
+.reputation-textarea:focus {
+    outline: 2px solid #A5B4FC;
+    outline-offset: 1px;
+}
+
+.reputation-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 18px;
+}
+
+.reputation-page .validation-summary-valid {
+    display: none;
+}
+
+.reputation-overview {
+    display: grid;
+    grid-template-columns: minmax(150px, 1fr) minmax(0, 2fr);
+    align-items: center;
+    gap: 32px;
+    padding: 28px;
+    margin-bottom: 28px;
+}
+
+.reputation-average {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.reputation-average > strong {
+    font-size: 44px;
+    line-height: 1.1;
+    font-weight: 750;
+}
+
+.reputation-stars {
+    color: #D97706;
+    font-size: 20px;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+.reputation-stars > span {
+    color: #CBD5E1;
+}
+
+.reputation-breakdown {
+    display: grid;
+    gap: 10px;
+}
+
+.reputation-bar-row {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr) 30px;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.reputation-bar-row progress {
+    width: 100%;
+    height: 9px;
+    accent-color: #D97706;
+    appearance: none;
+    border: none;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #E2E8F0;
+}
+
+.reputation-bar-row progress::-webkit-progress-bar {
+    background: #E2E8F0;
+}
+
+.reputation-bar-row progress::-webkit-progress-value {
+    background: #D97706;
+    border-radius: 8px;
+}
+
+.reputation-bar-row progress::-moz-progress-bar {
+    background: #D97706;
+    border-radius: 8px;
+}
+
+.reputation-section-heading {
+    margin-bottom: 16px;
+}
+
+.reputation-section-heading h2 {
+    font-size: 18px;
+    font-weight: 750;
+    margin: 0 0 6px;
+}
+
+.reputation-section-heading p,
+.reputation-empty p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+.reputation-comment {
+    padding: 16px 0;
+    border-top: 1px solid #E2E8F0;
+    color: var(--text);
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.reputation-empty {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.reputation-empty .project-card-icon {
+    margin: 0 auto 14px;
+}
+
+.reputation-empty h3 {
+    font-size: 16px;
+    margin: 0 0 8px;
+}
+
+@media (max-width: 700px) {
+    .reputation-overview {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .reputation-page .project-card-header {
+        flex-wrap: wrap;
+    }
+
+    .reputation-rating-options {
+        gap: 8px;
+    }
+
+    .reputation-rating-option > span {
+        font-size: 28px;
+    }
+}
