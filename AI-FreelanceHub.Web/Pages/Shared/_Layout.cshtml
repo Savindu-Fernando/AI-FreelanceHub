@@ -129,15 +129,14 @@
 
                     </a>
 
-                    <!-- Complaints -->
-                    <div class="sidebar-link"
-                         aria-disabled="true"
-                         title="Coming soon">
+                    <!-- Complaints & Disputes -->
+                    <a asp-page="/Dashboard/ComplaintsManagement"
+                       class="sidebar-link @(currentPage == "/Dashboard/ComplaintsManagement" ? "active" : "")">
 
                         <span class="nav-icon">⚑</span>
                         <span>Complaints &amp; Disputes</span>
 
-                    </div>
+                    </a>
 
                     <!-- Admin Account -->
 

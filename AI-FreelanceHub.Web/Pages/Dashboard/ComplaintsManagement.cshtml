@@ -1,0 +1,546 @@
+﻿@page
+@model AI_FreelanceHub.Web.Pages.Dashboard.ComplaintsManagementModel
+
+@{
+    ViewData["Title"] = "Complaints & Disputes";
+    Layout = "_Layout";
+}
+
+<div class="admin-complaints-page">
+
+    <!-- Page Header -->
+    <section class="admin-complaints-header">
+        <div>
+            <span class="admin-eyebrow">ADMINISTRATION</span>
+            <h1>Complaints &amp; Disputes</h1>
+            <p>Review complaints, investigate disputes and manage resolutions.</p>
+        </div>
+
+        <div class="admin-complaints-header-badge">
+            <span class="admin-status-dot"></span>
+            Complaint Management
+        </div>
+    </section>
+
+    <!-- Notifications -->
+    @if (!string.IsNullOrWhiteSpace(Model.SuccessMessage))
+    {
+        <div class="complaint-alert complaint-alert-success" role="alert">
+            <span>✓</span>
+            @Model.SuccessMessage
+        </div>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+    {
+        <div class="complaint-alert complaint-alert-error" role="alert">
+            <span>!</span>
+            @Model.ErrorMessage
+        </div>
+    }
+
+    <!-- Database Error -->
+    @if (!string.IsNullOrWhiteSpace(Model.DatabaseError))
+    {
+        <div class="complaint-alert complaint-alert-error" role="alert">
+            <strong>Complaint data unavailable</strong>
+            <p>@Model.DatabaseError</p>
+        </div>
+    }
+    else
+    {
+        <!-- Complaint Statistics -->
+        <section class="complaint-statistics">
+
+            <div class="complaint-stat-card">
+                <div class="complaint-stat-top">
+                    <span>Total Complaints</span>
+                    <span class="complaint-stat-icon total">C</span>
+                </div>
+                <h3>@Model.TotalComplaints</h3>
+                <p>All submitted complaints</p>
+            </div>
+
+            <div class="complaint-stat-card">
+                <div class="complaint-stat-top">
+                    <span>Open</span>
+                    <span class="complaint-stat-icon open">!</span>
+                </div>
+                <h3>@Model.OpenComplaints</h3>
+                <p>Awaiting investigation</p>
+            </div>
+
+            <div class="complaint-stat-card">
+                <div class="complaint-stat-top">
+                    <span>Under Review</span>
+                    <span class="complaint-stat-icon review">↻</span>
+                </div>
+                <h3>@Model.UnderReviewComplaints</h3>
+                <p>Currently being reviewed</p>
+            </div>
+
+            <div class="complaint-stat-card">
+                <div class="complaint-stat-top">
+                    <span>Resolved</span>
+                    <span class="complaint-stat-icon resolved">✓</span>
+                </div>
+                <h3>@Model.ResolvedComplaints</h3>
+                <p>Successfully resolved</p>
+            </div>
+
+            <div class="complaint-stat-card">
+                <div class="complaint-stat-top">
+                    <span>Dismissed</span>
+                    <span class="complaint-stat-icon dismissed">×</span>
+                </div>
+                <h3>@Model.DismissedComplaints</h3>
+                <p>Closed without resolution</p>
+            </div>
+
+        </section>
+
+        <!-- Complaint Records -->
+        <section class="complaint-management-section">
+
+            <div class="complaint-section-heading">
+                <div>
+                    <h2>Complaint Records</h2>
+                    <p>Review and manage complaints submitted by clients and freelancers.</p>
+                </div>
+
+                <span class="complaint-record-count">
+                    @Model.Complaints.Count records
+                </span>
+            </div>
+
+            <!-- Search and Filters -->
+            <form method="get" class="complaint-filter-form">
+
+                <div class="complaint-search-box">
+                    <span class="complaint-search-icon">⌕</span>
+
+                    <input type="text"
+                           name="SearchTerm"
+                           value="@Model.SearchTerm"
+                           placeholder="Search complaints, assignments, people or projects..."
+                           aria-label="Search complaints" />
+                </div>
+
+                <div class="complaint-status-filter">
+                    <select name="StatusFilter"
+                            aria-label="Filter by complaint status">
+
+                        <option value="All"
+                                selected="@(string.IsNullOrEmpty(Model.StatusFilter) || Model.StatusFilter == "All")">
+                            All Statuses
+                        </option>
+
+                        <option value="Open"
+                                selected="@(Model.StatusFilter == "Open")">
+                            Open
+                        </option>
+
+                        <option value="Under Review"
+                                selected="@(Model.StatusFilter == "Under Review")">
+                            Under Review
+                        </option>
+
+                        <option value="Resolved"
+                                selected="@(Model.StatusFilter == "Resolved")">
+                            Resolved
+                        </option>
+
+                        <option value="Dismissed"
+                                selected="@(Model.StatusFilter == "Dismissed")">
+                            Dismissed
+                        </option>
+
+                    </select>
+                </div>
+
+                <button type="submit" class="complaint-filter-button">
+                    Apply Filters
+                </button>
+
+                <a asp-page="/Dashboard/ComplaintsManagement"
+                   class="complaint-reset-button">
+                    Reset
+                </a>
+
+            </form>
+
+            <!-- Complaints Table -->
+            <div class="complaint-table-wrapper">
+
+                <table class="complaint-table">
+
+                    <thead>
+                        <tr>
+                            <th>Complaint</th>
+                            <th>Complainant</th>
+                            <th>Project / Assignment</th>
+                            <th>Date Raised</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @if (Model.Complaints.Count > 0)
+                        {
+                            @foreach (var complaint in Model.Complaints)
+                            {
+                                <tr>
+
+                                    <td>
+                                        <div class="complaint-id">
+                                            #@complaint.ComplaintID
+                                        </div>
+                                        <span class="complaint-assignment-reference">
+                                            Assignment #@complaint.AssignmentID
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <div class="complaint-person-name">
+                                            @complaint.RaisedByName
+                                        </div>
+                                        <span class="complaint-person-type">
+                                            @complaint.RaisedByType
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <div class="complaint-project-name">
+                                            @complaint.ProjectTitle
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <span class="complaint-date">
+                                            @complaint.DateRaised
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="complaint-status complaint-status-@complaint.ComplaintStatus.Replace(" ", "-").ToLowerInvariant()">
+                                            @complaint.ComplaintStatus
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <button type="button"
+                                                class="complaint-manage-button"
+                                                data-complaint-id="@complaint.ComplaintID"
+                                                data-assignment-id="@complaint.AssignmentID"
+                                                data-raised-by="@complaint.RaisedByName"
+                                                data-raised-by-type="@complaint.RaisedByType"
+                                                data-project="@complaint.ProjectTitle"
+                                                data-description="@complaint.Description"
+                                                data-status="@complaint.ComplaintStatus"
+                                                data-date="@complaint.DateRaised"
+                                                data-resolved-date="@complaint.ResolvedDate"
+                                                data-resolution-notes="@complaint.ResolutionNotes">
+
+                                            Manage
+                                            <span>→</span>
+
+                                        </button>
+                                    </td>
+
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6">
+                                    <div class="complaint-empty-state">
+                                        <div class="complaint-empty-icon">!</div>
+                                        <h3>No complaints found</h3>
+                                        <p>
+                                            No complaints match your current search or filter.
+                                        </p>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+    }
+
+    <!-- Complaint Details and Management Modal -->
+    <div class="complaint-modal-overlay"
+         id="complaintModal"
+         hidden>
+
+        <div class="complaint-modal"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="complaintModalTitle">
+
+            <div class="complaint-modal-header">
+
+                <div>
+                    <span class="admin-eyebrow">COMPLAINT MANAGEMENT</span>
+                    <h2 id="complaintModalTitle">Complaint Details</h2>
+                    <p id="modalComplaintReference">Complaint #</p>
+                </div>
+
+                <button type="button"
+                        class="complaint-modal-close"
+                        id="closeComplaintModal"
+                        aria-label="Close modal">
+                    ×
+                </button>
+
+            </div>
+
+            <!-- Complaint Information -->
+            <div class="complaint-modal-body">
+
+                <div class="complaint-detail-grid">
+
+                    <div class="complaint-detail-item">
+                        <span>Complainant</span>
+                        <strong id="modalRaisedBy">-</strong>
+                    </div>
+
+                    <div class="complaint-detail-item">
+                        <span>Complainant Type</span>
+                        <strong id="modalRaisedByType">-</strong>
+                    </div>
+
+                    <div class="complaint-detail-item">
+                        <span>Assignment ID</span>
+                        <strong id="modalAssignmentID">-</strong>
+                    </div>
+
+                    <div class="complaint-detail-item">
+                        <span>Date Raised</span>
+                        <strong id="modalDateRaised">-</strong>
+                    </div>
+
+                    <div class="complaint-detail-item complaint-detail-full">
+                        <span>Project</span>
+                        <strong id="modalProject">-</strong>
+                    </div>
+
+                    <div class="complaint-detail-item complaint-detail-full">
+                        <span>Complaint Description</span>
+                        <p id="modalDescription"></p>
+                    </div>
+
+                    <div class="complaint-detail-item complaint-detail-full">
+                        <span>Previous Resolution Date</span>
+                        <strong id="modalResolvedDate">Not resolved</strong>
+                    </div>
+
+                </div>
+
+                <div class="complaint-modal-divider"></div>
+
+                <!-- Update Form -->
+                <form method="post"
+                      asp-page-handler="UpdateStatus"
+                      id="complaintUpdateForm">
+
+                    <input type="hidden"
+                           name="ComplaintID"
+                           id="editComplaintID" />
+
+                    <div class="complaint-form-heading">
+                        <h3>Manage Complaint</h3>
+                        <p>Update the complaint status and add administrative notes.</p>
+                    </div>
+
+                    <div class="complaint-form-group">
+
+                        <label for="editComplaintStatus">
+                            Complaint Status
+                        </label>
+
+                        <select name="NewStatus"
+                                id="editComplaintStatus"
+                                required>
+
+                            <option value="Open">Open</option>
+                            <option value="Under Review">Under Review</option>
+                            <option value="Resolved">Resolved</option>
+                            <option value="Dismissed">Dismissed</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="complaint-form-group">
+
+                        <label for="editResolutionNotes">
+                            Resolution Notes
+                        </label>
+
+                        <textarea name="ResolutionNotes"
+                                  id="editResolutionNotes"
+                                  rows="5"
+                                  maxlength="1000"
+                                  placeholder="Enter investigation findings or resolution notes..."></textarea>
+
+                        <small>
+                            Add relevant information about the complaint handling and outcome.
+                        </small>
+
+                    </div>
+
+                    <div class="complaint-modal-footer">
+
+                        <button type="button"
+                                class="complaint-cancel-button"
+                                id="cancelComplaintModal">
+                            Cancel
+                        </button>
+
+                        <button type="submit"
+                                class="complaint-save-button">
+                            Save Changes
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const modal = document.getElementById("complaintModal");
+
+            const closeButton =
+                document.getElementById("closeComplaintModal");
+
+            const cancelButton =
+                document.getElementById("cancelComplaintModal");
+
+            const manageButtons =
+                document.querySelectorAll(".complaint-manage-button");
+
+            const updateForm =
+                document.getElementById("complaintUpdateForm");
+
+            if (!modal || !closeButton || !cancelButton || !updateForm) {
+                return;
+            }
+
+            const complaintID =
+                document.getElementById("editComplaintID");
+
+            const statusSelect =
+                document.getElementById("editComplaintStatus");
+
+            const resolutionNotes =
+                document.getElementById("editResolutionNotes");
+
+            function openModal(button) {
+
+                const data = button.dataset;
+
+                complaintID.value = data.complaintId || "";
+
+                document.getElementById("modalComplaintReference").textContent =
+                    "Complaint #" + (data.complaintId || "");
+
+                document.getElementById("modalRaisedBy").textContent =
+                    data.raisedBy || "Unknown";
+
+                document.getElementById("modalRaisedByType").textContent =
+                    data.raisedByType || "-";
+
+                document.getElementById("modalAssignmentID").textContent =
+                    data.assignmentId || "-";
+
+                document.getElementById("modalDateRaised").textContent =
+                    data.date || "-";
+
+                document.getElementById("modalProject").textContent =
+                    data.project || "-";
+
+                document.getElementById("modalDescription").textContent =
+                    data.description || "No description provided.";
+
+                document.getElementById("modalResolvedDate").textContent =
+                    data.resolvedDate || "Not resolved";
+
+                statusSelect.value = data.status || "Open";
+
+                resolutionNotes.value =
+                    data.resolutionNotes || "";
+
+                modal.hidden = false;
+                document.body.classList.add("complaint-modal-open");
+
+                closeButton.focus();
+            }
+
+            function closeModal() {
+
+                modal.hidden = true;
+                document.body.classList.remove("complaint-modal-open");
+
+            }
+
+            manageButtons.forEach(function (button) {
+
+                button.addEventListener("click", function () {
+                    openModal(button);
+                });
+
+            });
+
+            closeButton.addEventListener("click", closeModal);
+
+            cancelButton.addEventListener("click", closeModal);
+
+            modal.addEventListener("click", function (event) {
+
+                if (event.target === modal) {
+                    closeModal();
+                }
+
+            });
+
+            document.addEventListener("keydown", function (event) {
+
+                if (event.key === "Escape" && !modal.hidden) {
+                    closeModal();
+                }
+
+            });
+
+            updateForm.addEventListener("submit", function (event) {
+
+                if (!complaintID.value || !statusSelect.value) {
+                    event.preventDefault();
+                    alert("Please select a valid complaint and status.");
+                }
+
+            });
+
+        });
+    </script>
+
+}
