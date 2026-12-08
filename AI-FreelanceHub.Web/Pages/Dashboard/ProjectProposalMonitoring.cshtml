@@ -35,7 +35,6 @@
         <div class="admin-monitoring-stat">
             <div class="admin-monitoring-stat-top">
                 <span>Total Projects</span>
-
                 <div class="monitoring-icon icon-projects">
                     <svg viewBox="0 0 24 24" fill="none"
                          stroke="currentColor" stroke-width="1.8"
@@ -46,7 +45,6 @@
                     </svg>
                 </div>
             </div>
-
             <strong>@Model.TotalProjects</strong>
             <small>Projects on platform</small>
         </div>
@@ -55,7 +53,6 @@
         <div class="admin-monitoring-stat">
             <div class="admin-monitoring-stat-top">
                 <span>Open Projects</span>
-
                 <div class="monitoring-icon icon-open">
                     <svg viewBox="0 0 24 24" fill="none"
                          stroke="currentColor" stroke-width="1.8"
@@ -66,7 +63,6 @@
                     </svg>
                 </div>
             </div>
-
             <strong>@Model.OpenProjects</strong>
             <small>Accepting proposals</small>
         </div>
@@ -75,7 +71,6 @@
         <div class="admin-monitoring-stat">
             <div class="admin-monitoring-stat-top">
                 <span>In Progress</span>
-
                 <div class="monitoring-icon icon-progress">
                     <svg viewBox="0 0 24 24" fill="none"
                          stroke="currentColor" stroke-width="1.8"
@@ -86,7 +81,6 @@
                     </svg>
                 </div>
             </div>
-
             <strong>@Model.InProgressProjects</strong>
             <small>Active projects</small>
         </div>
@@ -95,7 +89,6 @@
         <div class="admin-monitoring-stat">
             <div class="admin-monitoring-stat-top">
                 <span>Completed Projects</span>
-
                 <div class="monitoring-icon icon-completed">
                     <svg viewBox="0 0 24 24" fill="none"
                          stroke="currentColor" stroke-width="1.8"
@@ -106,7 +99,6 @@
                     </svg>
                 </div>
             </div>
-
             <strong>@Model.CompletedProjects</strong>
             <small>Finished projects</small>
         </div>
@@ -115,7 +107,6 @@
         <div class="admin-monitoring-stat">
             <div class="admin-monitoring-stat-top">
                 <span>Total Proposals</span>
-
                 <div class="monitoring-icon icon-proposals">
                     <svg viewBox="0 0 24 24" fill="none"
                          stroke="currentColor" stroke-width="1.8"
@@ -126,7 +117,6 @@
                     </svg>
                 </div>
             </div>
-
             <strong>@Model.TotalProposals</strong>
             <small>Submitted proposals</small>
         </div>
@@ -135,7 +125,6 @@
         <div class="admin-monitoring-stat">
             <div class="admin-monitoring-stat-top">
                 <span>Pending Proposals</span>
-
                 <div class="monitoring-icon icon-pending">
                     <svg viewBox="0 0 24 24" fill="none"
                          stroke="currentColor" stroke-width="1.8"
@@ -146,7 +135,6 @@
                     </svg>
                 </div>
             </div>
-
             <strong>@Model.PendingProposals</strong>
             <small>Awaiting client review</small>
         </div>
@@ -161,13 +149,12 @@
                 <h2>Platform Projects</h2>
                 <p>View all projects published by clients.</p>
             </div>
-
             <span>@Model.TotalProjects Projects</span>
         </div>
 
         <div class="admin-monitoring-table-wrapper">
-
             <table class="admin-monitoring-table">
+
                 <thead>
                     <tr>
                         <th>Project</th>
@@ -185,6 +172,16 @@
                     {
                         @foreach (var project in Model.Projects)
                         {
+                            var projectStatusClass = project.ProjectStatus switch
+                            {
+                                "Open" => "status-open",
+                                "Assigned" => "status-assigned",
+                                "In Progress" => "status-progress",
+                                "Completed" => "status-completed",
+                                "Cancelled" => "status-cancelled",
+                                _ => "status-default"
+                            };
+
                             <tr>
                                 <td>
                                     <strong>@project.Title</strong>
@@ -193,9 +190,7 @@
 
                                 <td>@project.OrganizationName</td>
 
-                                <td>
-                                    @project.Budget.ToString("N2")
-                                </td>
+                                <td>@project.Budget.ToString("N2")</td>
 
                                 <td>@project.PostedDate</td>
 
@@ -204,7 +199,7 @@
                                 <td>@project.ProposalCount</td>
 
                                 <td>
-                                    <span class="admin-monitoring-status">
+                                    <span class="admin-monitoring-status @projectStatusClass">
                                         @project.ProjectStatus
                                     </span>
                                 </td>
@@ -220,8 +215,8 @@
                         </tr>
                     }
                 </tbody>
-            </table>
 
+            </table>
         </div>
     </section>
 
@@ -233,13 +228,12 @@
                 <h2>Submitted Proposals</h2>
                 <p>View proposals submitted by freelancers.</p>
             </div>
-
             <span>@Model.TotalProposals Proposals</span>
         </div>
 
         <div class="admin-monitoring-table-wrapper">
-
             <table class="admin-monitoring-table">
+
                 <thead>
                     <tr>
                         <th>Proposal ID</th>
@@ -259,6 +253,15 @@
                     {
                         @foreach (var proposal in Model.Proposals)
                         {
+                            var proposalStatusClass = proposal.ProposalStatus switch
+                            {
+                                "Pending" => "status-pending",
+                                "Accepted" => "status-accepted",
+                                "Rejected" => "status-rejected",
+                                "Withdrawn" => "status-withdrawn",
+                                _ => "status-default"
+                            };
+
                             <tr>
                                 <td>#@proposal.ProposalID</td>
 
@@ -277,7 +280,7 @@
                                 <td>@proposal.SubmittedDate</td>
 
                                 <td>
-                                    <span class="admin-monitoring-status">
+                                    <span class="admin-monitoring-status @proposalStatusClass">
                                         @proposal.ProposalStatus
                                     </span>
                                 </td>
@@ -293,8 +296,8 @@
                         </tr>
                     }
                 </tbody>
-            </table>
 
+            </table>
         </div>
     </section>
 

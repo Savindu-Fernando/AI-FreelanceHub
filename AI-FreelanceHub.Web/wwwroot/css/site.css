@@ -7603,3 +7603,43 @@ body.complaint-modal-open {
 }
 
 
+/* =========================================
+   PROJECT AND PROPOSAL STATUS BADGES
+========================================= */
+
+.admin-monitoring-status.status-open,
+.admin-monitoring-status.status-accepted,
+.admin-monitoring-status.status-completed {
+    background: #ECFDF5;
+    color: #047857;
+    border-color: #A7F3D0;
+}
+
+.admin-monitoring-status.status-assigned {
+    background: #EFF6FF;
+    color: #1D4ED8;
+    border-color: #BFDBFE;
+}
+
+.admin-monitoring-status.status-progress,
+.admin-monitoring-status.status-pending {
+    background: #FFFBEB;
+    color: #B45309;
+    border-color: #FDE68A;
+}
+
+.admin-monitoring-status.status-cancelled,
+.admin-monitoring-status.status-rejected {
+    background: #FEF2F2;
+    color: #B91C1C;
+    border-color: #FECACA;
+}
+
+.admin-monitoring-status.status-withdrawn,
+.admin-monitoring-status.status-default {
+    background: #F1F5F9;
+    color: #475569;
+    border-color: #CBD5E1;
+}
+
+
