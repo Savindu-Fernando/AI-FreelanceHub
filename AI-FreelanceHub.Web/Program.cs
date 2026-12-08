@@ -1,3 +1,4 @@
+
 using AI_FreelanceHub.Web.Repositories;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using AI_FreelanceHub.Web.Data;
@@ -6,10 +7,15 @@ using Microsoft.Data.Sqlite;
 var builder = WebApplication.CreateBuilder(args);
 
 // Keep the SQLite database in the project's Database folder.
-var databaseDirectory = Path.Combine(builder.Environment.ContentRootPath, "Database");
+var databaseDirectory = Path.Combine(
+    builder.Environment.ContentRootPath,
+    "Database");
+
 Directory.CreateDirectory(databaseDirectory);
 
-var databasePath = Path.Combine(databaseDirectory, "AIFreelanceDB.db");
+var databasePath = Path.Combine(
+    databaseDirectory,
+    "AIFreelanceDB.db");
 
 var sqliteConnectionString = new SqliteConnectionStringBuilder
 {
@@ -18,21 +24,30 @@ var sqliteConnectionString = new SqliteConnectionStringBuilder
 }.ToString();
 
 // Make this connection string available to the rest of the application.
-builder.Configuration["ConnectionStrings:DefaultConnection"] = sqliteConnectionString;
+builder.Configuration["ConnectionStrings:DefaultConnection"] =
+    sqliteConnectionString;
 
 // Create and populate the database only if it has not been initialized yet.
-var schemaPath = Path.Combine(databaseDirectory, "SQL", "CreateTables_SQLite.sql");
-var sampleDataPath = Path.Combine(databaseDirectory, "SQL", "SampleData_SQLite.sql");
+var schemaPath = Path.Combine(
+    databaseDirectory,
+    "SQL",
+    "CreateTables_SQLite.sql");
+
+var sampleDataPath = Path.Combine(
+    databaseDirectory,
+    "SQL",
+    "SampleData_SQLite.sql");
 
 await DatabaseInitializer.InitializeAsync(
     sqliteConnectionString,
     schemaPath,
-    sampleDataPath
-);
+    sampleDataPath);
 
 // Create database views for new and existing databases.
 var viewsPath = Path.Combine(
-    databaseDirectory, "SQL", "CreateViews.sql");
+    databaseDirectory,
+    "SQL",
+    "CreateViews.sql");
 
 using (var connection = new SqliteConnection(sqliteConnectionString))
 {
@@ -46,39 +61,62 @@ using (var connection = new SqliteConnection(sqliteConnectionString))
 }
 
 // Install triggers for both existing and newly initialized databases.
-var triggersPath = Path.Combine(databaseDirectory, "SQL", "CreateTriggers.sql");
+var triggersPath = Path.Combine(
+    databaseDirectory,
+    "SQL",
+    "CreateTriggers.sql");
+
 using (var connection = new SqliteConnection(sqliteConnectionString))
 {
     await connection.OpenAsync();
+
     using var transaction = connection.BeginTransaction();
+
     using var command = connection.CreateCommand();
+
     command.Transaction = transaction;
+
     command.CommandText = await File.ReadAllTextAsync(triggersPath);
+
     await command.ExecuteNonQueryAsync();
+
     transaction.Commit();
 }
 
-// Install the additive completion-request table for existing and new databases.
-var workflowPath = Path.Combine(databaseDirectory, "SQL", "CreateAssignmentWorkflow.sql");
+// Install the additive completion-request table
+// for existing and new databases.
+var workflowPath = Path.Combine(
+    databaseDirectory,
+    "SQL",
+    "CreateAssignmentWorkflow.sql");
+
 using (var connection = new SqliteConnection(sqliteConnectionString))
 {
     await connection.OpenAsync();
+
     using var command = connection.CreateCommand();
+
     command.CommandText = await File.ReadAllTextAsync(workflowPath);
+
     await command.ExecuteNonQueryAsync();
 }
 
 // Add services to the container.
 builder.Services.AddRazorPages();
 
+// Register repositories.
 builder.Services.AddScoped<ProjectRepository>();
 builder.Services.AddScoped<AccountRepository>();
 builder.Services.AddScoped<ProposalRepository>();
+
+// Admin Project & Proposal Monitoring repository.
+builder.Services.AddScoped<AdminMonitoringRepository>();
+
 builder.Services.AddScoped<AssignmentRepository>();
 builder.Services.AddScoped<PaymentRepository>();
 builder.Services.AddScoped<ReviewRepository>();
-builder.Services.AddScoped<ManagerRepository>();
 
+// Configure authentication.
 builder.Services.AddAuthentication(
     CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
@@ -96,6 +134,7 @@ builder.Services.AddAuthentication(
         options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
     });
 
+// Configure authorization.
 builder.Services.AddAuthorization();
 
 var app = builder.Build();
@@ -127,13 +166,16 @@ app.Lifetime.ApplicationStarted.Register(() =>
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");
+
     app.UseHsts();
 }
 
 app.UseHttpsRedirection();
+
 app.UseRouting();
 
 app.UseAuthentication();
+
 app.UseAuthorization();
 
 app.MapStaticAssets();
@@ -146,6 +188,7 @@ app.MapRazorPages()
 app.MapGet("/", context =>
 {
     context.Response.Redirect("/Index");
+
     return Task.CompletedTask;
 });
 

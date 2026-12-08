@@ -111,28 +111,41 @@
 
                     </a>
 
-                    
                     <!-- AI Skills -->
                     <a asp-page="/Dashboard/AISkills"
                        class="sidebar-link @(currentPage == "/Dashboard/AISkills" ? "active" : "")">
+
                         <span class="nav-icon">◇</span>
                         <span>AI Skills</span>
+
                     </a>
 
                     <!-- AI Services -->
                     <a asp-page="/Dashboard/AIServices"
                        class="sidebar-link @(currentPage == "/Dashboard/AIServices" ? "active" : "")">
+
                         <span class="nav-icon">✧</span>
                         <span>AI Services</span>
+
                     </a>
 
                     <!-- Complaints & Disputes -->
                     <a asp-page="/Dashboard/ComplaintsManagement"
                        class="sidebar-link @(currentPage == "/Dashboard/ComplaintsManagement" ? "active" : "")">
+
                         <span class="nav-icon">⚑</span>
                         <span>Complaints &amp; Disputes</span>
+
                     </a>
 
+                    <!-- Project & Proposal Monitoring -->
+                    <a asp-page="/Dashboard/ProjectProposalMonitoring"
+                       class="sidebar-link @(currentPage == "/Dashboard/ProjectProposalMonitoring" ? "active" : "")">
+
+                        <span class="nav-icon">▤</span>
+                        <span>Project &amp; Proposal Monitoring</span>
+
+                    </a>
 
                     <!-- Admin Account -->
 
@@ -181,8 +194,14 @@
 
                     </a>
 
-                    
-                    <a asp-page="/Client/MyPayments" class="sidebar-link @(currentPage == "/Client/MyPayments" ? "active" : "")"><span class="nav-icon">¤</span><span>My Payments</span></a>
+                    <a asp-page="/Client/MyPayments"
+                       class="sidebar-link @(currentPage == "/Client/MyPayments" ? "active" : "")">
+
+                        <span class="nav-icon">¤</span>
+                        <span>My Payments</span>
+
+                    </a>
+
                     <!-- Post Project -->
                     <a asp-page="/Client/PostProject"
                        class="sidebar-link @(currentPage == "/Client/PostProject" ? "active" : "")">
@@ -277,19 +296,37 @@
 
                     </a>
 
-                    <a asp-page="/Freelancer/MyProposals" class="sidebar-link @(currentPage is "/Freelancer/MyProposals" or "/Freelancer/EditProposal" ? "active" : "")">
-                        <span class="nav-icon">▤</span><span>My Proposals</span>
+                    <a asp-page="/Freelancer/MyProposals"
+                       class="sidebar-link @(currentPage is "/Freelancer/MyProposals" or "/Freelancer/EditProposal" ? "active" : "")">
+
+                        <span class="nav-icon">▤</span>
+                        <span>My Proposals</span>
+
                     </a>
-                    <a asp-page="/Freelancer/MyAssignments" class="sidebar-link @(currentPage is "/Freelancer/MyAssignments" or "/Freelancer/AssignmentDetails" ? "active" : "")">
-                        <span class="nav-icon">▣</span><span>My Assignments</span>
+
+                    <a asp-page="/Freelancer/MyAssignments"
+                       class="sidebar-link @(currentPage is "/Freelancer/MyAssignments" or "/Freelancer/AssignmentDetails" ? "active" : "")">
+
+                        <span class="nav-icon">▣</span>
+                        <span>My Assignments</span>
+
                     </a>
-                    <a asp-page="/Freelancer/MyEarnings" class="sidebar-link @(currentPage == "/Freelancer/MyEarnings" ? "active" : "")"><span class="nav-icon">¤</span><span>My Earnings</span></a>
+
+                    <a asp-page="/Freelancer/MyEarnings"
+                       class="sidebar-link @(currentPage == "/Freelancer/MyEarnings" ? "active" : "")">
+
+                        <span class="nav-icon">¤</span>
+                        <span>My Earnings</span>
+
+                    </a>
+
                     <a asp-page="/Freelancer/MyReviews"
                        class="sidebar-link @(currentPage == "/Freelancer/MyReviews" ? "active" : "")">
+
                         <span class="nav-icon">★</span>
                         <span>My Reviews</span>
+
                     </a>
-                    
 
                     <!-- Marketplace -->
 

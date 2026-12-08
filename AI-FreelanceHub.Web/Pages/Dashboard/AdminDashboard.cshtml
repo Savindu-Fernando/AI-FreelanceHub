@@ -13,7 +13,7 @@
         <div>
             <span class="admin-eyebrow">ADMINISTRATION</span>
             <h1>Admin Dashboard</h1>
-            <p>Manage users, payments, complaints and AI platform services.</p>
+            <p>Manage users, projects, proposals, payments, complaints and AI platform services.</p>
         </div>
 
         <div class="admin-welcome-badge">
@@ -130,6 +130,21 @@
 
             </a>
 
+            <!-- Project & Proposal Monitoring -->
+            <a asp-page="/Dashboard/ProjectProposalMonitoring"
+               class="admin-module-card">
+
+                <div class="admin-module-icon category-icon">M</div>
+
+                <div>
+                    <h3>Project &amp; Proposal Monitoring</h3>
+                    <p>Monitor platform projects, submitted proposals and their statuses.</p>
+                </div>
+
+                <span class="admin-module-arrow">→</span>
+
+            </a>
+
             <!-- Complaints & Disputes -->
             <a asp-page="/Dashboard/ComplaintsManagement"
                class="admin-module-card">
@@ -192,5 +207,6 @@
 
         </div>
 
+    </section>
 
 </div>
