@@ -8,6 +8,7 @@
 
 <div class="admin-monitoring-page">
 
+    <!-- Page Header -->
     <div class="admin-monitoring-header">
         <div>
             <h1>Project &amp; Proposal Monitoring</h1>
@@ -19,6 +20,7 @@
         </a>
     </div>
 
+    <!-- Error Message -->
     @if (!string.IsNullOrEmpty(Model.ErrorMessage))
     {
         <div class="admin-monitoring-error">
@@ -29,34 +31,124 @@
     <!-- Statistics -->
     <div class="admin-monitoring-stats">
 
+        <!-- Total Projects -->
         <div class="admin-monitoring-stat">
-            <span>Total Projects</span>
+            <div class="admin-monitoring-stat-top">
+                <span>Total Projects</span>
+
+                <div class="monitoring-icon icon-projects">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M3 7h7l2 2h9v10H3z" />
+                        <path d="M3 7V5h7l2 2" />
+                    </svg>
+                </div>
+            </div>
+
             <strong>@Model.TotalProjects</strong>
+            <small>Projects on platform</small>
         </div>
 
+        <!-- Open Projects -->
         <div class="admin-monitoring-stat">
-            <span>Open Projects</span>
+            <div class="admin-monitoring-stat-top">
+                <span>Open Projects</span>
+
+                <div class="monitoring-icon icon-open">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M3 7h7l2 2h9v10H3z" />
+                        <path d="M16 12v5m-2.5-2.5h5" />
+                    </svg>
+                </div>
+            </div>
+
             <strong>@Model.OpenProjects</strong>
+            <small>Accepting proposals</small>
         </div>
 
+        <!-- In Progress -->
         <div class="admin-monitoring-stat">
-            <span>In Progress</span>
+            <div class="admin-monitoring-stat-top">
+                <span>In Progress</span>
+
+                <div class="monitoring-icon icon-progress">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round"
+                         aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 7v5l3 2" />
+                    </svg>
+                </div>
+            </div>
+
             <strong>@Model.InProgressProjects</strong>
+            <small>Active projects</small>
         </div>
 
+        <!-- Completed Projects -->
         <div class="admin-monitoring-stat">
-            <span>Completed Projects</span>
+            <div class="admin-monitoring-stat-top">
+                <span>Completed Projects</span>
+
+                <div class="monitoring-icon icon-completed">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="m8 12 2.5 2.5L16 9" />
+                    </svg>
+                </div>
+            </div>
+
             <strong>@Model.CompletedProjects</strong>
+            <small>Finished projects</small>
         </div>
 
+        <!-- Total Proposals -->
         <div class="admin-monitoring-stat">
-            <span>Total Proposals</span>
+            <div class="admin-monitoring-stat-top">
+                <span>Total Proposals</span>
+
+                <div class="monitoring-icon icon-proposals">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <path d="M14 2v6h6M8 13h8M8 17h8" />
+                    </svg>
+                </div>
+            </div>
+
             <strong>@Model.TotalProposals</strong>
+            <small>Submitted proposals</small>
         </div>
 
+        <!-- Pending Proposals -->
         <div class="admin-monitoring-stat">
-            <span>Pending Proposals</span>
+            <div class="admin-monitoring-stat-top">
+                <span>Pending Proposals</span>
+
+                <div class="monitoring-icon icon-pending">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round"
+                         aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 7v5l3 2" />
+                    </svg>
+                </div>
+            </div>
+
             <strong>@Model.PendingProposals</strong>
+            <small>Awaiting client review</small>
         </div>
 
     </div>

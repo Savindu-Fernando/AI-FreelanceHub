@@ -7509,3 +7509,97 @@ body.complaint-modal-open {
         flex-direction: column;
     }
 }
+
+
+
+/* =========================================
+   PROJECT MONITORING STATISTIC CARD ICONS
+========================================= */
+
+/* Statistic card hover effect */
+.admin-monitoring-stat {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .admin-monitoring-stat:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    }
+
+/* Card heading and icon alignment */
+.admin-monitoring-stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+    .admin-monitoring-stat-top span {
+        margin-bottom: 0;
+    }
+
+/* Icon container */
+.monitoring-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    font-size: 20px;
+}
+
+    /* SVG icon sizing */
+    .monitoring-icon svg {
+        width: 21px;
+        height: 21px;
+        display: block;
+    }
+
+/* Total Projects */
+.icon-projects {
+    background: #EEF2FF;
+    color: #4F46E5;
+}
+
+/* Open Projects */
+.icon-open {
+    background: #ECFDF5;
+    color: #059669;
+}
+
+/* In Progress */
+.icon-progress {
+    background: #FFF7ED;
+    color: #EA580C;
+}
+
+/* Completed Projects */
+.icon-completed {
+    background: #ECFDF5;
+    color: #059669;
+}
+
+/* Total Proposals */
+.icon-proposals {
+    background: #F5F3FF;
+    color: #7C3AED;
+}
+
+/* Pending Proposals */
+.icon-pending {
+    background: #FEF2F2;
+    color: #DC2626;
+}
+
+/* Statistic card description */
+.admin-monitoring-stat small {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
