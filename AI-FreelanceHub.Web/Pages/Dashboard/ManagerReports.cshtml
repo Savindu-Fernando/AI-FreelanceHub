@@ -1,0 +1,100 @@
+@page
+@model AI_FreelanceHub.Web.Pages.Dashboard.ManagerReportsModel
+@{
+    ViewData["Title"] = "Manager Reports";
+    Layout = "_Layout";
+    var reportTypes = new[] { ("projects", "Projects"), ("freelancers", "Freelancers"), ("clients", "Clients"), ("services", "AI Services"), ("payments", "Payments") };
+}
+
+<link rel="stylesheet" href="~/css/manager.css" asp-append-version="true" />
+
+<div class="dashboard-page manager-page">
+    <div class="welcome-section">
+        <div>
+            <span class="welcome-label">MANAGER WORKSPACE</span>
+            <h1>Platform Reports</h1>
+            <p>Generate reports, review performance and export results to CSV.</p>
+        </div>
+        <a asp-page="/Dashboard/ManagerDashboard" class="secondary-button">← Dashboard</a>
+    </div>
+
+    <nav class="manager-report-tabs" aria-label="Report type">
+        @foreach (var item in reportTypes)
+        {
+            <a asp-page="/Dashboard/ManagerReports" asp-route-type="@item.Item1"
+               class="@(Model.ReportType == item.Item1 ? "active" : "")"
+               aria-current="@(Model.ReportType == item.Item1 ? "page" : null)">@item.Item2</a>
+        }
+    </nav>
+
+    @if (Model.ErrorMessage != null)
+    {
+        <div class="manager-error" role="alert">@Model.ErrorMessage</div>
+    }
+
+    <section class="dashboard-card manager-panel">
+        <div class="manager-section-title">
+            <div>
+                <h2>@(Model.Report?.Title ?? "Report filters")</h2>
+                <p>@(Model.Report?.Description)</p>
+            </div>
+            @if (Model.Report != null)
+            {
+                <a asp-page="/Dashboard/ManagerReports" asp-page-handler="Export"
+                   asp-route-type="@Model.ReportType" asp-route-from="@Model.From" asp-route-to="@Model.To"
+                   class="primary-button">Download CSV ↓</a>
+            }
+        </div>
+        @if (Model.ReportType != "services")
+        {
+            <form method="get" class="manager-filter manager-filter-panel">
+                <input type="hidden" name="type" value="@Model.ReportType" />
+                <div><label for="from">From date</label><input id="from" name="from" type="date" value="@Model.From" /></div>
+                <div><label for="to">To date</label><input id="to" name="to" type="date" value="@Model.To" /></div>
+                <button type="submit" class="primary-button">Generate Report</button>
+                <a asp-page="/Dashboard/ManagerReports" asp-route-type="@Model.ReportType" class="secondary-button">Reset</a>
+            </form>
+        }
+        else
+        {
+            <p class="manager-note">All catalogue records are included; date filtering is not applicable.</p>
+        }
+
+        @if (Model.Report is { } report)
+        {
+            if (Model.ReportType == "payments")
+            {
+                <div class="manager-payment-summary">
+                    <div><span>Paid volume (LKR)</span><strong>@report.GrossPaid.ToString("N2")</strong></div>
+                    <div><span>Platform revenue (LKR)</span><strong>@report.Fees.ToString("N2")</strong></div>
+                    <div><span>Paid net earnings (LKR)</span><strong>@((report.GrossPaid - report.Fees).ToString("N2"))</strong></div>
+                </div>
+            }
+            <div class="manager-result-heading"><strong>@report.Rows.Count records</strong><span>@(Model.ReportType == "services" || (Model.From == null && Model.To == null) ? "All dates" : $"{Model.From ?? "Any start"} – {Model.To ?? "Any end"}")</span></div>
+            @if (report.Rows.Count == 0)
+            {
+                <div class="manager-empty"><strong>No records found.</strong><p>Try changing the date range or resetting the filters.</p></div>
+            }
+            else
+            {
+                <div class="manager-table-wrap">
+                    <table class="manager-table">
+                        <thead><tr>@foreach (var column in report.Columns) { <th scope="col">@column</th> }</tr></thead>
+                        <tbody>
+                            @foreach (var row in report.Rows)
+                            {
+                                <tr>
+                                    @foreach (var cell in row)
+                                    {
+                                        <td>@cell</td>
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        }
+    </section>
+    <p class="manager-note">Read-only reports. Payment values are simulated, not real financial transactions.</p>
+</div>

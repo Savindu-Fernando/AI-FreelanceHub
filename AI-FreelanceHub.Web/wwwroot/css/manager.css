@@ -1,0 +1,298 @@
+/* MANAGER DASHBOARD AND REPORTS */
+.manager-page .manager-section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.manager-page .manager-section-title h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 750;
+    letter-spacing: -0.35px;
+}
+
+.manager-page .manager-section-title p,
+.manager-page .manager-section-title > span,
+.manager-page .manager-note {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.manager-page .manager-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.manager-page .manager-stats .stat-card {
+    min-width: 0;
+    padding: 20px;
+}
+
+.manager-page .manager-stats h2 {
+    font-size: 24px;
+    overflow-wrap: anywhere;
+}
+
+.manager-page .manager-stats h2.manager-money {
+    font-size: clamp(16px, 1.45vw, 23px);
+    font-variant-numeric: tabular-nums;
+    color: var(--teal);
+}
+
+.manager-page .manager-panel {
+    margin-bottom: 22px;
+}
+
+.manager-page .manager-chart-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin: 20px 0 24px;
+}
+
+.manager-page .manager-chart {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 18px;
+    min-width: 0;
+}
+
+.manager-page .manager-chart h3 {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 16px;
+}
+
+.manager-page .manager-bar-row {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) minmax(36px, auto);
+    gap: 10px;
+    align-items: center;
+    font-size: 11px;
+    color: var(--muted);
+    margin: 10px 0;
+}
+
+.manager-page .manager-bar-row strong {
+    color: var(--text);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.manager-page .manager-bar-track {
+    height: 9px;
+    background: #eef2f7;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.manager-page .manager-bar {
+    height: 100%;
+    border-radius: 10px;
+    background: var(--primary);
+}
+
+.manager-page .manager-bar-revenue {
+    background: var(--teal);
+}
+
+.manager-page .manager-filter {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.manager-page .manager-filter label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.manager-page .manager-filter input:not([type="hidden"]) {
+    display: block;
+    min-height: 42px;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--text);
+    background: var(--surface);
+    font: inherit;
+}
+
+.manager-page .manager-filter-panel {
+    background: var(--background);
+    padding: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.manager-page .manager-report-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.manager-page .manager-report-tabs a {
+    background: var(--surface);
+    color: var(--muted);
+    padding: 11px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 650;
+    font-size: 13px;
+}
+
+.manager-page .manager-report-tabs a.active,
+.manager-page .manager-report-tabs a:hover {
+    background: #eef2ff;
+    color: var(--primary);
+    border-color: #c7d2fe;
+}
+
+.manager-page .manager-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.manager-page .manager-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 620px;
+    font-size: 12px;
+    margin: 0;
+}
+
+.manager-page .manager-table th,
+.manager-page .manager-table td {
+    padding: 13px 14px;
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid #e2e8f0;
+    overflow-wrap: anywhere;
+}
+
+.manager-page .manager-table thead th,
+.manager-page .manager-table tfoot th {
+    background: #f1f5f9;
+    color: #475569;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.manager-page .manager-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.manager-page .manager-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.manager-page .manager-status {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: #eef2ff;
+    color: #4338ca;
+    font-weight: 600;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.manager-page .manager-payment-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.manager-page .manager-payment-summary > div {
+    padding: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.manager-page .manager-payment-summary span,
+.manager-page .manager-payment-summary strong {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.manager-page .manager-payment-summary span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.manager-page .manager-payment-summary strong {
+    color: var(--teal);
+    font-size: 20px;
+    margin-top: 10px;
+}
+
+.manager-page .manager-result-heading {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0 12px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.manager-page .manager-empty {
+    padding: 30px 18px;
+    text-align: center;
+    color: var(--muted);
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+}
+
+.manager-page .manager-empty p {
+    margin: 8px 0 0;
+}
+
+.manager-page .manager-error {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    border-radius: 9px;
+    padding: 14px;
+    margin-bottom: 18px;
+}
+
+@media (max-width: 1250px) {
+    .manager-page .manager-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .manager-page .manager-chart-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .manager-page .manager-stats,
+    .manager-page .manager-payment-summary {
+        grid-template-columns: 1fr;
+    }
+    .manager-page .manager-filter > div {
+        width: 100%;
+    }
+    .manager-page .manager-filter input:not([type="hidden"]) {
+        width: 100%;
+    }
+}

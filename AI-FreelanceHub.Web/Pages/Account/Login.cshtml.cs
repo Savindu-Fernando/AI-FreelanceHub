@@ -212,7 +212,7 @@ namespace AI_FreelanceHub.Web.Pages.Account
 
                     "Freelancer" => RedirectToPage("/Dashboard/FreelancerDashboard"),
 
-                    "Manager" => RedirectToPage("/Index"),
+                    "Manager" => RedirectToPage("/Dashboard/ManagerDashboard"),
 
                     _ => RedirectToPage("/Index")
                 };
