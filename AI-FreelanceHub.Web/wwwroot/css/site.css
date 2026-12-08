@@ -5589,3 +5589,1699 @@ font-size:12px;
         font-size: 28px;
     }
 }
+
+
+/* =========================================================
+   ADMIN MANAGEMENT PAGES
+   AI SKILLS | AI SERVICES | COMPLAINTS & DISPUTES
+   ========================================================= */
+
+
+/* =========================================================
+   1. SHARED SKILLS AND SERVICES PAGE STYLING
+   ========================================================= */
+
+.admin-skills-page {
+    width: 100%;
+    padding: 28px;
+    color: #0F172A;
+    font-family: 'Inter', sans-serif;
+}
+
+    .admin-skills-page *,
+    .admin-complaints-page * {
+        box-sizing: border-box;
+    }
+
+    /* Page Header */
+
+    .admin-skills-page .admin-skills-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 28px;
+    }
+
+        .admin-skills-page .admin-skills-header h1 {
+            margin: 0 0 8px;
+            color: #172554;
+            font-size: 28px;
+            font-weight: 750;
+            letter-spacing: -0.7px;
+        }
+
+        .admin-skills-page .admin-skills-header p {
+            margin: 0;
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+    .admin-skills-page .admin-skills-add-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 11px 18px;
+        border: 1px solid #4F46E5;
+        border-radius: 9px;
+        background: #4F46E5;
+        color: #FFFFFF;
+        font-size: 13px;
+        font-weight: 650;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+        .admin-skills-page .admin-skills-add-btn:hover {
+            background: #4338CA;
+            transform: translateY(-1px);
+        }
+
+
+    /* Notifications */
+
+    .admin-skills-page .admin-skills-alert {
+        padding: 13px 16px;
+        margin-bottom: 20px;
+        border-radius: 9px;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+        .admin-skills-page .admin-skills-alert.success {
+            border: 1px solid #A7F3D0;
+            background: #ECFDF5;
+            color: #047857;
+        }
+
+        .admin-skills-page .admin-skills-alert.error {
+            border: 1px solid #FECACA;
+            background: #FEF2F2;
+            color: #B91C1C;
+        }
+
+
+    /* Statistics */
+
+    .admin-skills-page .admin-skills-stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+        margin-bottom: 26px;
+    }
+
+    .admin-skills-page .admin-skills-stat-card {
+        min-width: 0;
+        padding: 21px;
+        border: 1px solid #E2E8F0;
+        border-radius: 13px;
+        background: #FFFFFF;
+        box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .admin-skills-page .admin-skills-stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(15, 23, 42, 0.07);
+        }
+
+        .admin-skills-page .admin-skills-stat-card .stat-label {
+            display: block;
+            margin-bottom: 13px;
+            color: #64748B;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .admin-skills-page .admin-skills-stat-card strong {
+            display: block;
+            margin-bottom: 7px;
+            color: #172554;
+            font-size: 29px;
+            font-weight: 750;
+            line-height: 1.2;
+        }
+
+        .admin-skills-page .admin-skills-stat-card .stat-description {
+            display: block;
+            color: #94A3B8;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+
+    /* Main Content Container */
+
+    .admin-skills-page .admin-skills-content {
+        overflow: hidden;
+        border: 1px solid #E2E8F0;
+        border-radius: 13px;
+        background: #FFFFFF;
+        box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+    }
+
+    .admin-skills-page .admin-skills-content-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 22px 23px;
+        border-bottom: 1px solid #E2E8F0;
+    }
+
+        .admin-skills-page .admin-skills-content-header h2 {
+            margin: 0;
+            color: #172554;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+
+    /* Search and Filters */
+
+    .admin-skills-page .admin-skills-filter-form {
+        display: flex;
+        align-items: end;
+        flex-wrap: wrap;
+        gap: 13px;
+        padding: 20px 23px;
+        border-bottom: 1px solid #E2E8F0;
+        background: #F8FAFC;
+    }
+
+    .admin-skills-page .admin-skills-search,
+    .admin-skills-page .admin-skills-category-filter {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .admin-skills-page .admin-skills-search {
+        flex: 1;
+        min-width: 210px;
+    }
+
+    .admin-skills-page .admin-skills-category-filter {
+        min-width: 180px;
+    }
+
+        .admin-skills-page .admin-skills-search label,
+        .admin-skills-page .admin-skills-category-filter label {
+            color: #475569;
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        .admin-skills-page .admin-skills-search input,
+        .admin-skills-page .admin-skills-category-filter select {
+            width: 100%;
+            min-height: 42px;
+            padding: 10px 12px;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            outline: none;
+            background: #FFFFFF;
+            color: #0F172A;
+            font-family: inherit;
+            font-size: 13px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+            .admin-skills-page .admin-skills-search input:focus,
+            .admin-skills-page .admin-skills-category-filter select:focus {
+                border-color: #4F46E5;
+                box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+            }
+
+    .admin-skills-page .admin-skills-filter-btn,
+    .admin-skills-page .admin-skills-reset-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        padding: 10px 17px;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 650;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .admin-skills-page .admin-skills-filter-btn {
+        border: 1px solid #4F46E5;
+        background: #4F46E5;
+        color: #FFFFFF;
+    }
+
+        .admin-skills-page .admin-skills-filter-btn:hover {
+            background: #4338CA;
+        }
+
+    .admin-skills-page .admin-skills-reset-btn {
+        border: 1px solid #CBD5E1;
+        background: #FFFFFF;
+        color: #475569;
+    }
+
+        .admin-skills-page .admin-skills-reset-btn:hover {
+            border-color: #94A3B8;
+            background: #F1F5F9;
+        }
+
+
+    /* Table */
+
+    .admin-skills-page .admin-skills-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .admin-skills-page .admin-skills-table {
+        width: 100%;
+        min-width: 650px;
+        border-collapse: collapse;
+        text-align: left;
+    }
+
+        .admin-skills-page .admin-skills-table thead {
+            background: #F8FAFC;
+        }
+
+        .admin-skills-page .admin-skills-table th {
+            padding: 15px 20px;
+            border-bottom: 1px solid #E2E8F0;
+            color: #64748B;
+            font-size: 10px;
+            font-weight: 750;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .admin-skills-page .admin-skills-table td {
+            padding: 16px 20px;
+            border-bottom: 1px solid #F1F5F9;
+            color: #475569;
+            font-size: 12px;
+            vertical-align: middle;
+        }
+
+        .admin-skills-page .admin-skills-table tbody tr {
+            transition: background 0.15s ease;
+        }
+
+            .admin-skills-page .admin-skills-table tbody tr:hover {
+                background: #F8FAFC;
+            }
+
+            .admin-skills-page .admin-skills-table tbody tr:last-child td {
+                border-bottom: none;
+            }
+
+    .admin-skills-page .admin-skill-name {
+        color: #172554;
+        font-weight: 700;
+    }
+
+    .admin-skills-page .admin-skill-id {
+        color: #94A3B8;
+        font-size: 11px;
+    }
+
+    .admin-skills-page .admin-skill-category {
+        display: inline-flex;
+        align-items: center;
+        padding: 5px 10px;
+        border: 1px solid #C7D2FE;
+        border-radius: 20px;
+        background: #EEF2FF;
+        color: #4338CA;
+        font-size: 10px;
+        font-weight: 650;
+    }
+
+
+/* Services-specific table fields */
+
+.admin-services-page .service-description {
+    display: block;
+    max-width: 260px;
+    color: #64748B;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.admin-services-page .service-base-price {
+    color: #0F766E;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+
+/* Action Buttons */
+
+.admin-skills-page .admin-skill-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.admin-skills-page .admin-skill-edit-btn,
+.admin-skills-page .admin-skill-delete-btn,
+.admin-services-page .service-edit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    padding: 7px 11px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.admin-skills-page .admin-skill-edit-btn,
+.admin-services-page .service-edit-btn {
+    border: 1px solid #C7D2FE;
+    background: #EEF2FF;
+    color: #4338CA;
+}
+
+    .admin-skills-page .admin-skill-edit-btn:hover,
+    .admin-services-page .service-edit-btn:hover {
+        border-color: #4F46E5;
+        background: #4F46E5;
+        color: #FFFFFF;
+    }
+
+.admin-skills-page .admin-skill-delete-btn {
+    border: 1px solid #FECACA;
+    background: #FEF2F2;
+    color: #DC2626;
+}
+
+    .admin-skills-page .admin-skill-delete-btn:hover {
+        border-color: #DC2626;
+        background: #DC2626;
+        color: #FFFFFF;
+    }
+
+.admin-skills-page button:disabled,
+.admin-services-page button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+
+/* Empty State and Footer */
+
+.admin-skills-page .admin-skills-empty {
+    padding: 45px 20px;
+    color: #94A3B8;
+    text-align: center;
+    font-size: 13px;
+}
+
+.admin-skills-page .admin-skills-table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 22px;
+    border-top: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    color: #64748B;
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   2. SKILLS AND SERVICES MODALS
+   ========================================================= */
+
+.admin-skills-page .admin-skill-modal {
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.62);
+    backdrop-filter: blur(3px);
+}
+
+    .admin-skills-page .admin-skill-modal.active {
+        display: flex;
+    }
+
+.admin-skills-page .admin-skill-modal-content {
+    width: 100%;
+    max-width: 510px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border: 1px solid #E2E8F0;
+    border-radius: 15px;
+    background: #FFFFFF;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.22);
+    animation: adminModalAppear 0.2s ease;
+}
+
+@keyframes adminModalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.admin-skills-page .admin-skill-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 21px 23px;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+    .admin-skills-page .admin-skill-modal-header h2 {
+        margin: 0;
+        color: #172554;
+        font-size: 18px;
+        font-weight: 750;
+    }
+
+.admin-skills-page .admin-skill-modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 33px;
+    height: 33px;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    background: #F8FAFC;
+    color: #64748B;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+    .admin-skills-page .admin-skill-modal-close:hover {
+        background: #FEE2E2;
+        color: #DC2626;
+    }
+
+.admin-skills-page .admin-skill-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 0 23px;
+    margin-top: 19px;
+}
+
+    .admin-skills-page .admin-skill-form-group label {
+        color: #334155;
+        font-size: 12px;
+        font-weight: 650;
+    }
+
+    .admin-skills-page .admin-skill-form-group input,
+    .admin-skills-page .admin-skill-form-group select,
+    .admin-skills-page .admin-skill-form-group textarea {
+        width: 100%;
+        min-height: 42px;
+        padding: 11px 12px;
+        border: 1px solid #CBD5E1;
+        border-radius: 8px;
+        outline: none;
+        background: #FFFFFF;
+        color: #0F172A;
+        font-family: inherit;
+        font-size: 13px;
+    }
+
+    .admin-skills-page .admin-skill-form-group textarea {
+        min-height: 95px;
+        resize: vertical;
+    }
+
+        .admin-skills-page .admin-skill-form-group input:focus,
+        .admin-skills-page .admin-skill-form-group select:focus,
+        .admin-skills-page .admin-skill-form-group textarea:focus {
+            border-color: #4F46E5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+        }
+
+    .admin-skills-page .admin-skill-form-group small {
+        color: #94A3B8;
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+.admin-skills-page .admin-skill-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 23px;
+    margin-top: 5px;
+}
+
+.admin-skills-page .admin-skill-cancel-btn,
+.admin-skills-page .admin-skill-save-btn {
+    min-height: 39px;
+    padding: 9px 17px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.admin-skills-page .admin-skill-cancel-btn {
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #475569;
+}
+
+    .admin-skills-page .admin-skill-cancel-btn:hover {
+        background: #F1F5F9;
+    }
+
+.admin-skills-page .admin-skill-save-btn {
+    border: 1px solid #4F46E5;
+    background: #4F46E5;
+    color: #FFFFFF;
+}
+
+    .admin-skills-page .admin-skill-save-btn:hover {
+        background: #4338CA;
+    }
+
+
+/* =========================================================
+   3. COMPLAINTS AND DISPUTES PAGE
+   ========================================================= */
+
+.admin-complaints-page {
+    width: 100%;
+    padding: 28px;
+    color: #0F172A;
+    font-family: 'Inter', sans-serif;
+}
+
+
+    /* Header */
+
+    .admin-complaints-page .admin-complaints-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 27px;
+    }
+
+    .admin-complaints-page .admin-eyebrow {
+        display: inline-block;
+        margin-bottom: 9px;
+        color: #4F46E5;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.4px;
+    }
+
+    .admin-complaints-page .admin-complaints-header h1 {
+        margin: 0 0 8px;
+        color: #172554;
+        font-size: 28px;
+        font-weight: 750;
+        letter-spacing: -0.7px;
+    }
+
+    .admin-complaints-page .admin-complaints-header p {
+        margin: 0;
+        color: #64748B;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .admin-complaints-page .admin-complaints-header-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 10px 14px;
+        border: 1px solid #99F6E4;
+        border-radius: 30px;
+        background: #F0FDFA;
+        color: #0F766E;
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .admin-complaints-page .admin-status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #0D9488;
+        box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.12);
+    }
+
+
+    /* Alerts */
+
+    .admin-complaints-page .complaint-alert {
+        padding: 14px 16px;
+        margin-bottom: 18px;
+        border: 1px solid transparent;
+        border-radius: 9px;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .admin-complaints-page .complaint-alert-success {
+        border-color: #A7F3D0;
+        background: #ECFDF5;
+        color: #047857;
+    }
+
+    .admin-complaints-page .complaint-alert-error {
+        border-color: #FECACA;
+        background: #FEF2F2;
+        color: #B91C1C;
+    }
+
+    .admin-complaints-page .complaint-alert p {
+        margin: 5px 0 0;
+    }
+
+
+    /* Statistics */
+
+    .admin-complaints-page .complaint-statistics {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 15px;
+        margin-bottom: 26px;
+    }
+
+    .admin-complaints-page .complaint-stat-card {
+        min-width: 0;
+        padding: 19px;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+        background: #FFFFFF;
+        box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .admin-complaints-page .complaint-stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(15, 23, 42, 0.07);
+        }
+
+    .admin-complaints-page .complaint-stat-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 17px;
+    }
+
+        .admin-complaints-page .complaint-stat-top > span:first-child {
+            color: #64748B;
+            font-size: 11px;
+            font-weight: 650;
+        }
+
+    .admin-complaints-page .complaint-stat-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        font-size: 14px;
+        font-weight: 800;
+    }
+
+        .admin-complaints-page .complaint-stat-icon.total {
+            background: #EEF2FF;
+            color: #4F46E5;
+        }
+
+        .admin-complaints-page .complaint-stat-icon.open {
+            background: #FEF2F2;
+            color: #DC2626;
+        }
+
+        .admin-complaints-page .complaint-stat-icon.review {
+            background: #FFF7ED;
+            color: #D97706;
+        }
+
+        .admin-complaints-page .complaint-stat-icon.resolved {
+            background: #ECFDF5;
+            color: #059669;
+        }
+
+        .admin-complaints-page .complaint-stat-icon.dismissed {
+            background: #F1F5F9;
+            color: #64748B;
+        }
+
+    .admin-complaints-page .complaint-stat-card h3 {
+        margin: 0 0 7px;
+        color: #172554;
+        font-size: 27px;
+        font-weight: 750;
+        line-height: 1.2;
+    }
+
+    .admin-complaints-page .complaint-stat-card p {
+        margin: 0;
+        color: #94A3B8;
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+
+    /* Complaint Management Section */
+
+    .admin-complaints-page .complaint-management-section {
+        overflow: hidden;
+        border: 1px solid #E2E8F0;
+        border-radius: 13px;
+        background: #FFFFFF;
+        box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+    }
+
+    .admin-complaints-page .complaint-section-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 22px 23px;
+        border-bottom: 1px solid #E2E8F0;
+    }
+
+        .admin-complaints-page .complaint-section-heading h2 {
+            margin: 0 0 6px;
+            color: #172554;
+            font-size: 17px;
+            font-weight: 750;
+        }
+
+        .admin-complaints-page .complaint-section-heading p {
+            margin: 0;
+            color: #64748B;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+    .admin-complaints-page .complaint-record-count {
+        flex-shrink: 0;
+        padding: 7px 11px;
+        border: 1px solid #C7D2FE;
+        border-radius: 20px;
+        background: #EEF2FF;
+        color: #4338CA;
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+
+    /* Search and Filters */
+
+    .admin-complaints-page .complaint-filter-form {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 11px;
+        padding: 18px 22px;
+        border-bottom: 1px solid #E2E8F0;
+        background: #F8FAFC;
+    }
+
+    .admin-complaints-page .complaint-search-box {
+        position: relative;
+        display: flex;
+        flex: 1;
+        min-width: 220px;
+    }
+
+    .admin-complaints-page .complaint-search-icon {
+        position: absolute;
+        top: 50%;
+        left: 13px;
+        color: #94A3B8;
+        font-size: 19px;
+        transform: translateY(-50%);
+        pointer-events: none;
+    }
+
+    .admin-complaints-page .complaint-search-box input,
+    .admin-complaints-page .complaint-status-filter select {
+        width: 100%;
+        min-height: 42px;
+        padding: 10px 12px;
+        border: 1px solid #CBD5E1;
+        border-radius: 8px;
+        outline: none;
+        background: #FFFFFF;
+        color: #0F172A;
+        font-family: inherit;
+        font-size: 11px;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .admin-complaints-page .complaint-search-box input {
+        padding-left: 39px;
+    }
+
+        .admin-complaints-page .complaint-search-box input:focus,
+        .admin-complaints-page .complaint-status-filter select:focus {
+            border-color: #4F46E5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+        }
+
+    .admin-complaints-page .complaint-status-filter {
+        min-width: 155px;
+    }
+
+    .admin-complaints-page .complaint-filter-button,
+    .admin-complaints-page .complaint-reset-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        padding: 10px 16px;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 11px;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .admin-complaints-page .complaint-filter-button {
+        border: 1px solid #4F46E5;
+        background: #4F46E5;
+        color: #FFFFFF;
+    }
+
+        .admin-complaints-page .complaint-filter-button:hover {
+            background: #4338CA;
+        }
+
+    .admin-complaints-page .complaint-reset-button {
+        border: 1px solid #CBD5E1;
+        background: #FFFFFF;
+        color: #475569;
+    }
+
+        .admin-complaints-page .complaint-reset-button:hover {
+            background: #F1F5F9;
+        }
+
+
+    /* Complaints Table */
+
+    .admin-complaints-page .complaint-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .admin-complaints-page .complaint-table {
+        width: 100%;
+        min-width: 850px;
+        border-collapse: collapse;
+        text-align: left;
+    }
+
+        .admin-complaints-page .complaint-table thead {
+            background: #F8FAFC;
+        }
+
+        .admin-complaints-page .complaint-table th {
+            padding: 15px 17px;
+            border-bottom: 1px solid #E2E8F0;
+            color: #64748B;
+            font-size: 10px;
+            font-weight: 750;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .admin-complaints-page .complaint-table td {
+            padding: 16px 17px;
+            border-bottom: 1px solid #F1F5F9;
+            color: #475569;
+            font-size: 11px;
+            vertical-align: middle;
+        }
+
+        .admin-complaints-page .complaint-table tbody tr {
+            transition: background 0.15s ease;
+        }
+
+            .admin-complaints-page .complaint-table tbody tr:hover {
+                background: #F8FAFC;
+            }
+
+            .admin-complaints-page .complaint-table tbody tr:last-child td {
+                border-bottom: none;
+            }
+
+    .admin-complaints-page .complaint-id {
+        margin-bottom: 5px;
+        color: #172554;
+        font-size: 12px;
+        font-weight: 750;
+    }
+
+    .admin-complaints-page .complaint-assignment-reference {
+        color: #94A3B8;
+        font-size: 10px;
+    }
+
+    .admin-complaints-page .complaint-person-name,
+    .admin-complaints-page .complaint-project-name {
+        color: #172554;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .admin-complaints-page .complaint-person-type {
+        display: inline-block;
+        margin-top: 5px;
+        color: #64748B;
+        font-size: 10px;
+    }
+
+    .admin-complaints-page .complaint-date {
+        color: #64748B;
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+
+    /* Complaint Status Badges */
+
+    .admin-complaints-page .complaint-status {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px 10px;
+        border: 1px solid transparent;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .admin-complaints-page .complaint-status-open {
+        border-color: #FECACA;
+        background: #FEF2F2;
+        color: #B91C1C;
+    }
+
+    .admin-complaints-page .complaint-status-under-review {
+        border-color: #FED7AA;
+        background: #FFF7ED;
+        color: #C2410C;
+    }
+
+    .admin-complaints-page .complaint-status-resolved {
+        border-color: #A7F3D0;
+        background: #ECFDF5;
+        color: #047857;
+    }
+
+    .admin-complaints-page .complaint-status-dismissed {
+        border-color: #CBD5E1;
+        background: #F1F5F9;
+        color: #475569;
+    }
+
+
+    /* Manage Button */
+
+    .admin-complaints-page .complaint-manage-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 33px;
+        padding: 7px 12px;
+        border: 1px solid #C7D2FE;
+        border-radius: 7px;
+        background: #EEF2FF;
+        color: #4338CA;
+        font-family: inherit;
+        font-size: 10px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+        .admin-complaints-page .complaint-manage-button:hover {
+            border-color: #4F46E5;
+            background: #4F46E5;
+            color: #FFFFFF;
+        }
+
+        .admin-complaints-page .complaint-manage-button span {
+            font-size: 14px;
+        }
+
+
+    /* Empty State */
+
+    .admin-complaints-page .complaint-empty-state {
+        padding: 45px 20px;
+        text-align: center;
+    }
+
+    .admin-complaints-page .complaint-empty-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        margin: 0 auto 13px;
+        border-radius: 50%;
+        background: #EEF2FF;
+        color: #4F46E5;
+        font-size: 18px;
+        font-weight: 750;
+    }
+
+    .admin-complaints-page .complaint-empty-state h3 {
+        margin: 0 0 7px;
+        color: #172554;
+        font-size: 14px;
+        font-weight: 750;
+    }
+
+    .admin-complaints-page .complaint-empty-state p {
+        margin: 0;
+        color: #94A3B8;
+        font-size: 11px;
+    }
+
+
+    /* =========================================================
+   4. COMPLAINT DETAILS AND MANAGEMENT MODAL
+   ========================================================= */
+
+    /* Hidden attribute must remain respected */
+
+    .admin-complaints-page .complaint-modal-overlay[hidden] {
+        display: none !important;
+    }
+
+    .admin-complaints-page .complaint-modal-overlay:not([hidden]) {
+        position: fixed;
+        z-index: 10000;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow-y: auto;
+        padding: 22px;
+        background: rgba(15, 23, 42, 0.68);
+        backdrop-filter: blur(4px);
+    }
+
+body.complaint-modal-open {
+    overflow: hidden;
+}
+
+.admin-complaints-page .complaint-modal {
+    width: 100%;
+    max-width: 650px;
+    max-height: 92vh;
+    overflow-y: auto;
+    border: 1px solid #E2E8F0;
+    border-radius: 15px;
+    background: #FFFFFF;
+    box-shadow: 0 25px 70px rgba(15, 23, 42, 0.25);
+    animation: adminModalAppear 0.2s ease;
+}
+
+
+/* Modal Header */
+
+.admin-complaints-page .complaint-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 22px 25px;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+    .admin-complaints-page .complaint-modal-header h2 {
+        margin: 0 0 6px;
+        color: #172554;
+        font-size: 19px;
+        font-weight: 750;
+    }
+
+    .admin-complaints-page .complaint-modal-header p {
+        margin: 0;
+        color: #64748B;
+        font-size: 11px;
+    }
+
+.admin-complaints-page .complaint-modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 35px;
+    height: 35px;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    background: #F8FAFC;
+    color: #64748B;
+    font-size: 22px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+    .admin-complaints-page .complaint-modal-close:hover {
+        border-color: #FECACA;
+        background: #FEF2F2;
+        color: #DC2626;
+    }
+
+
+/* Modal Body */
+
+.admin-complaints-page .complaint-modal-body {
+    padding: 23px 25px;
+}
+
+.admin-complaints-page .complaint-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.admin-complaints-page .complaint-detail-item {
+    min-width: 0;
+    padding: 13px 14px;
+    border: 1px solid #E2E8F0;
+    border-radius: 9px;
+    background: #F8FAFC;
+}
+
+    .admin-complaints-page .complaint-detail-item > span {
+        display: block;
+        margin-bottom: 7px;
+        color: #64748B;
+        font-size: 10px;
+        font-weight: 650;
+    }
+
+    .admin-complaints-page .complaint-detail-item strong {
+        display: block;
+        overflow-wrap: anywhere;
+        color: #172554;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1.6;
+    }
+
+    .admin-complaints-page .complaint-detail-item p {
+        margin: 0;
+        color: #475569;
+        font-size: 12px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+
+.admin-complaints-page .complaint-detail-full {
+    grid-column: 1 / -1;
+}
+
+.admin-complaints-page .complaint-modal-divider {
+    height: 1px;
+    margin: 23px 0;
+    background: #E2E8F0;
+}
+
+
+/* Manage Complaint Form */
+
+.admin-complaints-page .complaint-form-heading {
+    margin-bottom: 19px;
+}
+
+    .admin-complaints-page .complaint-form-heading h3 {
+        margin: 0 0 6px;
+        color: #172554;
+        font-size: 15px;
+        font-weight: 750;
+    }
+
+    .admin-complaints-page .complaint-form-heading p {
+        margin: 0;
+        color: #64748B;
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+.admin-complaints-page .complaint-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+    .admin-complaints-page .complaint-form-group label {
+        color: #334155;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .admin-complaints-page .complaint-form-group select,
+    .admin-complaints-page .complaint-form-group textarea {
+        width: 100%;
+        padding: 11px 12px;
+        border: 1px solid #CBD5E1;
+        border-radius: 8px;
+        outline: none;
+        background: #FFFFFF;
+        color: #0F172A;
+        font-family: inherit;
+        font-size: 12px;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .admin-complaints-page .complaint-form-group select {
+        min-height: 42px;
+    }
+
+    .admin-complaints-page .complaint-form-group textarea {
+        min-height: 110px;
+        resize: vertical;
+        line-height: 1.6;
+    }
+
+        .admin-complaints-page .complaint-form-group select:focus,
+        .admin-complaints-page .complaint-form-group textarea:focus {
+            border-color: #4F46E5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+        }
+
+    .admin-complaints-page .complaint-form-group small {
+        color: #94A3B8;
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+
+/* Modal Footer */
+
+.admin-complaints-page .complaint-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 18px;
+    border-top: 1px solid #E2E8F0;
+}
+
+.admin-complaints-page .complaint-cancel-button,
+.admin-complaints-page .complaint-save-button {
+    min-height: 39px;
+    padding: 9px 17px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.admin-complaints-page .complaint-cancel-button {
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #475569;
+}
+
+    .admin-complaints-page .complaint-cancel-button:hover {
+        background: #F1F5F9;
+    }
+
+.admin-complaints-page .complaint-save-button {
+    border: 1px solid #4F46E5;
+    background: #4F46E5;
+    color: #FFFFFF;
+}
+
+    .admin-complaints-page .complaint-save-button:hover {
+        background: #4338CA;
+    }
+
+
+/* =========================================================
+   5. RESPONSIVE DESIGN
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    .admin-complaints-page .complaint-statistics {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .admin-skills-page .admin-skills-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+
+    .admin-skills-page,
+    .admin-complaints-page {
+        padding: 20px 15px;
+    }
+
+        .admin-skills-page .admin-skills-header,
+        .admin-complaints-page .admin-complaints-header {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+            .admin-skills-page .admin-skills-header h1,
+            .admin-complaints-page .admin-complaints-header h1 {
+                font-size: 23px;
+            }
+
+        .admin-complaints-page .complaint-statistics {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .admin-skills-page .admin-skills-filter-form,
+        .admin-complaints-page .complaint-filter-form {
+            align-items: stretch;
+            flex-direction: column;
+        }
+
+        .admin-skills-page .admin-skills-search,
+        .admin-skills-page .admin-skills-category-filter,
+        .admin-complaints-page .complaint-search-box,
+        .admin-complaints-page .complaint-status-filter {
+            width: 100%;
+            min-width: 0;
+        }
+
+        .admin-skills-page .admin-skills-filter-btn,
+        .admin-skills-page .admin-skills-reset-btn,
+        .admin-complaints-page .complaint-filter-button,
+        .admin-complaints-page .complaint-reset-button {
+            width: 100%;
+        }
+
+        .admin-skills-page .admin-skills-content-header,
+        .admin-complaints-page .complaint-section-heading {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+}
+
+@media (max-width: 480px) {
+
+    .admin-skills-page .admin-skills-stats,
+    .admin-complaints-page .complaint-statistics {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-skills-page .admin-skills-stat-card,
+    .admin-complaints-page .complaint-stat-card {
+        padding: 17px;
+    }
+
+    .admin-skills-page .admin-skill-modal {
+        padding: 10px;
+    }
+
+    .admin-skills-page .admin-skill-modal-content {
+        max-height: 95vh;
+    }
+
+    .admin-complaints-page .complaint-modal-overlay:not([hidden]) {
+        align-items: flex-start;
+        padding: 10px;
+    }
+
+    .admin-complaints-page .complaint-modal {
+        max-height: 96vh;
+    }
+
+    .admin-complaints-page .complaint-modal-header,
+    .admin-complaints-page .complaint-modal-body {
+        padding: 17px;
+    }
+
+    .admin-complaints-page .complaint-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-complaints-page .complaint-detail-full {
+        grid-column: auto;
+    }
+}
+
+
+/* =========================================================
+   FIX: AI SKILLS AND AI SERVICES MODALS
+   Modals are outside the main page wrapper in Razor markup.
+   ========================================================= */
+
+/* Modal overlay */
+
+#skillModal.admin-skill-modal,
+#serviceModal.admin-skill-modal {
+    position: fixed;
+    z-index: 99999;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(4px);
+}
+
+    /* Show modal when JavaScript adds active */
+
+    #skillModal.admin-skill-modal.active,
+    #serviceModal.admin-skill-modal.active {
+        display: flex;
+    }
+
+/* Modal content */
+
+#skillModal .admin-skill-modal-content,
+#serviceModal .admin-skill-modal-content {
+    width: 100%;
+    max-width: 510px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border: 1px solid #E2E8F0;
+    border-radius: 15px;
+    background: #FFFFFF;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.22);
+    animation: adminModalAppear 0.2s ease;
+}
+
+/* Modal heading */
+
+#skillModal .admin-skill-modal-header,
+#serviceModal .admin-skill-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 22px 23px;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+    #skillModal .admin-skill-modal-header h2,
+    #serviceModal .admin-skill-modal-header h2 {
+        margin: 0 0 7px;
+        color: #172554;
+        font-size: 19px;
+        font-weight: 750;
+    }
+
+    #skillModal .admin-skill-modal-header p,
+    #serviceModal .admin-skill-modal-header p {
+        margin: 0;
+        color: #64748B;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+/* Close button */
+
+#skillModal .admin-skill-modal-close,
+#serviceModal .admin-skill-modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 35px;
+    height: 35px;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    background: #F8FAFC;
+    color: #64748B;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+    #skillModal .admin-skill-modal-close:hover,
+    #serviceModal .admin-skill-modal-close:hover {
+        background: #FEF2F2;
+        color: #DC2626;
+    }
+
+/* Form fields */
+
+#skillModal .admin-skill-form-group,
+#serviceModal .admin-skill-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 23px;
+    margin-top: 20px;
+}
+
+    #skillModal .admin-skill-form-group label,
+    #serviceModal .admin-skill-form-group label {
+        color: #334155;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    #skillModal .admin-skill-form-group input,
+    #skillModal .admin-skill-form-group select,
+    #skillModal .admin-skill-form-group textarea,
+    #serviceModal .admin-skill-form-group input,
+    #serviceModal .admin-skill-form-group select,
+    #serviceModal .admin-skill-form-group textarea {
+        width: 100%;
+        min-height: 43px;
+        padding: 11px 12px;
+        border: 1px solid #CBD5E1;
+        border-radius: 8px;
+        outline: none;
+        background: #FFFFFF;
+        color: #0F172A;
+        font-family: inherit;
+        font-size: 13px;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #skillModal .admin-skill-form-group textarea,
+    #serviceModal .admin-skill-form-group textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+        #skillModal .admin-skill-form-group input:focus,
+        #skillModal .admin-skill-form-group select:focus,
+        #skillModal .admin-skill-form-group textarea:focus,
+        #serviceModal .admin-skill-form-group input:focus,
+        #serviceModal .admin-skill-form-group select:focus,
+        #serviceModal .admin-skill-form-group textarea:focus {
+            border-color: #4F46E5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+        }
+
+    #skillModal .admin-skill-form-group small,
+    #serviceModal .admin-skill-form-group small {
+        color: #94A3B8;
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+/* Modal action buttons */
+
+#skillModal .admin-skill-modal-actions,
+#serviceModal .admin-skill-modal-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 23px;
+    margin-top: 5px;
+}
+
+#skillModal .admin-skill-cancel-btn,
+#serviceModal .admin-skill-cancel-btn,
+#skillModal .admin-skill-save-btn,
+#serviceModal .admin-skill-save-btn {
+    min-height: 40px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#skillModal .admin-skill-cancel-btn,
+#serviceModal .admin-skill-cancel-btn {
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #475569;
+}
+
+    #skillModal .admin-skill-cancel-btn:hover,
+    #serviceModal .admin-skill-cancel-btn:hover {
+        background: #F1F5F9;
+    }
+
+#skillModal .admin-skill-save-btn,
+#serviceModal .admin-skill-save-btn {
+    border: 1px solid #4F46E5;
+    background: #4F46E5;
+    color: #FFFFFF;
+}
+
+    #skillModal .admin-skill-save-btn:hover,
+    #serviceModal .admin-skill-save-btn:hover {
+        background: #4338CA;
+    }
+
+@media (max-width: 480px) {
+    #skillModal.admin-skill-modal,
+    #serviceModal.admin-skill-modal {
+        padding: 10px;
+    }
+
+    #skillModal .admin-skill-modal-content,
+    #serviceModal .admin-skill-modal-content {
+        max-height: 95vh;
+    }
+}
