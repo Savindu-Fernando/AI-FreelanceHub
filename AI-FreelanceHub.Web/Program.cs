@@ -1,4 +1,3 @@
-
 using AI_FreelanceHub.Web.Repositories;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using AI_FreelanceHub.Web.Data;
@@ -108,13 +107,15 @@ builder.Services.AddRazorPages();
 builder.Services.AddScoped<ProjectRepository>();
 builder.Services.AddScoped<AccountRepository>();
 builder.Services.AddScoped<ProposalRepository>();
+builder.Services.AddScoped<AssignmentRepository>();
+builder.Services.AddScoped<PaymentRepository>();
+builder.Services.AddScoped<ReviewRepository>();
 
 // Admin Project & Proposal Monitoring repository.
 builder.Services.AddScoped<AdminMonitoringRepository>();
 
-builder.Services.AddScoped<AssignmentRepository>();
-builder.Services.AddScoped<PaymentRepository>();
-builder.Services.AddScoped<ReviewRepository>();
+// Manager Dashboard repository.
+builder.Services.AddScoped<ManagerRepository>();
 
 // Configure authentication.
 builder.Services.AddAuthentication(
