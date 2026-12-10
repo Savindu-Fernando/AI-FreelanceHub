@@ -1,0 +1,63 @@
+@page
+@model AI_FreelanceHub.Web.Pages.Freelancer.AssignmentDetailsModel
+@{ ViewData["Title"]="Assignment Details"; }
+<div class="account-profile-page assignment-page"><a asp-page="/Freelancer/MyAssignments" class="section-link">&larr; Back to My Assignments</a><section class="welcome-section assignment-detail-heading"><div><span class="welcome-label">FREELANCER WORKSPACE</span><h1>Assignment Details</h1><p>Review your contract and manage project progress.</p></div></section>
+@if (TempData["SuccessMessage"] is string success) { <div class="project-success-message" role="status">@success</div> }
+@if (TempData["ErrorMessage"] is string error) { <div class="project-error-message" role="alert">@error</div> }
+@if (Model.ErrorMessage != null) { <div class="project-error-message" role="alert">@Model.ErrorMessage</div> }
+
+@if(Model.Item is { } a) {
+<partial name="_AssignmentSummary" model="a" />
+<section class="dashboard-card assignment-detail-card"><div class="card-heading"><div><h3>Project Progress</h3><p>Manage your current assignment.</p></div></div>
+
+@{
+    var stages = new[]
+    {
+        "Assigned",
+        "In Progress",
+        "Awaiting Review",
+        "Completed"
+    };
+
+    int currentStage = Array.IndexOf(stages, a.DisplayStatus);
+}
+
+@if (currentStage >= 0)
+{
+    <div class="assignment-progress">
+        @for (int i = 0; i < stages.Length; i++)
+        {
+            var stepClass = i < currentStage
+                ? "is-completed"
+                : i == currentStage
+                    ? "is-current"
+                    : "";
+
+            <div class="assignment-progress-step @stepClass">
+                <div class="assignment-step-circle">
+                    @if (i < currentStage || currentStage == 3)
+                    {
+                        <span>✓</span>
+                    }
+                    else
+                    {
+                        <span>@(i + 1)</span>
+                    }
+                </div>
+
+                <span class="assignment-step-label">
+                    @stages[i]
+                </span>
+            </div>
+        }
+    </div>
+}
+
+@if(a.CanStart) { <p class="assignment-copy">Start work when you are ready. The project will move to In Progress.</p><form method="post" asp-page-handler="Start" asp-route-id="@a.AssignmentID"><button type="submit" class="primary-button">Start Work</button></form> }
+else if(a.CanRequest) { <p class="assignment-copy">Deliver your work to the client using your agreed delivery channel, then submit notes for their review. No files are uploaded here.</p><form method="post" asp-page-handler="Request" asp-route-id="@a.AssignmentID" class="assignment-delivery-form"><label asp-for="DeliveryNotes">Delivery notes</label><textarea asp-for="DeliveryNotes" maxlength="5000" rows="5" required placeholder="Describe the delivered work and any agreed delivery reference."></textarea><button type="submit" class="primary-button">Submit for Completion</button></form> }
+else if(a.AwaitingReview) { <div class="assignment-notice">Your completion request is awaiting client confirmation.</div> }
+else if(a.AssignmentStatus=="Completed") { <div class="project-success-message">The client has confirmed completion or this assignment is recorded as completed.</div> }
+else { <p class="assignment-copy">No progress actions are available for this assignment.</p> }
+</section>
+}
+</div>

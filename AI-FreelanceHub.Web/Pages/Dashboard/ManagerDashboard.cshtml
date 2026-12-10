@@ -1,0 +1,163 @@
+@page
+@model AI_FreelanceHub.Web.Pages.Dashboard.ManagerDashboardModel
+@using System.Text.Json
+@{
+    ViewData["Title"] = "Manager Dashboard";
+    Layout = "_Layout";
+}
+
+<link rel="stylesheet" href="~/css/manager.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/manager-charts.css" asp-append-version="true" />
+
+<div class="dashboard-page manager-page">
+    <div class="welcome-section">
+        <div>
+            <span class="welcome-label">MANAGER WORKSPACE</span>
+            <h1>Platform Overview</h1>
+            <p>Welcome, @Model.ManagerName. Monitor activity and business performance.</p>
+        </div>
+        <a asp-page="/Dashboard/ManagerReports" class="primary-button">Generate Report →</a>
+    </div>
+
+    @if (Model.ErrorMessage != null)
+    {
+        <div class="manager-error" role="alert">@Model.ErrorMessage</div>
+    }
+
+    @if (Model.Overview is { } overview)
+    {
+        <div class="manager-section-title">
+            <h2>Platform performance</h2>
+            <span>All-time totals</span>
+        </div>
+        <div class="manager-stats">
+            <div class="stat-card">
+                <div class="stat-top"><span class="stat-label">Total projects</span><span class="stat-icon purple">▤</span></div>
+                <h2>@overview.Projects</h2>
+                <span class="stat-description">@overview.Completed completed · @overview.InProgress ongoing</span>
+            </div>
+            <div class="stat-card">
+                <div class="stat-top"><span class="stat-label">Freelancers</span><span class="stat-icon teal">♙</span></div>
+                <h2>@overview.Freelancers</h2>
+                <span class="stat-description">All registered freelancers</span>
+            </div>
+            <div class="stat-card">
+                <div class="stat-top"><span class="stat-label">Clients</span><span class="stat-icon purple">▣</span></div>
+                <h2>@overview.Clients</h2>
+                <span class="stat-description">All registered clients</span>
+            </div>
+            <div class="stat-card">
+                <div class="stat-top"><span class="stat-label">AI services</span><span class="stat-icon orange">✧</span></div>
+                <h2>@overview.Services</h2>
+                <span class="stat-description">Current catalogue</span>
+            </div>
+            <div class="stat-card">
+                <div class="stat-top"><span class="stat-label">Gross paid volume</span><span class="stat-icon teal">↗</span></div>
+                <h2 class="manager-money">LKR @overview.GrossPaid.ToString("N2")</h2>
+                <span class="stat-description">Paid transactions only</span>
+            </div>
+            <div class="stat-card">
+                <div class="stat-top"><span class="stat-label">Platform revenue</span><span class="stat-icon green">¤</span></div>
+                <h2 class="manager-money">LKR @overview.Revenue.ToString("N2")</h2>
+                <span class="stat-description">Platform fees on paid transactions</span>
+            </div>
+            <div class="stat-card">
+                <div class="stat-top"><span class="stat-label">Pending payments</span><span class="stat-icon orange">◷</span></div>
+                <h2 class="manager-money">LKR @overview.PendingPayments.ToString("N2")</h2>
+                <span class="stat-description">Awaiting verification</span>
+            </div>
+            <div class="stat-card">
+                <div class="stat-top"><span class="stat-label">Platform activity</span><span class="stat-icon purple">◇</span></div>
+                <h2>@overview.Proposals proposals</h2>
+                <span class="stat-description">@overview.OpenComplaints open or under-review complaints</span>
+            </div>
+        </div>
+    }
+
+    @if (Model.Trends.Count > 0)
+    {
+        var trendJson = JsonSerializer.Serialize(Model.Trends);
+        <section class="dashboard-card manager-panel">
+            <div class="manager-section-title">
+                <div>
+                    <h2>Project &amp; revenue trends</h2>
+                    <p>12 months ending in the selected month. Revenue is based on paid platform fees by recorded payment date.</p>
+                </div>
+                <form method="get" class="manager-filter">
+                    <div>
+                        <label for="endMonth">Ending month</label>
+                        <input type="month" id="endMonth" name="endMonth" value="@Model.EndMonth" required />
+                    </div>
+                    <button type="submit" class="primary-button">Apply</button>
+                </form>
+            </div>
+            <div class="manager-chart-grid manager-visual-charts" data-trends="@trendJson">
+                <div class="manager-chart">
+                    <div class="manager-chart-heading">
+                        <div>
+                            <h3>Projects posted</h3>
+                            <p>Monthly project activity</p>
+                        </div>
+                        <span class="manager-chart-total">@Model.Trends.Sum(t => t.Projects) projects</span>
+                    </div>
+                    <div class="manager-chart-canvas" data-chart="projects" aria-label="Monthly projects posted"></div>
+                </div>
+
+                <div class="manager-chart">
+                    <div class="manager-chart-heading">
+                        <div>
+                            <h3>Platform fee revenue</h3>
+                            <p>Paid platform fees (LKR)</p>
+                        </div>
+                        <span class="manager-chart-total manager-chart-revenue">LKR @Model.Trends.Sum(t => t.Revenue).ToString("N2")</span>
+                    </div>
+                    <div class="manager-chart-canvas" data-chart="revenue" aria-label="Monthly platform fee revenue"></div>
+                </div>
+            </div>
+            <noscript><p class="manager-note">Enable JavaScript to display the charts. The monthly figures remain available below.</p></noscript>
+
+            <details class="manager-monthly-details">
+                <summary>Monthly breakdown</summary>
+                <div class="manager-table-wrap">
+                    <table class="manager-table">
+                        <thead><tr><th>Month</th><th>Projects posted</th><th>Gross paid (LKR)</th><th>Platform fees (LKR)</th></tr></thead>
+                        <tbody>
+                            @foreach (var trend in Model.Trends)
+                            {
+                                <tr><td>@trend.Month</td><td>@trend.Projects</td><td>@trend.Gross.ToString("N2")</td><td>@trend.Revenue.ToString("N2")</td></tr>
+                            }
+                        </tbody>
+                        <tfoot><tr><th>Period total</th><th>@Model.Trends.Sum(t => t.Projects)</th><th>@Model.Trends.Sum(t => t.Gross).ToString("N2")</th><th>@Model.Trends.Sum(t => t.Revenue).ToString("N2")</th></tr></tfoot>
+                    </table>
+                </div>
+            </details>
+        </section>
+    }
+
+    <section class="dashboard-card manager-panel">
+        <div class="manager-section-title"><div><h2>Recent platform activity</h2><p>Latest recorded events with their current status.</p></div></div>
+        @if (Model.Activity.Count == 0)
+        {
+            <div class="manager-empty">No activity records to display.</div>
+        }
+        else
+        {
+            <div class="manager-table-wrap">
+                <table class="manager-table">
+                    <thead><tr><th>Activity</th><th>Related record</th><th>Recorded date</th><th>Current status</th></tr></thead>
+                    <tbody>
+                        @foreach (var activity in Model.Activity)
+                        {
+                            <tr><td>@activity.Type</td><td>@activity.Description</td><td>@activity.Date</td><td><span class="manager-status">@activity.Status</span></td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+    <p class="manager-note">Financial records are simulated for this university project; no real revenue is collected.</p>
+</div>
+
+@section Scripts {
+    <script src="~/js/manager-charts.js" asp-append-version="true" defer></script>
+}

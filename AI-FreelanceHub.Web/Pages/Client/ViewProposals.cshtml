@@ -1,0 +1,112 @@
+@page
+@model AI_FreelanceHub.Web.Pages.Client.ViewProposalsModel
+@{
+    ViewData["Title"] = "Project Proposals";
+}
+<div class="projects-page client-proposal-review">
+    <a asp-page="/Client/MyProjects" class="section-link">&larr; Back to My Projects</a>
+    <section class="welcome-section review-heading"><div><span class="welcome-label">CLIENT WORKSPACE</span><h1>Project Proposals</h1><p>Review applicants and choose the right freelancer.</p></div></section>
+    @if (Model.ErrorMessage != null) { <div class="project-error-message" role="alert">@Model.ErrorMessage</div> }
+    @if (TempData["ErrorMessage"] is string error) { <div class="project-error-message" role="alert">@error</div> }
+    @if (TempData["SuccessMessage"] is string success) { <div class="project-success-message" role="status">@success</div> }
+    @if (Model.Project is { } project)
+    {
+        <section class="dashboard-card review-summary">
+            <div class="project-card-header"><div class="project-card-heading"><h3>@project.Title</h3><p>Project #@project.ProjectID · Deadline @project.Deadline</p></div><span class="status-badge status-neutral">@project.ProjectStatus</span></div>
+            <div class="project-card-meta"><div><small>Project Budget</small><strong class="project-budget">LKR @project.Budget.ToString("N2")</strong></div><div><small>Total Proposals</small><strong>@project.Proposals.Count</strong></div><div><small>Pending</small><strong>@project.Proposals.Count(x => x.ProposalStatus == "Pending")</strong></div></div>
+        </section>
+        @if (!project.CanReview) { <div class="review-info">This project is read-only for proposal decisions. It may already be assigned, expired or unavailable.</div> }
+        <div class="projects-toolbar"><input id="reviewSearch" class="project-search" placeholder="Search freelancers..." aria-label="Search freelancers"/><select id="reviewFilter" class="review-filter" aria-label="Filter proposal status"><option value="">All statuses</option><option>Pending</option><option>Accepted</option><option>Rejected</option><option>Withdrawn</option></select></div>
+        <div class="projects-list" id="reviewList">
+        @foreach (var item in project.Proposals)
+        {
+            var statusClass = item.ProposalStatus switch { "Accepted" => "status-open", "Pending" => "status-progress", "Rejected" => "status-cancelled", _ => "status-neutral" };
+            <article class="project-list-card" data-name="@item.Name" data-status="@item.ProposalStatus">
+                <div class="project-card-header"><div class="project-card-icon review-avatar">@(string.Concat(item.Name.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(n => char.ToUpperInvariant(n[0]))))</div><div class="project-card-heading"><h3>@item.Name</h3><p>@item.Country · Submitted @item.SubmittedDate</p>
+                    <div class="reputation-inline">
+                        @if (item.AverageRating.HasValue)
+                        {
+                            <span>★ @item.AverageRating.Value.ToString("0.0") / 5</span>
+                            <span>(@item.ReviewCount reviews)</span>
+                        }
+                        else
+                        {
+                            <span>No reviews yet</span>
+                        }
+                    </div>
+                </div><span class="status-badge @statusClass">@item.ProposalStatus</span></div>
+                <div class="project-card-meta"><div><small>Proposed Bid</small><strong class="project-budget">LKR @item.BidAmount.ToString("N2")</strong></div><div><small>Estimated Duration</small><strong>@item.EstimatedDays days</strong></div><div><small>Hourly Rate</small><strong>LKR @item.HourlyRate.ToString("N2")</strong></div></div>
+                <details class="review-details"><summary>View Cover Letter</summary><p>@item.CoverLetter</p></details>
+                <details class="review-details"><summary>View Freelancer Profile</summary><h4>Professional Bio</h4><p>@item.Bio</p><h4>AI Skills &amp; Experience</h4><p>@(string.IsNullOrWhiteSpace(item.Skills) ? "No skills listed." : item.Skills)</p></details>
+                <div class="project-card-actions"><span class="project-reference">Proposal #@item.ProposalID</span>
+                @if (project.CanReview && item.ProposalStatus == "Pending")
+                {
+                    <div class="project-action-buttons review-actions">
+                        <button type="button" class="danger-button review-decision" data-mode="reject" data-id="@item.ProposalID" data-name="@item.Name">Reject Proposal</button>
+                        @if (item.CanAccept)
+                        {
+                            <button type="button" class="primary-button review-decision" data-mode="accept" data-id="@item.ProposalID" data-name="@item.Name" data-bid="@item.BidAmount" data-display-bid="LKR @item.BidAmount.ToString("N2")" data-days="@item.EstimatedDays" data-letter="@Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(item.CoverLetter))">Accept Proposal</button>
+                        }
+                        else { <span class="review-ineligible">Applicant is not currently eligible for acceptance.</span> }
+                    </div>
+                }
+                </div>
+            </article>
+        }
+        </div>
+        <div class="dashboard-card review-empty" id="reviewEmpty" hidden="@(project.Proposals.Count != 0)"><h3>No matching proposals</h3><p>New applications will appear here.</p></div>
+        <dialog class="confirmation-modal" id="reviewModal" aria-labelledby="reviewModalTitle">
+            <div class="confirmation-modal-content">
+                <div class="confirmation-modal-header"><div class="confirmation-warning-icon" id="reviewModalIcon">!</div><button type="button" class="confirmation-close-button" id="reviewClose" aria-label="Close">×</button></div>
+                <h2 id="reviewModalTitle">Confirm decision</h2><p class="confirmation-description" id="reviewDescription"></p>
+                <div class="confirmation-project-info"><span>FREELANCER</span><strong id="reviewName"></strong><small id="reviewTerms"></small></div>
+                <form method="post" id="reviewForm" asp-page-handler="Accept">
+                    <input type="hidden" name="projectId" value="@project.ProjectID"/><input type="hidden" name="proposalId" id="reviewId"/>
+                    <input type="hidden" name="expectedBid" id="reviewBid"/><input type="hidden" name="expectedDays" id="reviewDays"/><input type="hidden" name="expectedLetter" id="reviewLetter"/>
+                    <div class="confirmation-modal-actions"><button type="button" class="secondary-button" id="reviewCancel">Cancel</button><button type="submit" class="primary-button" id="reviewConfirm">Accept Proposal</button></div>
+                </form>
+            </div>
+        </dialog>
+        <span id="reviewUrls" data-accept="@Url.Page("/Client/ViewProposals", "Accept")" data-reject="@Url.Page("/Client/ViewProposals", "Reject")" hidden></span>
+    }
+</div>
+@section Scripts {
+<script>
+(() => {
+    const modal = document.getElementById('reviewModal');
+    if (!modal) return;
+    const byId = id => document.getElementById(id);
+    const cards = [...document.querySelectorAll('#reviewList article')];
+    function filter() {
+        const query = byId('reviewSearch').value.trim().toLowerCase();
+        const status = byId('reviewFilter').value;
+        cards.forEach(card => card.hidden = !card.dataset.name.toLowerCase().includes(query) || (status !== '' && card.dataset.status !== status));
+        byId('reviewEmpty').hidden = cards.some(card => !card.hidden);
+    }
+    byId('reviewSearch').addEventListener('input', filter);
+    byId('reviewFilter').addEventListener('change', filter);
+    document.querySelectorAll('.review-decision').forEach(button => button.addEventListener('click', () => {
+        const accept = button.dataset.mode === 'accept';
+        byId('reviewId').value = button.dataset.id;
+        byId('reviewBid').value = button.dataset.bid || '0';
+        byId('reviewDays').value = button.dataset.days || '0';
+        byId('reviewLetter').value = button.dataset.letter ? new TextDecoder().decode(Uint8Array.from(atob(button.dataset.letter), c => c.charCodeAt(0))) : '';
+        byId('reviewName').textContent = button.dataset.name;
+        byId('reviewTerms').textContent = accept ? `${button.dataset.displayBid} · ${button.dataset.days} days` : '';
+        byId('reviewModalTitle').textContent = accept ? 'Accept this proposal?' : 'Reject this proposal?';
+        byId('reviewDescription').textContent = accept ? 'An assignment will be created at the agreed bid. All other pending proposals will be rejected.' : 'This applicant will no longer be considered. This action cannot be undone.';
+        const confirm = byId('reviewConfirm');
+        confirm.textContent = accept ? 'Accept Proposal' : 'Reject Proposal';
+        confirm.className = accept ? 'primary-button' : 'confirmation-danger-button';
+        byId('reviewModalIcon').classList.toggle('review-accept-icon', accept);
+        byId('reviewForm').action = accept ? byId('reviewUrls').dataset.accept : byId('reviewUrls').dataset.reject;
+        modal.showModal();
+        byId('reviewCancel').focus();
+    }));
+    byId('reviewClose').addEventListener('click', () => modal.close());
+    byId('reviewCancel').addEventListener('click', () => modal.close());
+    modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
+    byId('reviewForm').addEventListener('submit', () => byId('reviewConfirm').disabled = true);
+})();
+</script>
+}

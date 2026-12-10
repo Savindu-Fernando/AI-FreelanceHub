@@ -1,0 +1,277 @@
+﻿
+@page
+@model AI_FreelanceHub.Web.Pages.ProjectsModel
+
+@{
+    ViewData["Title"] = "Projects";
+    Layout = "_Layout";
+}
+
+<div class="projects-page">
+
+    <!-- Hero Section -->
+
+    <section class="services-hero">
+
+        <div class="services-hero-content">
+
+            <span class="welcome-label">
+                AI FREELANCE MARKETPLACE
+            </span>
+
+            @if (User.IsInRole("Client"))
+            {
+                <h1>Bring your AI ideas to life.</h1>
+
+                <p>
+                    Discover projects and connect with talented
+                    AI professionals to bring your ideas to life.
+                </p>
+            }
+            else
+            {
+                <h1>Find your next AI project.</h1>
+
+                <p>
+                    Explore available projects and discover
+                    opportunities to put your AI expertise
+                    to work.
+                </p>
+            }
+
+            <div class="hero-actions">
+
+                <div class="services-count">
+                    @Model.Projects.Count open projects
+                </div>
+
+                @if (User.IsInRole("Client"))
+                {
+                    <a asp-page="/Client/PostProject"
+                        class="primary-button">
+                        + Post a Project
+                    </a>
+                }
+
+            </div>
+
+        </div>
+
+        <div class="services-hero-visual">
+            <span>AI</span>
+        </div>
+
+    </section>
+
+    <!-- Available Projects -->
+
+    <section class="home-section">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>Available Projects</h2>
+
+                <p>
+                    Explore the latest opportunities
+                    from clients on AI-FreelanceHub.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Search -->
+
+        <div class="projects-toolbar">
+
+            <input type="search"
+                   id="projectSearch"
+                   class="project-search"
+                   aria-label="Search projects"
+                   placeholder="Search projects or AI skills..." />
+
+            <span id="projectCount">
+                @Model.Projects.Count projects
+            </span>
+
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+        {
+            <div class="services-error">
+                @Model.ErrorMessage
+            </div>
+        }
+        else if (Model.Projects.Count == 0)
+        {
+            <div class="dashboard-card">
+                <h3>No available projects</h3>
+
+                <p>
+                    Please check back later for new opportunities.
+                </p>
+            </div>
+        }
+        else
+        {
+            <div class="projects-list" id="projectsList">
+
+                @foreach (var project in Model.Projects)
+                {
+                    <article class="project-list-card">
+
+                        <div class="project-card-header">
+
+                            <div class="project-card-icon">
+                                AI
+                            </div>
+
+                            <div class="project-card-heading">
+
+                                <h3>@project.Title</h3>
+
+                                <p>@project.OrganizationName</p>
+
+                            </div>
+
+                            <span class="status-badge status-open">
+                                @project.ProjectStatus
+                            </span>
+
+                        </div>
+
+                        <p class="project-card-description">
+                            @project.Description
+                        </p>
+
+                        @if (!string.IsNullOrWhiteSpace(project.Skills))
+                        {
+                            <div class="project-skills">
+
+                                @foreach (var skill in project.Skills.Split(','))
+                                {
+                                    <span class="project-skill">
+                                        @skill.Trim()
+                                    </span>
+                                }
+
+                            </div>
+                        }
+
+                        <div class="project-card-meta">
+
+                            <div>
+                                <small>Project Budget</small>
+
+                                <strong class="project-budget">
+                                   LKR @project.Budget.ToString("N2",
+                                        System.Globalization.CultureInfo.InvariantCulture)
+                                </strong>
+                            </div>
+
+                            <div>
+                                <small>Deadline</small>
+
+                                <strong>
+                                    @project.Deadline
+                                </strong>
+                            </div>
+
+                            <div>
+                                <small>Proposals</small>
+
+                                <strong>
+                                    @project.ProposalCount
+                                </strong>
+                            </div>
+
+                        </div>
+
+                        <div class="project-card-actions">
+
+                            <span class="project-reference">
+                                Project #@project.ProjectID
+                            </span>
+
+                            <div class="project-action-buttons">
+
+                                <a asp-page="/ProjectDetails"
+                                   asp-route-id="@project.ProjectID"
+                                   class="secondary-button">
+
+                                    View Details &rarr;
+
+                                </a>
+
+                                @if (User.Identity?.IsAuthenticated != true)
+                                {
+                                    <a asp-page="/Account/Login"
+                                       class="primary-button">
+
+                                        Log In to Apply
+
+                                    </a>
+                                }
+
+                            </div>
+
+                        </div>
+
+                    </article>
+                }
+
+            </div>
+
+            <div id="noSearchResults"
+                 class="dashboard-card"
+                 hidden>
+
+                <h3>No matching projects</h3>
+
+                <p>Try searching for a different keyword.</p>
+
+            </div>
+        }
+
+    </section>
+
+</div>
+
+<script>
+    const projectSearch =
+        document.getElementById("projectSearch");
+
+    projectSearch.addEventListener("input", function () {
+
+        const searchTerm =
+            this.value.toLowerCase().trim();
+
+        const cards =
+            document.querySelectorAll(".project-list-card");
+
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+
+            const text = card.textContent.toLowerCase();
+
+            const matches = text.includes(searchTerm);
+
+            card.hidden = !matches;
+
+            if (matches) {
+                visibleCount++;
+            }
+        });
+
+        document.getElementById("projectCount")
+            .textContent = visibleCount + " projects";
+
+        const emptyState =
+            document.getElementById("noSearchResults");
+
+        if (emptyState) {
+            emptyState.hidden = visibleCount !== 0;
+        }
+    });
+</script>

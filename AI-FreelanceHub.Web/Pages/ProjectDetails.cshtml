@@ -1,0 +1,290 @@
+
+@page
+@model AI_FreelanceHub.Web.Pages.ProjectDetailsModel
+
+@{
+    ViewData["Title"] = "Project Details";
+    Layout = "_Layout";
+}
+
+<div class="projects-page">
+
+    <!-- Back navigation -->
+
+    <a asp-page="/Projects" class="project-back-link">
+        &larr; Back to Projects
+    </a>
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="services-error">
+            @Model.ErrorMessage
+        </div>
+    }
+    else
+    {
+        @if (TempData["ProposalSuccess"] is string success)
+        {
+            <div class="project-success-message" role="status">@success</div>
+        }
+        <!-- Project Hero -->
+
+        <section class="services-hero">
+
+            <div class="services-hero-content">
+
+                <span class="welcome-label">
+                    PROJECT DETAILS
+                </span>
+
+                <h1>@Model.Project.Title</h1>
+
+                <p>
+                    Posted by @Model.Project.OrganizationName
+                    &middot; @Model.Project.Country
+                </p>
+
+                <span class="status-badge status-open">
+                    Open for proposals
+                </span>
+
+            </div>
+
+            <div class="services-hero-visual">
+                <span>AI</span>
+            </div>
+
+        </section>
+
+        <!-- Project Statistics -->
+
+        <div class="project-detail-stats">
+
+            <div class="stat-card">
+                <span class="stat-label">Project Budget</span>
+
+                <h2 class="detail-budget">
+                    LKR @Model.Project.Budget.ToString("N2",
+                        System.Globalization.CultureInfo.InvariantCulture)
+                </h2>
+
+                <span class="stat-description">
+                    Fixed-price project
+                </span>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-label">Deadline</span>
+
+                <h2>@Model.Project.Deadline</h2>
+
+                <span class="stat-description">
+                    Expected completion date
+                </span>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-label">Proposals Received</span>
+
+                <h2>@Model.Project.ProposalCount</h2>
+
+                <span class="stat-description">
+                    Freelancer applications
+                </span>
+            </div>
+
+        </div>
+
+        <div class="project-details-grid">
+
+            <!-- Main Content -->
+
+            <div class="project-main-column">
+
+                <!-- Description -->
+
+                <section class="dashboard-card detail-section">
+
+                    <div class="card-heading">
+                        <h3>Project Description</h3>
+                    </div>
+
+                    <p class="detail-description">@Model.Project.Description</p>
+
+                </section>
+
+                <!-- Required Skills -->
+
+                <section class="dashboard-card detail-section">
+
+                    <div class="card-heading">
+                        <div>
+                            <h3>Required Skills</h3>
+
+                            <p>
+                                Technical expertise needed
+                                for this project.
+                            </p>
+                        </div>
+                    </div>
+
+                    @if (Model.Requirements.Count == 0)
+                    {
+                        <p class="detail-description">
+                            No specific skills listed.
+                        </p>
+                    }
+                    else
+                    {
+                        @foreach (var skill in Model.Requirements)
+                        {
+                            <div class="requirement-item">
+
+                                <div class="requirement-icon">
+                                    &#10003;
+                                </div>
+
+                                <div class="requirement-info">
+
+                                    <h4>@skill.SkillName</h4>
+
+                                    @if (!string.IsNullOrWhiteSpace(skill.Notes))
+                                    {
+                                        <p>@skill.Notes</p>
+                                    }
+
+                                </div>
+
+                                <span class="requirement-level">
+                                    @skill.RequiredLevel
+                                </span>
+
+                            </div>
+                        }
+                    }
+
+                </section>
+
+            </div>
+
+            <!-- Right Sidebar -->
+
+            <aside class="project-side-column">
+
+                <!-- Client Information -->
+
+                <section class="dashboard-card detail-section">
+
+                    <div class="card-heading">
+                        <h3>About the Client</h3>
+                    </div>
+
+                    <div class="detail-client">
+
+                        <div class="detail-client-avatar">
+                            C
+                        </div>
+
+                        <div>
+                            <h4>@Model.Project.OrganizationName</h4>
+                            <p>@Model.Project.Country</p>
+                        </div>
+
+                    </div>
+
+                    <div class="detail-info-row">
+                        <span>Project ID</span>
+                        <strong>#@Model.Project.ProjectID</strong>
+                    </div>
+
+                    <div class="detail-info-row">
+                        <span>Posted Date</span>
+                        <strong>
+                            @Model.Project.PostedDate.Split(' ')[0]
+                        </strong>
+                    </div>
+
+                    <div class="detail-info-row">
+                        <span>Status</span>
+
+                        <span class="status-badge status-open">
+                            @Model.Project.ProjectStatus
+                        </span>
+                    </div>
+
+                </section>
+
+                <!-- Role-based Actions -->
+
+                <section class="dashboard-card detail-section">
+
+                    @if (User.Identity?.IsAuthenticated != true)
+                    {
+                        <h3>Interested in this project?</h3>
+
+                        <p class="detail-description">
+                            Log in as a freelancer to apply
+                            for available AI projects.
+                        </p>
+
+                        <a asp-page="/Account/Login"
+                           class="primary-button detail-action-button">
+
+                            Log In to Apply
+
+                        </a>
+
+                        <a asp-page="/Account/ChooseRole"
+                           class="secondary-button detail-action-button">
+
+                            Create an Account
+
+                        </a>
+                    }
+                    else if (User.IsInRole("Freelancer"))
+                    {
+                        <h3>Interested in this project?</h3>
+
+                        <p class="detail-description">
+                            Submit a proposal outlining your
+                            experience, bid price and estimated
+                            completion time.
+                        </p>
+
+                        @if (Model.ProposalOpportunity?.CanSubmit == true)
+                        {
+                            <a asp-page="/Freelancer/SubmitProposal" asp-route-id="@Model.Project.ProjectID" class="primary-button detail-action-button">Submit Proposal</a>
+                        }
+                        else
+                        {
+                            <p class="detail-notice">@(Model.ProposalOpportunity?.EligibilityMessage ?? "Proposal submission is currently unavailable.")</p>
+                            @if (Model.ProposalOpportunity is { AlreadySubmitted: false, IsProfileComplete: false, AccountStatus: "Active" or "Pending" })
+                            {
+                                <a asp-page="/Freelancer/MyProfile" class="secondary-button detail-action-button">Complete Profile</a>
+                            }
+                        }
+                    }
+                    else if (User.IsInRole("Client"))
+                    {
+                        <h3>Have an AI project in mind?</h3>
+
+                        <p class="detail-description">
+                            Create your own project and receive
+                            proposals from talented AI freelancers.
+                        </p>
+
+                        <a asp-page="/Client/PostProject"
+                           class="primary-button detail-action-button">
+                            Post a Project
+                        </a>
+
+                    }
+
+                </section>
+
+            </aside>
+
+        </div>
+    }
+
+</div>

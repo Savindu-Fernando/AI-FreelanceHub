@@ -1,0 +1,41 @@
+@page
+@model AI_FreelanceHub.Web.Pages.Freelancer.EditProposalModel
+@{ ViewData["Title"] = "Edit Proposal"; }
+<div class="account-profile-page">
+    <a asp-page="/Freelancer/MyProposals" class="project-back-link">&larr; Back to My Proposals</a>
+    <section class="welcome-section"><div><span class="welcome-label">PROJECT APPLICATION</span><h1>Edit Proposal</h1><p>Update your pending project application.</p></div></section>
+    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage)) { <div class="project-error-message" role="alert">@Model.ErrorMessage</div> }
+    @if (Model.Proposal is { } project)
+    {
+        <section class="dashboard-card profile-form-card">
+            <div class="card-heading"><div><h3>@project.Title</h3><p>Posted by @project.OrganizationName</p></div><span class="status-badge status-open">@project.ProjectStatus</span></div>
+            <div class="project-card-meta">
+                <div><small>Client Budget</small><strong class="project-budget">LKR @project.Budget.ToString("N2")</strong></div>
+                <div><small>Deadline</small><strong>@project.Deadline</strong></div>
+                <div><small>Current Status</small><strong>@project.ProposalStatus</strong></div>
+            </div>
+        </section>
+        @if (!project.CanManage)
+        {
+            <div class="freelancer-notice approval-notice"><div class="freelancer-notice-content"><strong>This proposal can no longer be edited.</strong></div>
+            </div>
+            <a asp-page="/Freelancer/MyProposals" class="secondary-button">Back to My Proposals</a>
+        }
+        else
+        {
+            <section class="dashboard-card profile-form-card">
+                <div class="card-heading"><div><h3>Your Proposal</h3><p>Provide your offer and explain your approach.</p></div></div>
+                <form method="post">
+                    <input asp-for="ProposalID" type="hidden" />
+                    <div asp-validation-summary="All" class="form-validation" role="alert"></div>
+                    <div class="profile-form-grid">
+                        <div class="project-form-group"><label asp-for="BidAmount">Bid Amount (LKR)</label><input asp-for="BidAmount" type="number" min="0.01" max="999999999" step="0.01" required /><span asp-validation-for="BidAmount" class="form-validation"></span></div>
+                        <div class="project-form-group"><label asp-for="EstimatedDays">Estimated Duration (Days)</label><input asp-for="EstimatedDays" type="number" min="1" max="3650" step="1" required /><span asp-validation-for="EstimatedDays" class="form-validation"></span></div>
+                    </div>
+                    <div class="project-form-group" style="margin-top:20px"><label asp-for="CoverLetter">Proposal Description</label><textarea asp-for="CoverLetter" rows="7" maxlength="5000" placeholder="Describe your experience, proposed solution and why the client should choose you..." required></textarea><span asp-validation-for="CoverLetter" class="form-validation"></span><small class="profile-field-help">Maximum 5,000 characters. Review your offer before submitting.</small></div>
+                    <div class="profile-form-actions"><a asp-page="/Freelancer/MyProposals" class="secondary-button">Cancel</a><button type="submit" class="primary-button">Save Changes</button></div>
+                </form>
+            </section>
+        }
+    }
+</div>

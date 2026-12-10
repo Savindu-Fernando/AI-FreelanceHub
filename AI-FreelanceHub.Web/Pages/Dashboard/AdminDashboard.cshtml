@@ -1,0 +1,212 @@
+﻿@page
+@model AI_FreelanceHub.Web.Pages.Dashboard.AdminDashboardModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = "_Layout";
+}
+
+<div class="admin-dashboard">
+
+    <!-- Page Header -->
+    <section class="admin-welcome">
+        <div>
+            <span class="admin-eyebrow">ADMINISTRATION</span>
+            <h1>Admin Dashboard</h1>
+            <p>Manage users, projects, proposals, payments, complaints and AI platform services.</p>
+        </div>
+
+        <div class="admin-welcome-badge">
+            <span class="admin-status-dot"></span>
+            Administration Panel
+        </div>
+    </section>
+
+    <!-- Platform Overview -->
+    <section class="admin-overview">
+
+        <div class="admin-section-heading">
+            <div>
+                <h2>Platform Overview</h2>
+                <p>A quick overview of platform administration.</p>
+            </div>
+        </div>
+
+        @if (Model.DatabaseError != null)
+        {
+            <div class="admin-database-error" role="alert">
+                <strong>Dashboard data unavailable</strong>
+                <p>@Model.DatabaseError</p>
+            </div>
+        }
+        else
+        {
+            <div class="admin-stats-grid">
+
+                <!-- Total Users -->
+                <div class="admin-stat-card">
+                    <div class="admin-stat-top">
+                        <span>Total Users</span>
+                        <span class="admin-stat-icon users-icon">U</span>
+                    </div>
+                    <h3>@Model.TotalUsers</h3>
+                    <p>Registered platform users</p>
+                </div>
+
+                <!-- Pending Approvals -->
+                <div class="admin-stat-card">
+                    <div class="admin-stat-top">
+                        <span>Pending Approvals</span>
+                        <span class="admin-stat-icon approval-icon">A</span>
+                    </div>
+                    <h3>@Model.PendingApprovals</h3>
+                    <p>Accounts awaiting review</p>
+                </div>
+
+                <!-- Pending Payments -->
+                <div class="admin-stat-card">
+                    <div class="admin-stat-top">
+                        <span>Pending Payments</span>
+                        <span class="admin-stat-icon payment-icon">P</span>
+                    </div>
+                    <h3>@Model.PendingPayments</h3>
+                    <p>Payments awaiting verification</p>
+                </div>
+
+                <!-- Open Complaints -->
+                <div class="admin-stat-card">
+                    <div class="admin-stat-top">
+                        <span>Open Complaints</span>
+                        <span class="admin-stat-icon complaint-icon">C</span>
+                    </div>
+                    <h3>@Model.OpenComplaints</h3>
+                    <p>Complaints requiring attention</p>
+                </div>
+
+            </div>
+        }
+
+    </section>
+
+    <!-- Platform Management -->
+    <section class="admin-management">
+
+        <div class="admin-section-heading">
+            <div>
+                <h2>Platform Management</h2>
+                <p>Access the main administration modules.</p>
+            </div>
+        </div>
+
+        <div class="admin-management-grid">
+
+            <!-- User Management -->
+            <a asp-page="/Dashboard/UserManagement"
+               class="admin-module-card">
+
+                <div class="admin-module-icon users-icon">U</div>
+
+                <div>
+                    <h3>User Management</h3>
+                    <p>Review accounts, approve registrations and manage user status.</p>
+                </div>
+
+                <span class="admin-module-arrow">→</span>
+
+            </a>
+
+            <!-- Payment Management -->
+            <a asp-page="/Dashboard/PaymentManagement"
+               class="admin-module-card">
+
+                <div class="admin-module-icon payment-icon">P</div>
+
+                <div>
+                    <h3>Payment Management</h3>
+                    <p>Review payment records and verify payment statuses.</p>
+                </div>
+
+                <span class="admin-module-arrow">→</span>
+
+            </a>
+
+            <!-- Project & Proposal Monitoring -->
+            <a asp-page="/Dashboard/ProjectProposalMonitoring"
+               class="admin-module-card">
+
+                <div class="admin-module-icon category-icon">M</div>
+
+                <div>
+                    <h3>Project &amp; Proposal Monitoring</h3>
+                    <p>Monitor platform projects, submitted proposals and their statuses.</p>
+                </div>
+
+                <span class="admin-module-arrow">→</span>
+
+            </a>
+
+            <!-- Complaints & Disputes -->
+            <a asp-page="/Dashboard/ComplaintsManagement"
+               class="admin-module-card">
+
+                <div class="admin-module-icon complaint-icon">!</div>
+
+                <div>
+                    <h3>Complaints &amp; Disputes</h3>
+                    <p>Review complaints and manage reported disputes.</p>
+                </div>
+
+                <span class="admin-module-arrow">→</span>
+
+            </a>
+
+            <!-- AI Categories -->
+            <a asp-page="/Dashboard/AICategories"
+               class="admin-module-card">
+
+                <div class="admin-module-icon category-icon">C</div>
+
+                <div>
+                    <h3>AI Categories</h3>
+                    <p>Manage the platform's AI service categories.</p>
+                </div>
+
+                <span class="admin-module-arrow">→</span>
+
+            </a>
+
+            <!-- AI Skills -->
+            <a asp-page="/Dashboard/AISkills"
+               class="admin-module-card">
+
+                <div class="admin-module-icon skill-icon">S</div>
+
+                <div>
+                    <h3>AI Skills</h3>
+                    <p>Organise and manage available AI skills.</p>
+                </div>
+
+                <span class="admin-module-arrow">→</span>
+
+            </a>
+
+            <!-- AI Services -->
+            <a asp-page="/Dashboard/AIServices"
+               class="admin-module-card">
+
+                <div class="admin-module-icon service-icon">A</div>
+
+                <div>
+                    <h3>AI Services</h3>
+                    <p>Manage the services offered through the platform.</p>
+                </div>
+
+                <span class="admin-module-arrow">→</span>
+
+            </a>
+
+        </div>
+
+    </section>
+
+</div>

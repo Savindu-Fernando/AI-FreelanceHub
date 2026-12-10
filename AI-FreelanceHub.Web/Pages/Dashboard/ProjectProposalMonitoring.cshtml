@@ -1,0 +1,304 @@
+﻿@page
+@model AI_FreelanceHub.Web.Pages.Dashboard.ProjectProposalMonitoringModel
+
+@{
+    ViewData["Title"] = "Project & Proposal Monitoring";
+    Layout = "_Layout";
+}
+
+<div class="admin-monitoring-page">
+
+    <!-- Page Header -->
+    <div class="admin-monitoring-header">
+        <div>
+            <h1>Project &amp; Proposal Monitoring</h1>
+            <p>Monitor platform projects, submitted proposals and their statuses.</p>
+        </div>
+
+        <a asp-page="/Dashboard/AdminDashboard" class="admin-monitoring-back">
+            Back to Dashboard
+        </a>
+    </div>
+
+    <!-- Error Message -->
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="admin-monitoring-error">
+            @Model.ErrorMessage
+        </div>
+    }
+
+    <!-- Statistics -->
+    <div class="admin-monitoring-stats">
+
+        <!-- Total Projects -->
+        <div class="admin-monitoring-stat">
+            <div class="admin-monitoring-stat-top">
+                <span>Total Projects</span>
+                <div class="monitoring-icon icon-projects">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M3 7h7l2 2h9v10H3z" />
+                        <path d="M3 7V5h7l2 2" />
+                    </svg>
+                </div>
+            </div>
+            <strong>@Model.TotalProjects</strong>
+            <small>Projects on platform</small>
+        </div>
+
+        <!-- Open Projects -->
+        <div class="admin-monitoring-stat">
+            <div class="admin-monitoring-stat-top">
+                <span>Open Projects</span>
+                <div class="monitoring-icon icon-open">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M3 7h7l2 2h9v10H3z" />
+                        <path d="M16 12v5m-2.5-2.5h5" />
+                    </svg>
+                </div>
+            </div>
+            <strong>@Model.OpenProjects</strong>
+            <small>Accepting proposals</small>
+        </div>
+
+        <!-- In Progress -->
+        <div class="admin-monitoring-stat">
+            <div class="admin-monitoring-stat-top">
+                <span>In Progress</span>
+                <div class="monitoring-icon icon-progress">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round"
+                         aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 7v5l3 2" />
+                    </svg>
+                </div>
+            </div>
+            <strong>@Model.InProgressProjects</strong>
+            <small>Active projects</small>
+        </div>
+
+        <!-- Completed Projects -->
+        <div class="admin-monitoring-stat">
+            <div class="admin-monitoring-stat-top">
+                <span>Completed Projects</span>
+                <div class="monitoring-icon icon-completed">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="m8 12 2.5 2.5L16 9" />
+                    </svg>
+                </div>
+            </div>
+            <strong>@Model.CompletedProjects</strong>
+            <small>Finished projects</small>
+        </div>
+
+        <!-- Total Proposals -->
+        <div class="admin-monitoring-stat">
+            <div class="admin-monitoring-stat-top">
+                <span>Total Proposals</span>
+                <div class="monitoring-icon icon-proposals">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <path d="M14 2v6h6M8 13h8M8 17h8" />
+                    </svg>
+                </div>
+            </div>
+            <strong>@Model.TotalProposals</strong>
+            <small>Submitted proposals</small>
+        </div>
+
+        <!-- Pending Proposals -->
+        <div class="admin-monitoring-stat">
+            <div class="admin-monitoring-stat-top">
+                <span>Pending Proposals</span>
+                <div class="monitoring-icon icon-pending">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round"
+                         aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 7v5l3 2" />
+                    </svg>
+                </div>
+            </div>
+            <strong>@Model.PendingProposals</strong>
+            <small>Awaiting client review</small>
+        </div>
+
+    </div>
+
+    <!-- Projects Table -->
+    <section class="admin-monitoring-section">
+
+        <div class="admin-monitoring-section-heading">
+            <div>
+                <h2>Platform Projects</h2>
+                <p>View all projects published by clients.</p>
+            </div>
+            <span>@Model.TotalProjects Projects</span>
+        </div>
+
+        <div class="admin-monitoring-table-wrapper">
+            <table class="admin-monitoring-table">
+
+                <thead>
+                    <tr>
+                        <th>Project</th>
+                        <th>Client / Organization</th>
+                        <th>Budget</th>
+                        <th>Posted Date</th>
+                        <th>Deadline</th>
+                        <th>Proposals</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model.Projects.Any())
+                    {
+                        @foreach (var project in Model.Projects)
+                        {
+                            var projectStatusClass = project.ProjectStatus switch
+                            {
+                                "Open" => "status-open",
+                                "Assigned" => "status-assigned",
+                                "In Progress" => "status-progress",
+                                "Completed" => "status-completed",
+                                "Cancelled" => "status-cancelled",
+                                _ => "status-default"
+                            };
+
+                            <tr>
+                                <td>
+                                    <strong>@project.Title</strong>
+                                    <small>#@project.ProjectID</small>
+                                </td>
+
+                                <td>@project.OrganizationName</td>
+
+                                <td>@project.Budget.ToString("N2")</td>
+
+                                <td>@project.PostedDate</td>
+
+                                <td>@project.Deadline</td>
+
+                                <td>@project.ProposalCount</td>
+
+                                <td>
+                                    <span class="admin-monitoring-status @projectStatusClass">
+                                        @project.ProjectStatus
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="admin-monitoring-empty">
+                                No projects found.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    </section>
+
+    <!-- Proposals Table -->
+    <section class="admin-monitoring-section">
+
+        <div class="admin-monitoring-section-heading">
+            <div>
+                <h2>Submitted Proposals</h2>
+                <p>View proposals submitted by freelancers.</p>
+            </div>
+            <span>@Model.TotalProposals Proposals</span>
+        </div>
+
+        <div class="admin-monitoring-table-wrapper">
+            <table class="admin-monitoring-table">
+
+                <thead>
+                    <tr>
+                        <th>Proposal ID</th>
+                        <th>Project</th>
+                        <th>Freelancer</th>
+                        <th>Freelancer Email</th>
+                        <th>Client</th>
+                        <th>Bid Amount</th>
+                        <th>Estimated Days</th>
+                        <th>Submitted Date</th>
+                        <th>Proposal Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model.Proposals.Any())
+                    {
+                        @foreach (var proposal in Model.Proposals)
+                        {
+                            var proposalStatusClass = proposal.ProposalStatus switch
+                            {
+                                "Pending" => "status-pending",
+                                "Accepted" => "status-accepted",
+                                "Rejected" => "status-rejected",
+                                "Withdrawn" => "status-withdrawn",
+                                _ => "status-default"
+                            };
+
+                            <tr>
+                                <td>#@proposal.ProposalID</td>
+
+                                <td>@proposal.ProjectTitle</td>
+
+                                <td>@proposal.FreelancerName</td>
+
+                                <td>@proposal.FreelancerEmail</td>
+
+                                <td>@proposal.OrganizationName</td>
+
+                                <td>@proposal.BidAmount.ToString("N2")</td>
+
+                                <td>@proposal.EstimatedDays days</td>
+
+                                <td>@proposal.SubmittedDate</td>
+
+                                <td>
+                                    <span class="admin-monitoring-status @proposalStatusClass">
+                                        @proposal.ProposalStatus
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="9" class="admin-monitoring-empty">
+                                No proposals found.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    </section>
+
+</div>

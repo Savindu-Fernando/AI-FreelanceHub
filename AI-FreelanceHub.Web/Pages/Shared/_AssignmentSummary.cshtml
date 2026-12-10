@@ -1,0 +1,11 @@
+@model AI_FreelanceHub.Web.Repositories.AssignmentItem
+<section class="dashboard-card assignment-detail-card">
+<div class="project-card-header"><div class="project-card-icon">▣</div><div class="project-card-heading"><h3>@Model.Title</h3><p>Assignment #@Model.AssignmentID · Project #@Model.ProjectID</p></div><span class="status-badge @Model.StatusClass">@Model.DisplayStatus</span></div>
+<div class="project-card-meta"><div><small>Agreed Amount</small><strong class="project-budget">LKR @Model.AgreedAmount.ToString("N2")</strong></div><div><small>Estimated Duration</small><strong>@Model.EstimatedDays days</strong></div><div><small>Project Deadline</small><strong>@Model.Deadline.Split(' ')[0]</strong></div></div>
+<div class="assignment-info-grid"><div><small>Client</small><strong>@Model.OrganizationName</strong><p>@Model.ContactPerson</p></div><div><small>Freelancer</small><strong>@Model.FreelancerName</strong></div><div><small>Assignment Start Date</small><strong>@Model.StartDate</strong></div><div><small>Completion Date</small><strong>@(Model.EndDate==""?"Not completed":Model.EndDate)</strong></div></div>
+</section>
+<section class="dashboard-card assignment-detail-card"><div class="card-heading"><div><h3>Project Description</h3><p>Original project scope and requirements.</p></div></div><p class="assignment-copy">@(string.IsNullOrWhiteSpace(Model.Description)?"No description provided.":Model.Description)</p><h4>Required Skills</h4><p class="assignment-copy">@(string.IsNullOrWhiteSpace(Model.Skills)?"No skills specified.":Model.Skills)</p></section>
+<section class="dashboard-card assignment-detail-card"><div class="card-heading"><div><h3>Accepted Proposal</h3><p>The offer agreed upon by both parties.</p></div></div><p class="assignment-copy">@(string.IsNullOrWhiteSpace(Model.CoverLetter)?"No cover letter provided.":Model.CoverLetter)</p></section>
+@if(Model.RequestedDate!="") {
+<section class="dashboard-card assignment-detail-card"><div class="card-heading"><div><h3>Delivery & Completion</h3><p>Submitted @Model.RequestedDate (UTC)</p></div></div><p class="assignment-copy">@Model.DeliveryNotes</p>@if(Model.ConfirmedDate!="") { <p class="assignment-copy">Confirmed @Model.ConfirmedDate (UTC)</p> }</section>
+}

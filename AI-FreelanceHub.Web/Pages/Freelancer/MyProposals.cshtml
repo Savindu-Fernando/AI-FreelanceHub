@@ -1,0 +1,56 @@
+@page
+@model AI_FreelanceHub.Web.Pages.Freelancer.MyProposalsModel
+@{ ViewData["Title"] = "My Proposals"; }
+<div class="dashboard-page my-proposals-page">
+    <section class="welcome-section"><div><span class="welcome-label">FREELANCER WORKSPACE</span><h1>My Proposals</h1><p>Track and manage your project applications.</p></div><a asp-page="/Projects" class="primary-button">Find Projects &rarr;</a></section>
+    @if (TempData["SuccessMessage"] is string success) { <div class="project-success-message" role="status">@success</div> }
+    @if (TempData["ErrorMessage"] is string error) { <div class="project-error-message" role="alert">@error</div> }
+    @if (Model.ErrorMessage != null) { <div class="project-error-message" role="alert">@Model.ErrorMessage</div> }
+    else {
+        <section class="stats-grid">
+            @foreach (var stat in new[] { ("Total Proposals", Model.Proposals.Count,"purple","▤"), ("Pending",Model.Proposals.Count(x=>x.ProposalStatus=="Pending"),"orange","◷"), ("Accepted",Model.Proposals.Count(x=>x.ProposalStatus=="Accepted"),"green","✓"), ("Rejected",Model.Proposals.Count(x=>x.ProposalStatus=="Rejected"),"orange","×") })
+            { <div class="stat-card"><div class="stat-top"><span class="stat-label">@stat.Item1</span><div class="stat-icon @stat.Item3">@stat.Item4</div></div><h2>@stat.Item2</h2></div> }
+        </section>
+        <div class="projects-toolbar"><input id="proposalSearch" class="project-search" type="search" placeholder="Search proposals..." aria-label="Search proposals"/><select id="proposalFilter" class="project-status-filter" aria-label="Filter by status"><option value="">All Statuses</option><option>Pending</option><option>Accepted</option><option>Rejected</option><option>Withdrawn</option></select><span id="proposalCount" aria-live="polite"></span></div>
+        <div class="projects-list">
+        @foreach (var proposal in Model.Proposals)
+        {
+            var statusClass = proposal.ProposalStatus switch { "Pending"=>"status-progress", "Accepted"=>"status-open", "Rejected"=>"status-cancelled", _=>"status-neutral" };
+            <article class="project-list-card proposal-record" data-status="@proposal.ProposalStatus" data-search="@proposal.Title @proposal.OrganizationName">
+                <div class="project-card-header"><div class="project-card-icon">▤</div><div class="project-card-heading"><h3>@proposal.Title</h3><p>@proposal.OrganizationName · Submitted @proposal.SubmittedDate.Split(' ')[0]</p></div><span class="status-badge @statusClass">@proposal.ProposalStatus</span></div>
+                <div class="project-card-meta"><div><small>Your Bid</small><strong class="project-budget">LKR @proposal.BidAmount.ToString("N2")</strong></div><div><small>Estimated Duration</small><strong>@proposal.EstimatedDays days</strong></div><div><small>Project Status</small><strong>@proposal.ProjectStatus</strong></div></div>
+                <details class="proposal-letter"><summary>View Proposal</summary><p>@(string.IsNullOrWhiteSpace(proposal.CoverLetter) ? "No cover letter provided." : proposal.CoverLetter)</p></details>
+                <div class="project-card-actions"><span class="project-reference">Proposal #@proposal.ProposalID</span><div class="project-action-buttons">
+                    @if (proposal.CanManage) { <a asp-page="/Freelancer/EditProposal" asp-route-id="@proposal.ProposalID" class="secondary-button">Edit Proposal</a><button type="button" class="danger-button withdraw-proposal" data-id="@proposal.ProposalID" data-title="@proposal.Title">Withdraw</button> }
+                    else if (proposal.ProposalStatus=="Pending") { <small class="project-reference">Editing and withdrawal unavailable.</small> }
+                </div></div>
+            </article>
+        }
+        </div>
+        <div id="proposalEmpty" class="dashboard-card client-empty-state" hidden><h3>@(Model.Proposals.Count==0 ? "No proposals yet" : "No matching proposals")</h3><p>@(Model.Proposals.Count==0 ? "Browse projects to submit your first proposal." : "Try a different search or status.")</p><a asp-page="/Projects" class="primary-button">Browse Projects</a></div>
+    }
+</div>
+<dialog id="withdrawModal" class="confirmation-modal" aria-labelledby="withdrawTitle" aria-describedby="withdrawDescription">
+    <div class="confirmation-modal-content">
+        <div class="confirmation-modal-header"><div class="confirmation-warning-icon">!</div><button type="button" class="confirmation-close-button" id="closeWithdraw" aria-label="Close">&times;</button></div>
+        <h2 id="withdrawTitle">Withdraw this proposal?</h2><p id="withdrawDescription" class="confirmation-description">Your proposal will be marked as withdrawn. You cannot submit another proposal for the same project.</p>
+        <div class="confirmation-project-info"><span>PROJECT</span><strong id="withdrawProject"></strong></div>
+        <div class="confirmation-warning-text">This action cannot be undone.</div>
+        <form method="post" asp-page-handler="Withdraw" id="withdrawForm"><input type="hidden" name="proposalId" id="withdrawId"/><div class="confirmation-modal-actions"><button type="button" id="keepProposal" class="secondary-button" autofocus>Keep Proposal</button><button type="submit" class="confirmation-danger-button">Withdraw Proposal</button></div></form>
+    </div>
+</dialog>
+@section Scripts {
+<script>
+(() => {
+ const search=document.getElementById('proposalSearch'), filter=document.getElementById('proposalFilter');
+ const cards=[...document.querySelectorAll('.proposal-record')];
+ function apply(){ if(!search||!filter)return; let count=0; for(const card of cards){const match=card.dataset.search.toLowerCase().includes(search.value.trim().toLowerCase())&&(!filter.value||card.dataset.status===filter.value);card.hidden=!match;if(match)count++;}document.getElementById('proposalCount').textContent=count+' proposal(s)';document.getElementById('proposalEmpty').hidden=count!==0; }
+ search?.addEventListener('input',apply);filter?.addEventListener('change',apply);apply();
+ const modal=document.getElementById('withdrawModal');let opener;
+ document.querySelectorAll('.withdraw-proposal').forEach(button=>button.addEventListener('click',()=>{opener=button;document.getElementById('withdrawId').value=button.dataset.id;document.getElementById('withdrawProject').textContent=button.dataset.title;modal.showModal();}));
+ document.getElementById('closeWithdraw').addEventListener('click',()=>modal.close());document.getElementById('keepProposal').addEventListener('click',()=>modal.close());
+ modal.addEventListener('click',e=>{if(e.target===modal)modal.close();});modal.addEventListener('close',()=>opener?.focus());
+ document.getElementById('withdrawForm').addEventListener('submit',e=>{e.currentTarget.querySelector('button[type=submit]').disabled=true;});
+})();
+</script>
+}

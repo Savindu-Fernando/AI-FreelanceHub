@@ -1,0 +1,149 @@
+﻿@page
+@model AI_FreelanceHub.Web.Pages.Account.ClientRegisterModel
+
+@{
+    Layout = "_AuthLayout";
+    ViewData["Title"] = "Client Registration";
+}
+
+<section class="auth-card auth-card-wide">
+
+    <!-- Brand -->
+    <a asp-page="/Index" class="auth-brand">
+        <span class="auth-brand-mark">AI</span>
+        <span class="auth-brand-name">Freelance<span>Hub</span></span>
+        <span class="auth-brand-description">AI Projects and Services Platform</span>
+    </a>
+
+    <!-- Heading -->
+    <div class="auth-heading">
+        <h1>Create Client Account</h1>
+        <p>Join AI-FreelanceHub and find the right AI professionals for your projects.</p>
+    </div>
+
+    <form method="post" class="auth-form">
+
+        <div asp-validation-summary="ModelOnly"
+             class="auth-validation-summary"></div>
+
+        <!-- Full Name -->
+        <div class="auth-form-group">
+            <label asp-for="FullName" class="auth-label">Full Name</label>
+            <input asp-for="FullName"
+                   class="auth-input"
+                   placeholder="Enter your full name"
+                   autocomplete="name" />
+            <span asp-validation-for="FullName" class="auth-validation"></span>
+        </div>
+
+        <!-- Email and Phone -->
+        <div class="auth-form-row">
+
+            <div class="auth-form-group">
+                <label asp-for="Email" class="auth-label">Email Address</label>
+                <input asp-for="Email"
+                       class="auth-input"
+                       type="email"
+                       placeholder="Enter your email"
+                       autocomplete="email" />
+                <span asp-validation-for="Email" class="auth-validation"></span>
+            </div>
+
+            <div class="auth-form-group">
+                <label asp-for="PhoneNumber" class="auth-label">Phone Number</label>
+                <input asp-for="PhoneNumber"
+                       class="auth-input"
+                       type="tel"
+                       placeholder="Enter your phone number"
+                       autocomplete="tel" />
+                <span asp-validation-for="PhoneNumber" class="auth-validation"></span>
+            </div>
+
+        </div>
+
+        <!-- Organization -->
+        <div class="auth-form-group">
+            <label asp-for="OrganizationName" class="auth-label">
+                Organization Name <span>(Optional)</span>
+            </label>
+            <input asp-for="OrganizationName"
+                   class="auth-input"
+                   placeholder="Enter your company or organization name" />
+            <span asp-validation-for="OrganizationName" class="auth-validation"></span>
+        </div>
+
+        <!-- Country -->
+        <div class="auth-form-group">
+            <label asp-for="Country" class="auth-label">
+                Country
+            </label>
+
+            <input asp-for="Country"
+                   class="auth-input"
+                   placeholder="Enter your country"
+                   autocomplete="country-name" />
+
+            <span asp-validation-for="Country"
+                  class="auth-validation"></span>
+        </div>
+
+        <!-- Password -->
+        <div class="auth-form-group">
+            <label asp-for="Password" class="auth-label">Password</label>
+            <input asp-for="Password"
+                   class="auth-input"
+                   type="password"
+                   placeholder="Create a password"
+                   autocomplete="new-password" />
+            <span asp-validation-for="Password" class="auth-validation"></span>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="auth-form-group">
+            <label asp-for="ConfirmPassword" class="auth-label">
+                Confirm Password
+            </label>
+            <input asp-for="ConfirmPassword"
+                   class="auth-input"
+                   type="password"
+                   placeholder="Re-enter your password"
+                   autocomplete="new-password" />
+            <span asp-validation-for="ConfirmPassword" class="auth-validation"></span>
+        </div>
+
+        <!-- Terms -->
+        <label class="auth-checkbox">
+            <input asp-for="AcceptTerms" />
+            <span>
+                I agree to the platform's terms and conditions.
+            </span>
+        </label>
+
+        <span asp-validation-for="AcceptTerms" class="auth-validation"></span>
+
+        <!-- Submit -->
+        <button type="submit" class="auth-button">
+            Create Account
+            <span aria-hidden="true">→</span>
+        </button>
+
+    </form>
+
+    @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+    {
+        <div class="auth-success-message">
+            @Model.SuccessMessage
+        </div>
+    }
+
+    <!-- Footer -->
+    <div class="auth-footer">
+        Already have an account?
+        <a asp-page="/Account/Login">Log in</a>
+    </div>
+
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

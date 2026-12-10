@@ -1,0 +1,254 @@
+﻿@page "{id:long}"
+@model AI_FreelanceHub.Web.Pages.Dashboard.PaymentDetailsModel
+
+@{
+    ViewData["Title"] = "Payment Details";
+}
+
+<div class="payment-page">
+
+    <!-- Page Header -->
+    <div class="payment-page-header payment-details-header">
+
+        <div>
+            <h1>Payment Details</h1>
+            <p>View complete information about this platform transaction.</p>
+        </div>
+
+        <a asp-page="/Dashboard/PaymentManagement"
+           class="payment-reset-button">
+            ← Back to Payments
+        </a>
+
+    </div>
+
+    <!-- Database Error -->
+    @if (!string.IsNullOrEmpty(Model.DatabaseError))
+    {
+        <div class="payment-alert payment-alert-error" role="alert">
+            <strong>Database Error</strong>
+            <span>@Model.DatabaseError</span>
+        </div>
+    }
+    else if (Model.Payment != null)
+    {
+        var payment = Model.Payment;
+
+        <!-- Payment Summary -->
+        <section class="payment-details-summary">
+
+            <div>
+                <span class="payment-details-label">Payment Reference</span>
+                <h2>#@payment.PaymentID</h2>
+                <p>Assignment #@payment.AssignmentID</p>
+            </div>
+
+            <div class="payment-details-summary-right">
+                <span class="payment-details-label">Payment Status</span>
+
+                @if (payment.PaymentStatus == "Paid")
+                {
+                    <span class="payment-status status-paid">Paid</span>
+                }
+                else if (payment.PaymentStatus == "Pending")
+                {
+                    <span class="payment-status status-pending">Pending</span>
+                }
+                else if (payment.PaymentStatus == "Failed")
+                {
+                    <span class="payment-status status-failed">Failed</span>
+                }
+                else
+                {
+                    <span class="payment-status status-refunded">
+                        @payment.PaymentStatus
+                    </span>
+                }
+            </div>
+
+        </section>
+
+        <!-- Payment Information -->
+        <section class="payment-records-section payment-details-section">
+
+            <div class="payment-details-section-heading">
+                <h2>Payment Information</h2>
+                <p>Transaction details and payment status.</p>
+            </div>
+
+            <div class="payment-detail-grid">
+
+                <div class="payment-detail-card">
+                    <h3>Transaction Information</h3>
+
+                    <div class="payment-detail-row">
+                        <span>Payment ID</span>
+                        <strong>#@payment.PaymentID</strong>
+                    </div>
+
+                    <div class="payment-detail-row">
+                        <span>Assignment ID</span>
+                        <strong>#@payment.AssignmentID</strong>
+                    </div>
+
+                    <div class="payment-detail-row">
+                        <span>Payment Date</span>
+                        <strong>
+                            @(string.IsNullOrWhiteSpace(payment.PaymentDate)
+                                ? "Not available"
+                                : payment.PaymentDate)
+                        </strong>
+                    </div>
+
+                    <div class="payment-detail-row">
+                        <span>Payment Method</span>
+                        <strong>
+                            @(string.IsNullOrWhiteSpace(payment.PaymentMethod)
+                                ? "Not available"
+                                : payment.PaymentMethod)
+                        </strong>
+                    </div>
+
+                    <div class="payment-detail-row">
+                        <span>Payment Status</span>
+                        <strong>@payment.PaymentStatus</strong>
+                    </div>
+
+                    <div class="payment-detail-row">
+                        <span>Verified By Admin ID</span>
+                        <strong>
+                            @(payment.VerifiedByAdminID.HasValue
+                                ? "#" + payment.VerifiedByAdminID.Value
+                                : "Not recorded")
+                        </strong>
+                    </div>
+                </div>
+
+                <!-- Financial Information -->
+                <div class="payment-detail-card">
+                    <h3>Financial Information</h3>
+
+                    <div class="payment-detail-row">
+                        <span>Payment Amount</span>
+                        <strong>@payment.Amount.ToString("N2")</strong>
+                    </div>
+
+                    <div class="payment-detail-row">
+                        <span>Platform Fee</span>
+                        <strong>@payment.PlatformFee.ToString("N2")</strong>
+                    </div>
+                </div>
+
+                <!-- Project Information -->
+                <div class="payment-detail-card">
+                    <h3>Project Information</h3>
+
+                    <div class="payment-detail-row">
+                        <span>Project Title</span>
+                        <strong>
+                            @(string.IsNullOrWhiteSpace(payment.ProjectTitle)
+                                ? "Not available"
+                                : payment.ProjectTitle)
+                        </strong>
+                    </div>
+
+                    <div class="payment-detail-row">
+                        <span>Assignment ID</span>
+                        <strong>#@payment.AssignmentID</strong>
+                    </div>
+                </div>
+
+                <!-- Client Information -->
+                <div class="payment-detail-card">
+                    <h3>Client Information</h3>
+
+                    <div class="payment-detail-row">
+                        <span>Organization</span>
+                        <strong>
+                            @(string.IsNullOrWhiteSpace(payment.ClientName)
+                                ? "Not available"
+                                : payment.ClientName)
+                        </strong>
+                    </div>
+
+                    <div class="payment-detail-row">
+                        <span>Contact Person</span>
+                        <strong>
+                            @(string.IsNullOrWhiteSpace(payment.ClientContactPerson)
+                                ? "Not available"
+                                : payment.ClientContactPerson)
+                        </strong>
+                    </div>
+
+                    <div class="payment-detail-row">
+                        <span>Phone</span>
+                        <strong>
+                            @(string.IsNullOrWhiteSpace(payment.ClientPhone)
+                                ? "Not available"
+                                : payment.ClientPhone)
+                        </strong>
+                    </div>
+
+                    <div class="payment-detail-row">
+                        <span>Country</span>
+                        <strong>
+                            @(string.IsNullOrWhiteSpace(payment.ClientCountry)
+                                ? "Not available"
+                                : payment.ClientCountry)
+                        </strong>
+                    </div>
+                </div>
+
+                <!-- Freelancer Information -->
+                <div class="payment-detail-card">
+                    <h3>Freelancer Information</h3>
+
+                    <div class="payment-detail-row">
+                        <span>Freelancer Name</span>
+                        <strong>
+                            @(string.IsNullOrWhiteSpace(payment.FreelancerName)
+                                ? "Not available"
+                                : payment.FreelancerName)
+                        </strong>
+                    </div>
+
+                    <div class="payment-detail-row">
+                        <span>Phone</span>
+                        <strong>
+                            @(string.IsNullOrWhiteSpace(payment.FreelancerPhone)
+                                ? "Not available"
+                                : payment.FreelancerPhone)
+                        </strong>
+                    </div>
+
+                    <div class="payment-detail-row">
+                        <span>Country</span>
+                        <strong>
+                            @(string.IsNullOrWhiteSpace(payment.FreelancerCountry)
+                                ? "Not available"
+                                : payment.FreelancerCountry)
+                        </strong>
+                    </div>
+
+                    <div class="payment-detail-row">
+                        <span>Hourly Rate</span>
+                        <strong>
+                            @payment.FreelancerHourlyRate.ToString("N2")
+                        </strong>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Back Button -->
+        <div class="payment-details-footer">
+            <a asp-page="/Dashboard/PaymentManagement"
+               class="payment-reset-button">
+                ← Back to Payment Management
+            </a>
+        </div>
+    }
+
+</div>

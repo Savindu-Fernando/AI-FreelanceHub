@@ -1,0 +1,667 @@
+@page
+@model AI_FreelanceHub.Web.Pages.Client.MyProjectsModel
+
+@{
+    ViewData["Title"] = "My Projects";
+}
+
+<div class="projects-page">
+
+    <!-- Page Heading -->
+
+    <section class="welcome-section">
+
+        <div>
+            <span class="welcome-label">
+                CLIENT WORKSPACE
+            </span>
+
+            <h1>My Projects</h1>
+
+            <p>
+                Manage and track your published AI projects.
+            </p>
+        </div>
+
+        <a asp-page="/Client/PostProject"
+           class="primary-button">
+            + Post a Project
+        </a>
+
+    </section>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="project-success-message">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="project-error-message">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+    {
+        <div class="services-error">
+            @Model.ErrorMessage
+        </div>
+    }
+    else
+    {
+        <!-- Project Statistics -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-label">Total Projects</span>
+                    <div class="stat-icon purple">&#9638;</div>
+                </div>
+
+                <h2>@Model.TotalProjects</h2>
+
+                <span class="stat-description">
+                    All published projects
+                </span>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-label">Open Projects</span>
+                    <div class="stat-icon teal">&#43;</div>
+                </div>
+
+                <h2>@Model.OpenProjects</h2>
+
+                <span class="stat-description">
+                    Open project records
+                </span>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-label">In Progress</span>
+                    <div class="stat-icon orange">&#9201;</div>
+                </div>
+
+                <h2>@Model.InProgressProjects</h2>
+
+                <span class="stat-description">
+                    Assigned and ongoing projects
+                </span>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-label">Completed</span>
+                    <div class="stat-icon green">&#10003;</div>
+                </div>
+
+                <h2>@Model.CompletedProjects</h2>
+
+                <span class="stat-description">
+                    Successfully completed projects
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- Search and Filter -->
+
+        <div class="projects-toolbar">
+
+            <input type="search"
+                   id="myProjectSearch"
+                   class="project-search"
+                   placeholder="Search your projects..."
+                   aria-label="Search your projects" />
+
+            <div class="my-project-filter-group">
+
+                <select id="projectStatusFilter"
+                        class="project-status-filter"
+                        aria-label="Filter by project status">
+
+                    <option value="All">All Statuses</option>
+                    <option value="Open">Open</option>
+                    <option value="Assigned">Assigned</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Cancelled">Cancelled</option>
+
+                </select>
+
+                <span id="myProjectCount">
+                    @Model.Projects.Count projects
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- Project List -->
+
+        @if (Model.Projects.Count == 0)
+        {
+            <section class="dashboard-card client-empty-state">
+
+                <div class="action-icon purple">
+                    &#9638;
+                </div>
+
+                <h3>No projects yet</h3>
+
+                <p>
+                    Publish your first AI project and start
+                    receiving proposals from skilled freelancers.
+                </p>
+
+                <a asp-page="/Client/PostProject"
+                   class="primary-button">
+                    + Post Your First Project
+                </a>
+
+            </section>
+        }
+        else
+        {
+            <div class="projects-list" id="myProjectsList">
+
+                @foreach (var project in Model.Projects)
+                {
+                    var statusClass = project.ProjectStatus switch
+                    {
+                        "Open" => "status-open",
+                        "Assigned" => "status-progress",
+                        "In Progress" => "status-progress",
+                        "Completed" => "status-completed",
+                        "Cancelled" => "status-cancelled",
+                        _ => "status-neutral"
+                    };
+
+                    var isPubliclyAvailable =
+                        project.ProjectStatus == "Open" &&
+                        DateTime.TryParse(project.Deadline, out var deadline) &&
+                        deadline.Date >= DateTime.UtcNow.Date;
+
+                    <article class="project-list-card my-project-card"
+                             data-status="@project.ProjectStatus"
+                             data-search="@project.Title @project.Description @project.Skills">
+
+                        <!-- Project Header -->
+
+                        <div class="project-card-header">
+
+                            <div class="project-card-icon">
+                                AI
+                            </div>
+
+                            <div class="project-card-heading">
+
+                                <h3>@project.Title</h3>
+
+                                <p>
+                                    Posted @project.PostedDate.Split(' ')[0]
+                                </p>
+
+                            </div>
+
+                            <span class="status-badge @statusClass">
+                                @project.ProjectStatus
+                            </span>
+
+                        </div>
+
+                        <!-- Description -->
+
+                        <p class="project-card-description">
+                            @project.Description
+                        </p>
+
+                        <!-- Required Skills -->
+
+                        @if (!string.IsNullOrWhiteSpace(project.Skills))
+                        {
+                            <div class="project-skills">
+
+                                @foreach (var skill in project.Skills.Split(','))
+                                {
+                                    <span class="project-skill">
+                                        @skill.Trim()
+                                    </span>
+                                }
+
+                            </div>
+                        }
+
+                        <!-- Project Information -->
+
+                        <div class="project-card-meta">
+
+                            <div>
+                                <small>Project Budget</small>
+
+                                <strong class="project-budget">
+                                    LKR @project.Budget.ToString("N2")
+                                </strong>
+                            </div>
+
+                            <div>
+                                <small>Deadline</small>
+
+                                <strong>
+                                    @project.Deadline.Split(' ')[0]
+                                </strong>
+                            </div>
+
+                            <div>
+                                <small>Proposals Received</small>
+
+                                <strong>
+                                    @project.ProposalCount
+                                </strong>
+                            </div>
+
+                        </div>
+
+                        <!-- Project Actions -->
+
+                        <div class="project-card-actions">
+
+                            <span class="project-reference">
+                                Project #@project.ProjectID
+                            </span>
+
+                            
+                            <div class="project-action-buttons">
+
+                                @if (isPubliclyAvailable)
+                                {
+                                    <a asp-page="/ProjectDetails"
+                                       asp-route-id="@project.ProjectID"
+                                       class="secondary-button">
+
+                                        View Details &rarr;
+
+                                    </a>
+                                }
+
+                                @if (project.ProjectStatus == "Open")
+                                {
+                                    @if (project.ProposalCount == 0)
+                                    {
+                                        <a asp-page="/Client/EditProject"
+                                           asp-route-id="@project.ProjectID"
+                                           class="secondary-button">
+
+                                            Edit Project
+
+                                        </a>
+
+                                        <button type="button"
+                                                class="danger-button open-cancel-modal"
+                                                data-project-id="@project.ProjectID"
+                                                data-project-title="@project.Title"
+                                                data-project-budget="LKR @project.Budget.ToString("N2")">
+
+                                            Cancel Project
+
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        <button type="button"
+                                                class="secondary-button"
+                                                disabled>
+
+                                            Edit Project
+
+                                        </button>
+
+                                        <button type="button"
+                                                class="danger-button"
+                                                disabled>
+
+                                            Cancel Project
+
+                                        </button>
+                                    }
+                                }
+
+                                <a asp-page="/Client/ViewProposals" asp-route-id="@project.ProjectID" class="primary-button">View Proposals</a>
+
+                                @if (project.ProjectStatus is "Assigned" or "In Progress" or "Completed")
+                                {
+                                    <a asp-page="/Client/AssignmentDetails" asp-route-id="@project.ProjectID" class="secondary-button">View Assignment</a>
+                                }
+
+                            </div>
+                                
+
+                        </div>
+
+                    </article>
+                }
+
+            </div>
+
+            <!-- No Search Results -->
+
+            <section id="myProjectsNoResults"
+                     class="dashboard-card client-empty-state"
+                     hidden>
+
+                <h3>No matching projects</h3>
+
+                <p>
+                    Try a different search or status filter.
+                </p>
+
+            </section>
+        }
+    }
+
+</div>
+
+
+<!-- Cancel Project Confirmation Modal -->
+
+<dialog id="cancelProjectModal"
+        class="confirmation-modal"
+        aria-labelledby="cancelModalTitle"
+        aria-describedby="cancelModalDescription">
+
+    <div class="confirmation-modal-content">
+
+        <div class="confirmation-modal-header">
+
+            <div class="confirmation-warning-icon">
+
+                <svg width="25" height="25"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="M10.3 3.9 2.1 18a2 2 0 0 0 1.7 3h16.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/>
+                    <path d="M12 9v4"/>
+                    <path d="M12 17h.01"/>
+
+                </svg>
+
+            </div>
+
+            <button type="button"
+                    id="closeCancelModal"
+                    class="confirmation-close-button"
+                    aria-label="Close dialog">
+
+                &times;
+
+            </button>
+
+        </div>
+
+        <h2 id="cancelModalTitle">
+            Cancel this project?
+        </h2>
+
+        <p id="cancelModalDescription"
+           class="confirmation-description">
+
+            Are you sure you want to cancel this project?
+            It will no longer be available in the public
+            marketplace.
+
+        </p>
+
+        <div class="confirmation-project-info">
+
+            <span>PROJECT</span>
+
+            <strong id="cancelProjectTitle"></strong>
+
+            <small id="cancelProjectBudget"></small>
+
+        </div>
+
+        <div class="confirmation-warning-text">
+            This action cannot be undone.
+        </div>
+
+        <form method="post"
+              asp-page-handler="Cancel"
+              id="confirmCancelForm">
+
+            <input type="hidden"
+                   name="projectId"
+                   id="cancelProjectId" />
+
+            <div class="confirmation-modal-actions">
+
+                <button type="button"
+                        id="keepProjectButton"
+                        class="secondary-button"
+                        autofocus>
+
+                    Keep Project
+
+                </button>
+
+                <button type="submit"
+                        id="confirmCancelButton"
+                        class="confirmation-danger-button">
+
+                    Cancel Project
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</dialog>
+
+
+@section Scripts {
+
+    <script>
+
+        const searchInput =
+            document.getElementById("myProjectSearch");
+
+        const statusFilter =
+            document.getElementById("projectStatusFilter");
+
+        const projectCards =
+            document.querySelectorAll(".my-project-card");
+
+        const projectCount =
+            document.getElementById("myProjectCount");
+
+        const noResults =
+            document.getElementById("myProjectsNoResults");
+
+        function filterProjects() {
+
+            const searchTerm =
+                searchInput.value.toLowerCase().trim();
+
+            const selectedStatus =
+                statusFilter.value;
+
+            let visibleCount = 0;
+
+            projectCards.forEach(card => {
+
+                const searchableText =
+                    card.dataset.search.toLowerCase();
+
+                const matchesSearch =
+                    searchableText.includes(searchTerm);
+
+                const matchesStatus =
+                    selectedStatus === "All" ||
+                    card.dataset.status === selectedStatus;
+
+                const isVisible =
+                    matchesSearch && matchesStatus;
+
+                card.hidden = !isVisible;
+
+                if (isVisible) {
+                    visibleCount++;
+                }
+
+            });
+
+            projectCount.textContent =
+                `${visibleCount} of ${projectCards.length} projects`;
+
+            if (noResults) {
+                noResults.hidden = visibleCount !== 0;
+            }
+
+        }
+
+        if (searchInput && statusFilter) {
+
+            searchInput.addEventListener(
+                "input", filterProjects
+            );
+
+            statusFilter.addEventListener(
+                "change", filterProjects
+            );
+
+        }
+
+    
+        // =========================================
+        // CANCEL PROJECT CONFIRMATION MODAL
+        // =========================================
+
+        const cancelModal =
+            document.getElementById("cancelProjectModal");
+
+        const cancelProjectId =
+            document.getElementById("cancelProjectId");
+
+        const cancelProjectTitle =
+            document.getElementById("cancelProjectTitle");
+
+        const cancelProjectBudget =
+            document.getElementById("cancelProjectBudget");
+
+        const closeCancelModal =
+            document.getElementById("closeCancelModal");
+
+        const keepProjectButton =
+            document.getElementById("keepProjectButton");
+
+        const confirmCancelForm =
+            document.getElementById("confirmCancelForm");
+
+        const confirmCancelButton =
+            document.getElementById("confirmCancelButton");
+
+        // Open modal and populate project information.
+
+        document.querySelectorAll(".open-cancel-modal")
+            .forEach(button => {
+
+                button.addEventListener("click", () => {
+
+                    cancelProjectId.value =
+                        button.dataset.projectId;
+
+                    cancelProjectTitle.textContent =
+                        button.dataset.projectTitle;
+
+                    cancelProjectBudget.textContent =
+                        button.dataset.projectBudget;
+
+                    cancelModal.showModal();
+
+                    keepProjectButton.focus();
+
+                });
+
+            });
+
+        // Close using the X button.
+
+        closeCancelModal.addEventListener("click", () => {
+
+            cancelModal.close();
+
+        });
+
+        // Close using Keep Project.
+
+        keepProjectButton.addEventListener("click", () => {
+
+            cancelModal.close();
+
+        });
+
+        // Close when clicking outside the modal.
+
+        cancelModal.addEventListener("click", event => {
+
+            const bounds =
+                cancelModal.getBoundingClientRect();
+
+            const clickedOutside =
+                event.clientX < bounds.left ||
+                event.clientX > bounds.right ||
+                event.clientY < bounds.top ||
+                event.clientY > bounds.bottom;
+
+            if (event.target === cancelModal && clickedOutside) {
+
+                cancelModal.close();
+
+            }
+
+        });
+
+        // Prevent accidental duplicate submissions.
+
+        confirmCancelForm.addEventListener("submit", event => {
+
+            if (confirmCancelButton.disabled) {
+
+                event.preventDefault();
+
+                return;
+
+            }
+
+            confirmCancelButton.disabled = true;
+
+            confirmCancelButton.textContent = "Cancelling...";
+
+        });
+
+    
+
+    </script>
+
+}

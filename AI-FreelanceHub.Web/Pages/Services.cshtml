@@ -1,0 +1,139 @@
+﻿@page
+@model AI_FreelanceHub.Web.Pages.ServicesModel
+
+@{
+    ViewData["Title"] = "AI Services";
+    Layout = "_Layout";
+}
+
+<div class="services-page">
+
+    <!-- Hero Section -->
+
+    <section class="services-hero">
+
+        <div class="services-hero-content">
+
+            <span class="welcome-label">
+                EXPLORE AI SERVICES
+            </span>
+
+            <h1>Discover the power of AI.</h1>
+
+            <p>
+                Explore our specialized AI service categories
+                and discover the expertise you need to bring
+                your next project to life.
+            </p>
+
+            <div class="services-count">
+                @Model.Categories.Count AI service categories
+            </div>
+
+        </div>
+
+        <div class="services-hero-visual">
+            <span>AI</span>
+        </div>
+
+    </section>
+
+    <!-- Service Categories -->
+
+    <section class="home-section">
+
+        <div class="section-heading">
+            <div>
+                <h2>Browse AI Categories</h2>
+
+                <p>
+                    Discover the different areas of artificial
+                    intelligence available on our platform.
+                </p>
+            </div>
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+        {
+            <div class="services-error">
+                @Model.ErrorMessage
+            </div>
+        }
+        else if (Model.Categories.Count == 0)
+        {
+            <div class="dashboard-card">
+                <h3>No services available</h3>
+                <p>Please check back later for new AI categories.</p>
+            </div>
+        }
+        else
+        {
+            <div class="service-grid services-grid">
+
+                @foreach (var category in Model.Categories)
+                {
+                    var initials = string.Concat(
+                        category.CategoryName
+                            .Split(' ',
+                                StringSplitOptions.RemoveEmptyEntries)
+                            .Take(2)
+                            .Select(word => char.ToUpperInvariant(word[0]))
+                    );
+
+                    <article class="service-card">
+
+                        <div class="service-icon
+                            @(category.CategoryID % 2 == 0
+                                ? "teal" : "purple")">
+
+                            @initials
+
+                        </div>
+
+                        <h3>@category.CategoryName</h3>
+
+                        <p>@category.Description</p>
+
+                        <span class="service-card-label">
+                            AI Expertise
+                        </span>
+
+                    </article>
+                }
+
+            </div>
+        }
+
+    </section>
+
+    <!-- Call to Action -->
+
+    @if (User.Identity?.IsAuthenticated != true)
+    {
+        <section class="home-cta">
+
+            <h2>Ready to bring your AI project to life?</h2>
+
+            <p>
+                Join AI-FreelanceHub and connect with
+                talented AI professionals.
+            </p>
+
+            <div class="hero-actions">
+
+                <a asp-page="/Account/ChooseRole"
+                   class="primary-button">
+                    Get Started
+                </a>
+
+                <a asp-page="/Account/Login"
+                   class="secondary-button">
+                    Log In
+                </a>
+
+            </div>
+
+        </section>
+    }
+
+</div>

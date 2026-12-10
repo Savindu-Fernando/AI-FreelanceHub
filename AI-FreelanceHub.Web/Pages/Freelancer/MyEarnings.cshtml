@@ -1,0 +1,82 @@
+@page
+@model AI_FreelanceHub.Web.Pages.Freelancer.MyEarningsModel
+@{ ViewData["Title"] = "My Earnings"; }
+<div class="dashboard-page marketplace-payments finance-page finance-freelancer">
+    <section class="welcome-section">
+        <div><span class="welcome-label">FREELANCER WORKSPACE</span>
+            <h1>My Earnings</h1><p>Track verified earnings, platform fees and payment history.</p></div>
+    </section>
+    <div class="finance-demo-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6z"/><path d="m8 12 3 3 5-5"/></svg> <span>Demo mode — no real money is transferred.</span></div>
+    @if (TempData["PaymentMessage"] is string message)
+    {
+        <div class="project-success-message" role="status">@message</div>
+    }
+    @if (Model.ErrorMessage != null)
+    {
+        <div class="project-error-message" role="alert">@Model.ErrorMessage</div>
+    }
+    else
+    {
+    <div class="finance-stats">
+        <article class="stat-card finance-stat">
+            <div class="stat-top"><span class="stat-label">Gross Paid Earnings</span><span class="stat-icon teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h18m-5 5h2"/></svg></span></div>
+            <span class="finance-currency">LKR</span>
+            <h2>@Model.History.Where(x=>x.Status=="Paid").Sum(x=>x.Amount).ToString("N2")</h2>
+            <p class="stat-description">Before platform fees</p>
+        </article>
+        <article class="stat-card finance-stat">
+            <div class="stat-top"><span class="stat-label">Pending Net Payments</span><span class="stat-icon orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div>
+            <span class="finance-currency">LKR</span>
+            <h2>@Model.History.Where(x=>x.Status=="Pending").Sum(x=>x.Net).ToString("N2")</h2>
+            <p class="stat-description">Awaiting admin verification</p>
+        </article>
+        <article class="stat-card finance-stat">
+            <div class="stat-top"><span class="stat-label">Platform Fees (Paid)</span><span class="stat-icon purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6m-6 4h6"/></svg></span></div>
+            <span class="finance-currency">LKR</span>
+            <h2>@Model.History.Where(x=>x.Status=="Paid").Sum(x=>x.Fee).ToString("N2")</h2>
+            <p class="stat-description">Fees on verified payments</p>
+        </article>
+        <article class="stat-card finance-stat">
+            <div class="stat-top"><span class="stat-label">Net Earnings (Paid)</span><span class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-6 4 4 8-9m-6 0h6v6"/></svg></span></div>
+            <span class="finance-currency">LKR</span>
+            <h2>@Model.History.Where(x=>x.Status=="Paid").Sum(x=>x.Net).ToString("N2")</h2>
+            <p class="stat-description">After platform fees</p>
+        </article>
+    </div>
+    <section class="finance-section" aria-labelledby="finance-history">
+        <div class="finance-section-heading">
+            <div><h2 id="finance-history">Payment History</h2><p>Review gross amounts, fees and net earnings for each transaction.</p></div>
+            <span class="finance-count">@Model.History.Count transactions</span>
+        </div>
+        @if (Model.History.Count == 0)
+        {
+        <div class="finance-empty">
+            <span class="finance-empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6m-6 4h6"/></svg></span>
+            <h3>No transactions yet</h3><p>Payments from clients will appear here once submitted. Only verified payments count as paid earnings.</p>
+        </div>
+        }
+        else
+        {
+            <div class="finance-table-wrap" tabindex="0" role="region" aria-label="Payment history table">
+                <table class="finance-table">
+                    <thead><tr><th scope="col">Project / Transaction</th><th scope="col">Client</th><th scope="col">Method / Date</th><th scope="col" class="finance-number">Gross (LKR)</th><th scope="col" class="finance-number">Fee (LKR)</th><th scope="col" class="finance-number">Net (LKR)</th><th scope="col">Status</th></tr></thead>
+                    <tbody>
+                    @foreach (var p in Model.History)
+                    {
+                        <tr>
+                            <td><strong>@p.Title</strong><small>Payment #@p.PaymentID</small></td>
+                            <td>@p.Client</td>
+                            <td>@p.Method<small>@p.Date</small></td>
+                            <td class="finance-number">@p.Amount.ToString("N2")</td>
+                            <td class="finance-number">@p.Fee.ToString("N2")</td>
+                            <td class="finance-number finance-net">@p.Net.ToString("N2")</td>
+                            <td><span class="finance-badge @(p.Status == "Paid" ? "finance-paid" : p.Status == "Pending" ? "finance-pending" : p.Status == "Failed" ? "finance-failed" : "finance-neutral")">@p.Status</span></td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+    }
+</div>

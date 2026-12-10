@@ -1,0 +1,289 @@
+﻿@page
+@model AI_FreelanceHub.Web.Pages.Dashboard.UserManagementModel
+
+@{
+    ViewData["Title"] = "User Management";
+    Layout = "_Layout";
+}
+
+<div class="admin-dashboard">
+
+    <!-- Page Header -->
+    <section class="admin-welcome">
+        <div>
+            <span class="admin-eyebrow">ADMINISTRATION</span>
+            <h1>User Management</h1>
+            <p>Review and manage registered clients and freelancers.</p>
+        </div>
+
+        <a asp-page="/Dashboard/AdminDashboard" class="admin-welcome-badge">
+            ← Back to Dashboard
+        </a>
+    </section>
+
+    <!-- Success and Error Messages -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="admin-success-message" role="status">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="admin-database-error" role="alert">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    @if (Model.DatabaseError != null)
+    {
+        <div class="admin-database-error" role="alert">
+            <strong>User records unavailable</strong>
+            <p>@Model.DatabaseError</p>
+        </div>
+    }
+    else
+    {
+        <!-- User Statistics -->
+        <section class="admin-overview">
+            <div class="admin-stats-grid">
+
+                <div class="admin-stat-card">
+                    <div class="admin-stat-top">
+                        <span>Total Users</span>
+                        <span class="admin-stat-icon users-icon">U</span>
+                    </div>
+                    <h3>@Model.TotalUsers</h3>
+                    <p>Clients and freelancers</p>
+                </div>
+
+                <div class="admin-stat-card">
+                    <div class="admin-stat-top">
+                        <span>Clients</span>
+                        <span class="admin-stat-icon category-icon">C</span>
+                    </div>
+                    <h3>@Model.TotalClients</h3>
+                    <p>Registered organizations</p>
+                </div>
+
+                <div class="admin-stat-card">
+                    <div class="admin-stat-top">
+                        <span>Freelancers</span>
+                        <span class="admin-stat-icon skill-icon">F</span>
+                    </div>
+                    <h3>@Model.TotalFreelancers</h3>
+                    <p>Registered professionals</p>
+                </div>
+
+                <div class="admin-stat-card">
+                    <div class="admin-stat-top">
+                        <span>Pending Approvals</span>
+                        <span class="admin-stat-icon approval-icon">A</span>
+                    </div>
+                    <h3>@Model.PendingApprovals</h3>
+                    <p>Accounts awaiting review</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Registered Users -->
+        <section class="admin-management">
+
+            <div class="admin-section-heading">
+                <div>
+                    <h2>Registered Users</h2>
+                    <p>View and review platform accounts.</p>
+                </div>
+            </div>
+
+            <!-- Search and Filters -->
+            <div class="user-management-filters">
+
+                <form method="get" class="user-search-form">
+
+                    <input type="text"
+                           name="Search"
+                           value="@Model.Search"
+                           placeholder="Search by name or email..." />
+
+                    <select name="UserType">
+                        <option value="">All User Types</option>
+
+                        <option value="Client"
+                                selected="@(Model.UserType == "Client")">
+                            Clients
+                        </option>
+
+                        <option value="Freelancer"
+                                selected="@(Model.UserType == "Freelancer")">
+                            Freelancers
+                        </option>
+                    </select>
+
+                    <select name="Status">
+                        <option value="">All Statuses</option>
+
+                        <option value="Pending"
+                                selected="@(Model.Status == "Pending")">
+                            Pending
+                        </option>
+
+                        <option value="Active"
+                                selected="@(Model.Status == "Active")">
+                            Active
+                        </option>
+
+                        <option value="Suspended"
+                                selected="@(Model.Status == "Suspended")">
+                            Suspended
+                        </option>
+                    </select>
+
+                    <button type="submit">Search</button>
+
+                    <a asp-page="/Dashboard/UserManagement">Clear</a>
+
+                </form>
+
+            </div>
+
+            <!-- User Records -->
+            @if (Model.Users.Count == 0)
+            {
+                <div class="admin-empty-state">
+                    <h3>No registered users found</h3>
+                    <p>Try changing your search or filter options.</p>
+                </div>
+            }
+            else
+            {
+                <div class="user-table-container">
+
+                    <table class="user-management-table">
+
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Type</th>
+                                <th>Country</th>
+                                <th>Registration Date</th>
+                                <th>Status</th>
+                                <th>Login</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var user in Model.Users)
+                            {
+                                <tr>
+
+                                    <td>
+                                        <strong>@user.DisplayName</strong>
+                                        <small>@user.Email</small>
+                                    </td>
+
+                                    <td>@user.UserType</td>
+
+                                    <td>@user.Country</td>
+
+                                    <td>@user.JoinDate</td>
+
+                                    <td>
+                                        <span class="user-status @user.AccountStatus.ToLower()">
+                                            @user.AccountStatus
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        @(user.IsActive ? "Enabled" : "Disabled")
+                                    </td>
+
+                                    <!-- Account Actions -->
+                                    <td>
+
+                                        @if (user.AccountStatus == "Pending")
+                                        {
+                                            <!-- Approve Account -->
+                                            <form method="post" asp-page-handler="Approve">
+
+                                                <input type="hidden"
+                                                       name="userId"
+                                                       value="@user.UserID" />
+
+                                                <input type="hidden"
+                                                       name="userType"
+                                                       value="@user.UserType" />
+
+                                                <button type="submit"
+                                                        class="user-approve-btn"
+                                                        onclick="return confirm('Are you sure you want to approve this account?');">
+                                                    Approve
+                                                </button>
+
+                                            </form>
+                                        }
+                                        else if (user.AccountStatus == "Active")
+                                        {
+                                            <!-- Suspend Account -->
+                                            <form method="post" asp-page-handler="Suspend">
+
+                                                <input type="hidden"
+                                                       name="userId"
+                                                       value="@user.UserID" />
+
+                                                <input type="hidden"
+                                                       name="userType"
+                                                       value="@user.UserType" />
+
+                                                <button type="submit"
+                                                        class="user-suspend-btn"
+                                                        onclick="return confirm('Are you sure you want to suspend this account? The user will lose login access.');">
+                                                    Suspend
+                                                </button>
+
+                                            </form>
+                                        }
+                                        else if (user.AccountStatus == "Suspended")
+                                        {
+                                            <!-- Reactivate Account -->
+                                            <form method="post" asp-page-handler="Reactivate">
+
+                                                <input type="hidden"
+                                                       name="userId"
+                                                       value="@user.UserID" />
+
+                                                <input type="hidden"
+                                                       name="userType"
+                                                       value="@user.UserType" />
+
+                                                <button type="submit"
+                                                        class="user-reactivate-btn"
+                                                        onclick="return confirm('Are you sure you want to reactivate this account?');">
+                                                    Reactivate
+                                                </button>
+
+                                            </form>
+                                        }
+                                        else
+                                        {
+                                            <span>—</span>
+                                        }
+
+                                    </td>
+
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+
+        </section>
+    }
+
+</div>

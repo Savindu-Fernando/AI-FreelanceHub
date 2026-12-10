@@ -1,0 +1,94 @@
+@page
+@model AI_FreelanceHub.Web.Pages.Client.LeaveReviewModel
+@{
+    ViewData["Title"] = "Leave a Review";
+}
+
+<div class="dashboard-page reputation-page">
+    <section class="welcome-section">
+        <div>
+            <span class="welcome-label">CLIENT WORKSPACE</span>
+            <h1>Leave a Review</h1>
+            <p>Share your experience working with your freelancer.</p>
+        </div>
+    </section>
+
+    @if (Model.ErrorMessage != null)
+    {
+        <div class="project-error-message" role="alert">@Model.ErrorMessage</div>
+    }
+
+    @if (TempData["ReviewError"] is string error)
+    {
+        <div class="project-error-message" role="alert">@error</div>
+    }
+
+    @if (TempData["ReviewSuccess"] is string success)
+    {
+        <div class="project-success-message" role="status">@success</div>
+    }
+
+    @if (Model.Opportunity is { } item)
+    {
+        <a asp-page="/Client/AssignmentDetails"
+           asp-route-id="@item.ProjectID"
+           class="project-back-link">&larr; Back to Assignment</a>
+
+        <section class="dashboard-card reputation-form">
+            <div class="project-card-header">
+                <div class="project-card-icon">★</div>
+                <div class="project-card-heading">
+                    <h3>@item.FreelancerName</h3>
+                    <p>@item.ProjectTitle · Assignment #@item.AssignmentID</p>
+                </div>
+            </div>
+
+            @if (item.ExistingRating is int existingRating)
+            {
+                <h3>Your submitted review</h3>
+                <div class="reputation-stars" aria-label="@existingRating out of 5 stars">
+                    @(new string('★', existingRating))<span>@(new string('★', 5 - existingRating))</span>
+                </div>
+                <p class="reputation-comment">@item.ExistingComment</p>
+                <p class="reputation-muted">You have already reviewed this assignment.</p>
+            }
+            else if (!item.CanReview)
+            {
+                <p class="reputation-muted">
+                    Reviews require an active client account and a completed, fully paid assignment.
+                </p>
+                <a asp-page="/Client/MyPayments" class="secondary-button">View Payments</a>
+            }
+            else
+            {
+                <form method="post" asp-route-id="@item.AssignmentID">
+                    <div asp-validation-summary="All" class="project-error-message review-validation"></div>
+                    <fieldset class="reputation-rating-field">
+                        <legend>How was your experience?</legend>
+                        <div class="reputation-rating-options">
+                            @for (int star = 1; star <= 5; star++)
+                            {
+                                <label class="reputation-rating-option">
+                                    <input asp-for="Rating" type="radio" value="@star" id="rating-@star" required />
+                                    <span aria-hidden="true">★</span>
+                                    <small>@star</small>
+                                </label>
+                            }
+                        </div>
+                        <span asp-validation-for="Rating" class="text-danger"></span>
+                    </fieldset>
+                    <label asp-for="Comment" class="reputation-label">Write your review</label>
+                    <textarea asp-for="Comment" rows="5" maxlength="1000" required
+                              class="reputation-textarea" placeholder="Describe your experience..."></textarea>
+                    <span asp-validation-for="Comment" class="text-danger"></span>
+                    <p class="reputation-muted">Maximum 1,000 characters. Reviews cannot be edited after submission.</p>
+                    <div class="reputation-actions">
+                        <a asp-page="/Client/AssignmentDetails" asp-route-id="@item.ProjectID"
+                           class="secondary-button">Cancel</a>
+                        <button type="submit" class="primary-button">Submit Review</button>
+                    </div>
+                </form>
+            }
+        </section>
+    }
+</div>
